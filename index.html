@@ -4,1747 +4,558 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>PT SISTEM ALTA — Laporan &amp; Master Prompt Terpadu</title>
+  <title>PT ALTA — UI Simpel, AI, Avatar, Quiz, Admin &amp; Menu Pengaturan</title>
   <style>
     :root {
-      --bg: #080d16;
-      --bg-elev: #0d1524;
-      --card: #121c2e;
-      --card-hover: #17243b;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #eef2f7;
+      --bg: #070b12;
+      --bg-elev: #0c121d;
+      --surface: #111827;
+      --surface-2: #161f31;
+      --surface-3: #1c2740;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --dim: #64748b;
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --gold-border: rgba(245, 158, 11, 0.35);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.12);
-      --green-border: rgba(16, 185, 129, 0.32);
-      --red: #f43f5e;
-      --red-soft: rgba(244, 63, 94, 0.12);
-      --red-border: rgba(244, 63, 94, 0.32);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.12);
-      --blue-border: rgba(56, 189, 248, 0.30);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.12);
-      --purple-border: rgba(167, 139, 250, 0.30);
+
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.30);
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.30);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.32);
+
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --rose-border: rgba(244, 63, 94, 0.32);
+
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.12);
+      --violet-border: rgba(167, 139, 250, 0.30);
+
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.12);
+      --pink-border: rgba(244, 114, 182, 0.30);
+
       --radius: 16px;
-      --radius-sm: 12px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      color-scheme: dark;
-      overflow-x: clip;
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    html { color-scheme: dark; overflow-x: clip; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
       background:
-        radial-gradient(900px 420px at 50% -120px, rgba(245, 158, 11, 0.10), transparent 65%),
-        radial-gradient(760px 380px at 90% 10%, rgba(167, 139, 250, 0.08), transparent 60%),
+        radial-gradient(880px 360px at 15% -80px, rgba(245, 158, 11, 0.08), transparent 65%),
+        radial-gradient(740px 340px at 90% -40px, rgba(56, 189, 248, 0.07), transparent 60%),
         var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.55;
       overflow-x: clip;
-      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
     }
 
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
-    }
+    * { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.24) transparent; }
     *::-webkit-scrollbar { width: 6px; height: 6px; }
-    *::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.28);
-      border-radius: 999px;
-    }
+    *::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 999px; }
 
     code {
       font-family: var(--font-mono);
-      font-size: 12px;
-      background: rgba(8, 13, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #fde68a;
+      font-size: 11.8px;
+      background: rgba(7, 11, 18, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #7dd3fc;
       padding: 1px 5px;
       border-radius: 5px;
       word-break: break-word;
     }
 
-    /* Header Sticky 1 Baris */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(8, 13, 22, 0.9);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.88);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
-
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 10px 16px;
-      padding-left: calc(16px + env(safe-area-inset-left));
-      padding-right: calc(16px + env(safe-area-inset-right));
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       min-width: 0;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #38bdf8 100%);
+      color: #06131f; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+      display: grid; place-items: center;
+    }
+    .brand-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+    .brand-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); flex-shrink: 0; }
+    .ver-pill {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      color: var(--emerald); background: var(--emerald-soft); border: 1px solid var(--emerald-border);
+      padding: 4px 10px; border-radius: 999px; flex-shrink: 0; white-space: nowrap;
     }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #b45309 100%);
-      color: #080d16;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 20px 16px 0; }
 
-    .brand-text {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .dot-live {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--green);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-      flex-shrink: 0;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 18px 16px 0;
-      padding-left: calc(16px + env(safe-area-inset-left));
-      padding-right: calc(16px + env(safe-area-inset-right));
-    }
-
-    /* Tombol */
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      min-height: 38px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      border-color: rgba(251, 191, 36, 0.45);
-      color: #090d16;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #042117;
-      font-weight: 700;
-    }
-
-    .btn-blue {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      border-color: rgba(125, 211, 252, 0.45);
-      color: #061826;
-      font-weight: 700;
-    }
-
-    .btn-purple {
-      background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
-      border-color: rgba(196, 181, 253, 0.5);
-      color: #0c0620;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.26);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--muted);
-    }
-
-    .btn-danger-soft {
-      background: var(--red-soft);
-      border-color: var(--red-border);
-      color: #fda4af;
-    }
-
-    .btn-sm {
-      min-height: 32px;
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    @media (hover: hover) {
-      .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.22); }
-      .btn-primary:hover { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
-      .btn-green:hover { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); }
-      .btn-blue:hover { background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%); }
-      .btn-purple:hover { background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 100%); }
-      .btn-danger-soft:hover { background: rgba(244, 63, 94, 0.22); }
-      .chip:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
-      .check-item:hover { background: rgba(255, 255, 255, 0.035); }
-      .demo-pill:hover { background: rgba(255, 255, 255, 0.09); color: var(--text); }
-    }
-
-    /* Hero Card */
     .hero {
-      background: linear-gradient(180deg, rgba(18, 28, 46, 0.96) 0%, rgba(13, 21, 36, 0.98) 100%);
-      border: 1px solid var(--purple-border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(167, 139, 250, 0.16);
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(12, 18, 29, 0.98) 100%);
       border: 1px solid var(--border-strong);
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34);
     }
-    .pill.gold { color: #fbbf24; background: var(--gold-soft); border-color: var(--gold-border); }
-    .pill.red { color: #fda4af; background: var(--red-soft); border-color: var(--red-border); }
-    .pill.green { color: #34d399; background: var(--green-soft); border-color: var(--green-border); }
-    .pill.blue { color: #7dd3fc; background: var(--blue-soft); border-color: var(--blue-border); }
-    .pill.purple { color: #c4b5fd; background: var(--purple-soft); border-color: var(--purple-border); }
-
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(19px, 3.6vw, 25px);
-      line-height: 1.25;
-      letter-spacing: -0.015em;
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #fda4af; background: var(--rose-soft); border: 1px solid var(--rose-border);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 11px;
     }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 3.8vw, 25px); font-weight: 750; letter-spacing: -0.02em; line-height: 1.24; }
+    .hero p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; max-width: 78ch; }
 
-    .hero p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 13.5px;
-      max-width: 84ch;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi { background: rgba(7, 11, 18, 0.56); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 13px; min-width: 0; }
+    .kpi-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+    .kpi-value { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-value.accent { color: #7dd3fc; }
+    .kpi-value.amber { color: #fcd34d; }
+    .kpi-value.rose { color: #fda4af; }
+    .kpi-value.violet { color: #c4b5fd; }
 
-    .safety-banner {
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      border-radius: var(--radius-sm);
-      padding: 10px 13px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      color: #fecdd3;
-      line-height: 1.48;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .metric {
-      background: rgba(8, 13, 22, 0.58);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      min-width: 0;
-    }
-
-    .metric-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--dim);
-      margin-bottom: 3px;
-    }
-
-    .metric-value {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .metric-value.gold { color: #fbbf24; }
-    .metric-value.green { color: #34d399; }
-    .metric-value.blue { color: #7dd3fc; }
-    .metric-value.purple { color: #c4b5fd; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Tabs Navigasi Utama (4 Tab Terpadu) */
     .tabs {
-      display: flex;
-      gap: 6px;
-      margin-top: 18px;
-      padding: 4px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+      margin-top: 18px; padding: 4px; background: var(--bg-elev);
+      border: 1px solid var(--border); border-radius: 13px;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-
     .tab-btn {
-      flex: 1 0 auto;
-      min-height: 40px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 8px 13px;
-      white-space: nowrap;
-      transition: background 0.16s ease, color 0.16s ease;
-      -webkit-tap-highlight-color: transparent;
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 13px; font-weight: 600; min-height: 40px;
+      padding: 8px 10px; border-radius: 9px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
     }
-
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 0 0 1px var(--purple-border);
-    }
-
+    .tab-btn.active { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
     .tab-panel { display: none; margin-top: 14px; }
     .tab-panel.active { display: block; }
 
-    /* Card Generik */
-    .panel-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .card.quiz-highlight {
+      border-color: var(--rose-border);
+      background: radial-gradient(620px 240px at 0% 0%, rgba(244, 63, 94, 0.12), transparent 62%), var(--surface);
     }
-    .panel-card.tone-red { border-color: var(--red-border); }
-    .panel-card.tone-green { border-color: var(--green-border); }
-    .panel-card.tone-gold { border-color: var(--gold-border); }
-    .panel-card.tone-blue { border-color: var(--blue-border); }
-    .panel-card.tone-purple { border-color: var(--purple-border); }
-
-    .panel-card h2 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      line-height: 1.3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    .card.simple-highlight {
+      border-color: var(--amber-border);
+      background: radial-gradient(620px 230px at 0% 0%, rgba(245, 158, 11, 0.10), transparent 62%), var(--surface);
+    }
+    .card.ai-highlight {
+      border-color: var(--violet-border);
+      background: radial-gradient(620px 230px at 0% 0%, rgba(167, 139, 250, 0.10), transparent 62%), var(--surface);
+    }
+    .card.bug-highlight {
+      border-color: var(--rose-border);
+      background: radial-gradient(600px 220px at 0% 0%, rgba(244, 63, 94, 0.08), transparent 60%), var(--surface);
     }
 
-    .panel-card p.lead {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 13px;
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card h2 { margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-desc { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid var(--border-strong); color: var(--text-soft); background: rgba(255, 255, 255, 0.04);
+    }
+    .badge.rose { color: #fda4af; background: var(--rose-soft); border-color: var(--rose-border); }
+    .badge.emerald { color: #6ee7b7; background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .badge.amber { color: #fcd34d; background: var(--amber-soft); border-color: var(--amber-border); }
+    .badge.accent { color: #7dd3fc; background: var(--accent-soft); border-color: var(--accent-border); }
+    .badge.violet { color: #c4b5fd; background: var(--violet-soft); border-color: var(--violet-border); }
+
+    .bug-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .bug-box { background: rgba(7, 11, 18, 0.56); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px 14px; min-width: 0; }
+    .bug-box h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .bug-box.sym h3 { color: #fda4af; }
+    .bug-box.cause h3 { color: #fcd34d; }
+    .bug-box.sol h3 { color: #6ee7b7; }
+    .bug-box p, .bug-box li { margin: 0; font-size: 12.6px; color: var(--text-soft); line-height: 1.5; }
+    .bug-box ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 5px; }
+
+    .replace-table-wrap { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto; background: rgba(7, 11, 18, 0.56); }
+    table.replace-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 12.5px; }
+    table.replace-table th {
+      text-align: left; font-size: 10.8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--dim); padding: 10px 12px; border-bottom: 1px solid var(--border); background: rgba(12, 18, 29, 0.72);
+    }
+    table.replace-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.44; }
+    table.replace-table tr:last-child td { border-bottom: 0; }
+    .old-copy { color: #fda4af; text-decoration: line-through; text-decoration-color: rgba(244, 63, 94, 0.55); }
+    .new-copy { color: #6ee7b7; font-weight: 600; }
+    .safe-note {
+      margin-top: 11px; background: rgba(56, 189, 248, 0.09); border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md); padding: 10px 13px; font-size: 12.4px; color: #bae6fd; line-height: 1.48;
     }
 
-    .issue-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      color: #dbe4ef;
-      font-size: 13.5px;
-    }
-    .issue-list li strong { color: var(--text); }
+    .progress-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; gap: 8px; }
+    .progress-row strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .progress-track { height: 7px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 45%, #38bdf8 75%, #10b981 100%); border-radius: 999px; transition: width 0.22s ease; }
 
-    /* Dual Grid Status Terbaru */
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: rgba(7, 11, 18, 0.45); cursor: pointer;
     }
-
-    .status-box {
-      background: rgba(8, 13, 22, 0.56);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      min-width: 0;
+    .check-row input {
+      appearance: none; -webkit-appearance: none; width: 18px; height: 18px; min-width: 18px; margin: 2px 0 0;
+      border-radius: 5px; border: 1.5px solid rgba(148, 163, 184, 0.45); background: #0a101b;
+      display: grid; place-items: center; cursor: pointer;
     }
-    .status-box.ok { border-color: var(--green-border); }
-    .status-box.warn { border-color: var(--gold-border); }
-    .status-box.bad { border-color: var(--red-border); }
-    .status-box.purple { border-color: var(--purple-border); }
-
-    .status-box h3 {
-      margin: 0 0 6px;
-      font-size: 13px;
-      letter-spacing: 0.02em;
+    .check-row input:checked { background: var(--emerald); border-color: var(--emerald); }
+    .check-row input:checked::after {
+      content: ""; width: 5px; height: 8px; border: solid #042016;
+      border-width: 0 2.1px 2.1px 0; transform: rotate(42deg) translate(-0.5px, -0.5px);
     }
-    .status-box.ok h3 { color: #6ee7b7; }
-    .status-box.warn h3 { color: #fcd34d; }
-    .status-box.bad h3 { color: #fda4af; }
-    .status-box.purple h3 { color: #c4b5fd; }
+    .check-row span { font-size: 12.8px; color: var(--text-soft); line-height: 1.44; }
+    .check-row.done { background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.22); }
+    .check-row.done span { color: var(--dim); text-decoration: line-through; text-decoration-color: rgba(16, 185, 129, 0.55); }
 
-    .status-box ul {
-      margin: 0;
-      padding-left: 17px;
-      font-size: 12.6px;
-      color: #dbe4ef;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    /* Sub-switcher Tab 2 */
+    .pv-switcher {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      padding: 4px; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 14px;
     }
-
-    /* ============================================================
-       INTERACTIVE MINI DEMO: AltaStageAvatar (HRD + AI Live Sync)
-       ============================================================ */
-    .stage-demo-wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-      margin-top: 10px;
+    .pv-mode-btn {
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 600; min-height: 38px;
+      padding: 7px 8px; border-radius: 8px; cursor: pointer;
     }
+    .pv-mode-btn.active { background: var(--surface-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .pv-mode-panel { display: none; }
+    .pv-mode-panel.active { display: block; }
 
-    .stage-screen {
-      --stage-accent: #10b981;
-      --stage-glow: rgba(16, 185, 129, 0.25);
-      --lamp-glow: rgba(245, 158, 11, 0.28);
-      position: relative;
-      background:
-        radial-gradient(280px 160px at 50% 35%, var(--stage-glow), transparent 70%),
-        linear-gradient(180deg, #0b1628 0%, #091220 72%, #2c1b0e 72%, #1e1108 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 12px 14px;
-      overflow: hidden;
-      transition: background 0.35s ease, border-color 0.35s ease;
+    /* Simulasi ALTA Quiz Lab */
+    .quiz-shell {
+      max-width: 480px; margin: 0 auto; background: #070b12;
+      border: 1px solid var(--border-strong); border-radius: 20px;
+      padding: 14px; box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
     }
-    .stage-screen[data-mood="tenang"] { --stage-accent: #10b981; --stage-glow: rgba(16, 185, 129, 0.24); --lamp-glow: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.38); }
-    .stage-screen[data-mood="waspada"] { --stage-accent: #f59e0b; --stage-glow: rgba(245, 158, 11, 0.25); --lamp-glow: rgba(245, 158, 11, 0.32); border-color: rgba(245, 158, 11, 0.42); }
-    .stage-screen[data-mood="judes"] { --stage-accent: #f43f5e; --stage-glow: rgba(244, 63, 94, 0.28); --lamp-glow: rgba(244, 63, 94, 0.28); border-color: rgba(244, 63, 94, 0.45); }
-    .stage-screen[data-mood="diterima"] { --stage-accent: #34d399; --stage-glow: rgba(52, 211, 153, 0.34); --lamp-glow: rgba(52, 211, 153, 0.28); border-color: rgba(52, 211, 153, 0.55); }
-    .stage-screen[data-mood="thinking"] { --stage-accent: #38bdf8; --stage-glow: rgba(56, 189, 248, 0.25); --lamp-glow: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.40); }
-
-    .stage-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 2;
+    .quiz-admin-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: rgba(245, 158, 11, 0.09); border: 1px solid var(--amber-border);
+      border-radius: 11px; padding: 9px 11px; margin-bottom: 12px; font-size: 12px;
     }
-
-    .stage-loc {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(8, 13, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      padding: 3px 8px;
-      border-radius: 6px;
+    .quiz-admin-bar label { color: #fcd34d; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .quiz-penalty-inp {
+      width: 78px; background: #06090f; border: 1px solid var(--amber-border);
+      color: #fde68a; border-radius: 7px; padding: 5px 8px; font-family: var(--font-mono);
+      font-size: 14px; font-weight: 700; text-align: center;
     }
-
-    .stage-mood-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(8, 13, 22, 0.78);
-      border: 1px solid var(--stage-accent);
-      color: var(--stage-accent);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+    .quiz-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .quiz-stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 8px; text-align: center;
     }
+    .quiz-stat small { display: block; font-size: 10px; color: var(--dim); text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+    .quiz-stat strong { font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .quiz-stat strong.gold { color: #fcd34d; }
+    .quiz-stat strong.danger { color: #fda4af; }
 
-    .stage-main {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      position: relative;
-      z-index: 2;
-      min-height: 116px;
-      transition: min-height 0.2s ease;
+    .quiz-mentor {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 12px; border-radius: 13px;
+      border: 1px solid var(--emerald-border);
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.12), rgba(17, 24, 39, 0.96));
+      margin-bottom: 12px; transition: all 0.22s ease;
     }
-    .stage-screen.compact .stage-main {
-      min-height: 82px;
-      gap: 12px;
+    .quiz-mentor.angry {
+      border-color: var(--rose-border);
+      background: linear-gradient(120deg, rgba(244, 63, 94, 0.20), rgba(17, 24, 39, 0.96));
+      animation: mentorShake 0.35s ease;
     }
-
-    .avatar-svg {
-      width: 118px;
-      height: 108px;
-      flex-shrink: 0;
-      overflow: visible;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-      transition: width 0.2s ease, height 0.2s ease;
-    }
-    .stage-screen.compact .avatar-svg {
-      width: 74px;
-      height: 68px;
-    }
-
-    .stage-bubble {
-      flex: 1;
-      min-width: 0;
-      background: rgba(8, 13, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 3px solid var(--stage-accent);
-      border-radius: 10px;
-      padding: 9px 12px;
-    }
-
-    .stage-speaker {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--stage-accent);
-      margin-bottom: 3px;
-    }
-
-    .stage-quote {
-      font-size: 12.8px;
-      color: #e2e8f0;
-      line-height: 1.44;
-      margin: 0;
-    }
-
-    .stage-bar-wrap {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-    .stage-bar {
-      flex: 1;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .stage-bar-fill {
-      height: 100%;
-      width: 44%;
-      background: var(--stage-accent);
-      border-radius: 999px;
-      transition: width 0.35s ease, background 0.35s ease;
-    }
-
-    /* Keyframes Avatar (Pure CSS 60fps) */
-    .av-body { transform-origin: 60px 100px; animation: avBreathe 3.2s ease-in-out infinite; }
-    .av-head { transform-origin: 60px 58px; transition: transform 0.25s ease; }
-    .av-eyes { transform-origin: 60px 48px; animation: avBlink 4.6s infinite; }
-    .av-pupils { transition: transform 0.25s ease; }
-    .av-brow-l, .av-brow-r { transform-box: fill-box; transform-origin: center; transition: transform 0.25s ease; }
-    .av-mouth { transform-box: fill-box; transform-origin: center; transition: d 0.2s ease; }
-    .av-think-dots { opacity: 0; transition: opacity 0.2s ease; }
-    .av-sparkle { opacity: 0; transition: opacity 0.25s ease; }
-
-    .stage-screen[data-mood="tenang"] .av-brow-l { transform: rotate(-4deg) translateY(-1px); }
-    .stage-screen[data-mood="tenang"] .av-brow-r { transform: rotate(4deg) translateY(-1px); }
-
-    .stage-screen[data-mood="waspada"] .av-brow-l { transform: rotate(10deg) translateY(1px); }
-    .stage-screen[data-mood="waspada"] .av-brow-r { transform: rotate(-10deg) translateY(1px); }
-    .stage-screen[data-mood="waspada"] .av-pupils { transform: translateX(-2px); }
-
-    .stage-screen[data-mood="judes"] .av-head { animation: avShake 0.45s ease-in-out infinite; }
-    .stage-screen[data-mood="judes"] .av-brow-l { transform: rotate(18deg) translateY(3px); }
-    .stage-screen[data-mood="judes"] .av-brow-r { transform: rotate(-18deg) translateY(3px); }
-
-    .stage-screen[data-mood="diterima"] .av-head { animation: avNod 1.3s ease-in-out infinite; }
-    .stage-screen[data-mood="diterima"] .av-brow-l { transform: rotate(-8deg) translateY(-3px); }
-    .stage-screen[data-mood="diterima"] .av-brow-r { transform: rotate(8deg) translateY(-3px); }
-    .stage-screen[data-mood="diterima"] .av-sparkle { opacity: 1; animation: avPulse 1.2s ease-in-out infinite; }
-
-    .stage-screen[data-mood="thinking"] .av-head { transform: rotate(-4deg); }
-    .stage-screen[data-mood="thinking"] .av-pupils { transform: translate(2.5px, -2px); }
-    .stage-screen[data-mood="thinking"] .av-think-dots { opacity: 1; animation: avPulse 1s ease-in-out infinite; }
-
-    .stage-screen[data-speaking="true"] .av-mouth { animation: avTalk 0.24s ease-in-out infinite alternate; }
-
-    @keyframes avBreathe {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2.2px); }
-    }
-    @keyframes avBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.12); }
-    }
-    @keyframes avTalk {
-      from { transform: scaleY(0.55); }
-      to { transform: scaleY(1.45); }
-    }
-    @keyframes avShake {
+    @keyframes mentorShake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-2px); }
-      75% { transform: translateX(2px); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
-    @keyframes avNod {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(2.5px); }
+    .quiz-mentor-av {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 24px; background: #0c1424; border: 1px solid var(--border-strong); flex-shrink: 0;
     }
-    @keyframes avPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
+    .quiz-mentor-info { min-width: 0; flex: 1; }
+    .quiz-mentor-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+    .quiz-mentor-head strong { font-size: 13px; }
+    .quiz-mentor-info p { margin: 0; font-size: 12px; color: var(--text-soft); line-height: 1.4; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .av-body, .av-eyes, .av-head, .av-mouth, .av-think-dots, .av-sparkle {
-        animation: none !important;
-      }
+    .quiz-qcard { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px; }
+    .quiz-qmeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; font-size: 11px; flex-wrap: wrap; }
+    .quiz-qtext { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      appearance: none; width: 100%; text-align: left;
+      background: rgba(7, 11, 18, 0.65); border: 1px solid var(--border-strong);
+      color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 11px 12px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; transition: border-color 0.14s, background 0.14s;
     }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .quiz-opt .k { color: #7dd3fc; font-family: var(--font-mono); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--rose); background: rgba(244, 63, 94, 0.18); color: #fecdd3; }
+    .quiz-opt.correct { border-color: var(--emerald); background: rgba(16, 185, 129, 0.18); color: #d1fae5; }
+    .quiz-opt:disabled { cursor: not-allowed; opacity: 0.78; }
 
-    .demo-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .demo-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .demo-row-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--dim);
-      margin-right: 4px;
-    }
-    .demo-pill {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: rgba(8, 13, 22, 0.55);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      min-height: 32px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .demo-pill.active {
-      background: var(--purple-soft);
-      border-color: var(--purple-border);
-      color: #ddd6fe;
-    }
+    .quiz-log { margin-top: 10px; font-size: 11.5px; color: var(--muted); background: rgba(7, 11, 18, 0.55); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
 
-    /* Missing / File-Type Toggle Preview Grid */
-    .tag-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
+    /* Prompt Box */
+    .code-box { background: #06090f; border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); flex-wrap: wrap; }
+    .code-head span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 600; }
+    pre.code-pre { margin: 0; padding: 14px 15px; color: #e2e8f0; font-family: var(--font-mono); font-size: 12.1px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
 
-    .tag-card {
-      background: rgba(8, 13, 22, 0.58);
-      border: 1px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      min-width: 0;
+    .btn {
+      appearance: none; border: 1px solid var(--border-strong); background: var(--surface-2);
+      color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600;
+      min-height: 38px; padding: 7px 13px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer; white-space: nowrap;
     }
-    .tag-card strong {
-      display: block;
-      font-size: 12.5px;
-      color: #bae6fd;
-      margin-bottom: 2px;
-    }
-    .tag-card span {
-      display: block;
-      font-size: 11.8px;
-      color: var(--muted);
-      line-height: 1.38;
-    }
-    .tag-card.caution { border-color: var(--red-border); }
-    .tag-card.caution strong { color: #fda4af; }
-
-    /* Tabel Responsif */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: rgba(8, 13, 22, 0.45);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.8px;
-      min-width: 580px;
-    }
-
-    th, td {
-      padding: 9px 11px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--border);
-    }
-    tr:last-child td { border-bottom: 0; }
-
-    th {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    td.bad { color: #fda4af; }
-    td.good { color: #6ee7b7; }
-    td.warn { color: #fcd34d; }
-    td.purp { color: #c4b5fd; }
-
-    /* Highlight Alur Kas Baru (ANOS 1.000 G) */
-    .flow-box {
-      background: rgba(56, 189, 248, 0.07);
-      border: 1px solid var(--blue-border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-    }
-
-    .flow-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #7dd3fc;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .flow-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .flow-item {
-      background: rgba(8, 13, 22, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 9px 10px;
-      min-width: 0;
-    }
-    .flow-item-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
-    .flow-item-val { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
-    .down { color: #fda4af; }
-    .up { color: #34d399; }
-    .flat { color: #fbbf24; }
-
-    .flow-caption {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 8px;
-      line-height: 1.48;
-    }
-
-    /* Callout */
-    .callout {
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-size: 12.8px;
-      line-height: 1.5;
-      margin-top: 12px;
-    }
-    .callout.green { background: var(--green-soft); border: 1px solid var(--green-border); color: #d1fae5; }
-    .callout.gold { background: var(--gold-soft); border: 1px solid var(--gold-border); color: #fef3c7; }
-    .callout.purple { background: var(--purple-soft); border: 1px solid var(--purple-border); color: #ede9fe; }
-    .callout.red { background: var(--red-soft); border: 1px solid var(--red-border); color: #fecdd3; }
-
-    /* Code / Prompt Pre */
-    .code-box {
-      background: #060a12;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      flex-wrap: wrap;
-    }
-    .code-head span {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      font-family: var(--font-mono);
-    }
-
-    pre.code-pre {
-      margin: 0;
-      padding: 13px 14px;
-      color: #dbe4ef;
-      font-family: var(--font-mono);
-      font-size: 12.2px;
-      line-height: 1.58;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-x: auto;
-    }
-    pre.code-pre.scrollable {
-      max-height: 68vh;
-      overflow-y: auto;
-    }
-
-    /* Progress Ceklis */
-    .progress-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-
-    .progress-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 7px;
-      gap: 8px;
-    }
-    .progress-head strong { color: var(--text); font-variant-numeric: tabular-nums; }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #a78bfa 0%, #f59e0b 55%, #10b981 100%);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .chips-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .chips-row::-webkit-scrollbar { display: none; }
-
-    .chip {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .chip-num { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-    /* Accordion Sections */
-    .sections-list { display: flex; flex-direction: column; gap: 12px; }
-
-    details.spec-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      scroll-margin-top: 76px;
-    }
-    details.spec-card.tone-red { border-color: var(--red-border); }
-    details.spec-card.tone-gold { border-color: var(--gold-border); }
-    details.spec-card.tone-green { border-color: var(--green-border); }
-    details.spec-card.tone-blue { border-color: var(--blue-border); }
-    details.spec-card.tone-purple { border-color: var(--purple-border); }
-
-    details.spec-card > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    details.spec-card > summary::-webkit-details-marker { display: none; }
-
-    .summary-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-
-    .sec-badge {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-    }
-    .tone-red .sec-badge { background: var(--red-soft); border-color: var(--red-border); color: #fda4af; }
-    .tone-gold .sec-badge { background: var(--gold-soft); border-color: var(--gold-border); color: #fbbf24; }
-    .tone-green .sec-badge { background: var(--green-soft); border-color: var(--green-border); color: #34d399; }
-    .tone-blue .sec-badge { background: var(--blue-soft); border-color: var(--blue-border); color: #7dd3fc; }
-    .tone-purple .sec-badge { background: var(--purple-soft); border-color: var(--purple-border); color: #c4b5fd; }
-
-    .summary-text { min-width: 0; display: flex; flex-direction: column; }
-    .summary-title { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.3; }
-    .summary-meta { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-    .summary-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .chevron { width: 18px; height: 18px; color: var(--dim); transition: transform 0.2s ease; }
-    details.spec-card[open] .chevron { transform: rotate(180deg); }
-
-    .card-body { padding: 0 16px 14px; border-top: 1px solid var(--border); }
-
-    .check-list {
-      list-style: none;
-      margin: 10px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .check-item input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 19px;
-      height: 19px;
-      min-width: 19px;
-      margin: 2px 0 0;
-      border-radius: 6px;
-      border: 1.5px solid rgba(148, 163, 184, 0.45);
-      background: rgba(8, 13, 22, 0.7);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-    .check-item input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
-    .check-item input[type="checkbox"]:checked::after {
-      content: "";
-      width: 5px;
-      height: 9px;
-      border: solid #062118;
-      border-width: 0 2.2px 2.2px 0;
-      transform: rotate(42deg) translate(-0.5px, -0.5px);
-    }
-
-    .check-text { font-size: 13.5px; color: #dbe4ef; line-height: 1.48; overflow-wrap: anywhere; }
-    .check-item.done { background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.16); }
-    .check-item.done .check-text {
-      color: var(--dim);
-      text-decoration: line-through;
-      text-decoration-color: rgba(16, 185, 129, 0.55);
-    }
-
-    .deploy-note {
-      margin-top: 16px;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .deploy-note h2 { margin: 0 0 8px; font-size: 14.5px; color: #34d399; }
-    .deploy-note ol {
-      margin: 0;
-      padding-left: 20px;
-      color: #d1fae5;
-      font-size: 13.3px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .footer { margin-top: 18px; text-align: center; font-size: 12px; color: var(--dim); }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); border-color: rgba(125, 211, 252, 0.5); color: #051320; font-weight: 700; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.03); border-color: var(--border); color: var(--text-soft); }
+    .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(16px);
-      background: #17243b;
-      color: var(--text);
-      border: 1px solid var(--purple-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 90;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      max-width: calc(100vw - 32px);
-      text-align: center;
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px); background: #1a2438; color: var(--text);
+      border: 1px solid var(--accent-border); padding: 9px 16px; border-radius: 999px;
+      font-size: 12.8px; font-weight: 600; opacity: 0; pointer-events: none; z-index: 90;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 720px) {
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .status-grid, .flow-grid { grid-template-columns: 1fr; }
-      .tag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    .footer { margin-top: 20px; text-align: center; font-size: 11.8px; color: var(--dim); }
 
-    @media (max-width: 520px) {
-      .tag-grid { grid-template-columns: 1fr; }
-      .stage-main { flex-direction: column; align-items: stretch; text-align: left; }
-      .stage-main .avatar-svg { align-self: center; }
-      .stage-screen.compact .stage-main { flex-direction: row; align-items: center; }
-      .actions .btn { flex: 1 1 calc(50% - 4px); }
-      .actions .btn-purple, .actions .btn-blue { flex: 1 1 100%; }
+    @media (max-width: 780px) {
+      .bug-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    @media print {
-      body { background: #fff !important; color: #111 !important; padding: 0 !important; }
-      .topbar, .actions, .tabs, .chips-row, .summary-right, .toast, .btn, .demo-controls { display: none !important; }
-      .hero, .panel-card, details.spec-card, .deploy-note, .code-box, .flow-box, .flow-item, .status-box, .tag-card {
-        background: #fff !important;
-        color: #111 !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .tab-panel { display: block !important; }
-      pre.code-pre.scrollable { max-height: none !important; }
-      code { background: #f1f5f9 !important; color: #0f172a !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header Sticky 1 Baris -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">PT</div>
-        <div class="brand-text">
-          <div class="brand-title">PT SISTEM ALTA — Laporan Terpadu</div>
-          <div class="brand-sub">
-            <span class="dot-live" aria-hidden="true"></span>
-            <span>konhi-px/SISTEM_ALTA • 1 File Sumber Kebenaran</span>
-          </div>
+        <div class="brand-mark" aria-hidden="true">PT</div>
+        <div class="brand-meta">
+          <div class="brand-title">PT ALTA &bull; Laporan Terpadu</div>
+          <div class="brand-sub"><span class="status-dot"></span><span>Quiz AI, Simpel UI, Avatar, Admin &amp; &#9881;&#65039;</span></div>
         </div>
       </div>
-      <button type="button" class="btn btn-purple btn-sm" id="btnCopyBatch9Header">Salin Batch 9</button>
+      <span class="ver-pill">v2.13.11</span>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Card -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-badges">
-        <span class="pill purple">Baru: Animasi HRD ↔ AI Live</span>
-        <span class="pill blue">Batch 8: Laporan + R2</span>
-        <span class="pill green">Ruang Rekrutmen v2.13.11 Utuh</span>
-        <span class="pill gold">Update: 21 Des 2026</span>
-      </div>
-
-      <h1 id="heroTitle">Laporan Terpadu, Animasi HRD ↔ AI Live &amp; Spec Perbaikan</h1>
+    <section class="hero">
+      <div class="hero-eyebrow">Update Terbaru &bull; ALTA Quiz Lab (1000103199.jpg)</div>
+      <h1>AI Kuis Cerdas: Salah = Potong GOLD + AI Marah + Hapus &amp; Ganti Soal</h1>
       <p>
-        Seluruh temuan disatukan di file tunggal ini: analisis <strong>Ruang Rekrutmen (<code>HRD ALTA</code>)</strong> &amp; <strong>Ruang Obrolan Live (<code>Clara Wibowo</code>)</strong>, rancangan komponen tunggal <code>AltaStageAvatar</code> yang <strong>nyambung langsung dengan mood/state AI Live</strong> dan dipasang ke <strong>semua fitur</strong> (lengkap dengan demo interaktif), catatan tambahan batas <code>0/400</code>, roadmap <strong>9 batch aman</strong>, serta ceklis &amp; Master Prompt utuh.
+        Semua temuan &amp; aturan disatukan di satu file: <strong>(1) Quiz Lab cerdas</strong> (penalti GOLD diatur Admin, AI langsung marah, soal yang salah dihapus &amp; diganti soal baru), <strong>(2) Hapus teks teknis</strong> (<code>10.000.000 G</code>, <code>8-kantong</code>, dll.), <strong>(3) Avatar &amp; AI sesuai gender</strong>, <strong>(4) Fix menu <code>&#9881;&#65039;</code></strong>, dan <strong>(5) Modernisasi UI Admin</strong>.
       </p>
-
-      <div class="safety-banner">
-        <strong>Catatan Penting:</strong> JANGAN mengunggah file HTML ini ke folder repo / AI Studio (agar tidak ikut ter-commit seperti <code>public/assets/aistudio/*Master_Prompt*</code> pada <code>606fd8e</code>). Simpan di perangkat Anda sendiri, lalu salin teks prompt <strong>1 batch kecil per sesi</strong> ke <code>neo</code>.
-      </div>
-
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-label">Fokus Terbaru</div>
-          <div class="metric-value purple">Batch 9 • Animasi AI</div>
-        </div>
-        <div class="metric">
-          <div class="metric-label">Versi Rekrutmen</div>
-          <div class="metric-value green">v2.13.11 (Bersih)</div>
-        </div>
-        <div class="metric">
-          <div class="metric-label">Loop 8-Kantong</div>
-          <div class="metric-value gold">10.000.000 G</div>
-        </div>
-        <div class="metric">
-          <div class="metric-label">Progres Ceklis Spec</div>
-          <div class="metric-value" id="heroScope">0 / 75 selesai</div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-purple" id="btnCopyBatch9Hero">Salin Batch 9 (Animasi HRD ↔ AI + Semua Fitur)</button>
-        <button type="button" class="btn btn-blue" id="btnCopyBatch8Hero">Salin Batch 8 (Laporan + Upload R2)</button>
-        <button type="button" class="btn" id="btnDownloadHtml">Unduh .html</button>
-        <button type="button" class="btn" id="btnDownloadTxt">Unduh Prompt .txt</button>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Quiz Lab</div><div class="kpi-value rose">Salah = -G &amp; Ganti</div></div>
+        <div class="kpi"><div class="kpi-label">Penalti GOLD</div><div class="kpi-value amber">Diatur Admin</div></div>
+        <div class="kpi"><div class="kpi-label">Teks Global</div><div class="kpi-value accent">Simpel &amp; Bersih</div></div>
+        <div class="kpi"><div class="kpi-label">AI &amp; Avatar</div><div class="kpi-value violet">Sesuai Gender</div></div>
       </div>
     </section>
 
-    <!-- Navigasi 4 Tab Terpadu -->
-    <div class="tabs" role="tablist" aria-label="Bagian laporan terpadu">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-summary" id="btn-tab-summary">
-        1. Status &amp; Demo Animasi
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prompts" id="btn-tab-prompts">
-        2. Prompt Siap Salin (Batch)
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-checklist" id="btn-tab-checklist">
-        3. Ceklis Master Spec
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-raw" id="btn-tab-raw">
-        4. Master Prompt Utuh
-      </button>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-audit" id="btn-tab-audit">1. Audit &amp; Ceklis</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-preview" id="btn-tab-preview">2. Simulasi Kuis</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prompt" id="btn-tab-prompt">3. Prompt neo</button>
     </div>
 
-    <!-- TAB 1: Status Terbaru, Demo Interaktif Animasi HRD ↔ AI Live, Kajian R2, Kas & Roadmap 9 Batch -->
-    <section id="tab-summary" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-summary">
+    <!-- TAB 1 -->
+    <section id="tab-audit" class="tab-panel active" role="tabpanel">
+      <article class="card quiz-highlight">
+        <div class="card-head">
+          <div>
+            <h2>&#129504; Optimasi Cerdas ALTA Quiz Lab (<code>1000103199.jpg</code>)</h2>
+            <p class="card-desc">Analisis langsung layar <strong>LEVEL 3 &bull; ANOS &bull; 1.000 G</strong>: Mentor Quiz Lab masih pasif &amp; belum ada hukuman GOLD / hapus soal otomatis.</p>
+          </div>
+          <span class="badge rose">Baru &bull; Prioritas</span>
+        </div>
 
-      <!-- Bagian A: Update Screenshot Rekrutmen & Ruang Obrolan Live -->
-      <article class="panel-card tone-purple">
-        <h2>
-          <span>A. Update Terbaru: Ruang Rekrutmen vs Ruang Obrolan Live</span>
-          <span class="pill purple">Temuan Kunci</span>
-        </h2>
-        <p class="lead">
-          Hasil perbandingan langsung dua screenshot terakhir (<code>1000103183.jpg</code> &amp; <code>1000103181.jpg</code>) pada akun <code>Leen (ALTA-CNRA)</code>:
-        </p>
-
-        <div class="status-grid">
-          <div class="status-box ok">
-            <h3>&#10003; Yang Sudah Bagus (v2.13.11)</h3>
+        <div class="bug-grid">
+          <div class="bug-box sym">
+            <h3>Alur Saat Jawaban Salah</h3>
             <ul>
-              <li>Halaman <strong>Ruang Rekrutmen</strong> berjalan di <code>v2.13.11</code> dengan panggung animasi <strong><code>HRD ALTA</code></strong> yang ikonik (jendela hujan, lampu gantung, rak buku, avatar pelamar kecil, badge mood <code>Judes</code>).</li>
-              <li><strong>Ruang Obrolan Live</strong> sudah terhubung ke AI Live (<code>Clara Wibowo • HRD Manager</code>) lengkap dengan meteran emosi <code>Tenang • 44%</code>, progres <code>Giliran 0/7</code>, saran balasan cepat, &amp; tombol <code>Eskalasi ke Admin/Atasan</code>.</li>
+              <li><strong>GOLD Otomatis Berkurang:</strong> potong saldo pemain sebesar nominal <code>quizWrongPenaltyGold</code> (tidak boleh minus di bawah <code>0 G</code>).</li>
+              <li><strong>AI Langsung Marah:</strong> status <code>Mentor Quiz Lab</code> berubah ke merah <strong><code>Marah</code></strong> + komentar tegas yang sesuai konteks soal.</li>
+              <li><strong>Hapus &amp; Ganti Soal:</strong> soal yang salah langsung dihapus dari sesi/antrean pemain &amp; diganti soal baru secara otomatis.</li>
             </ul>
           </div>
-          <div class="status-box bad">
-            <h3>&#9888; Masalah Utama &amp; Bonus Temuan</h3>
+          <div class="bug-box cause">
+            <h3>Kendali di Konsol Admin</h3>
             <ul>
-              <li><strong>Animasi terputus dari AI Live:</strong> di dalam <em>Ruang Obrolan Live</em> (<code>Clara Wibowo • Tenang • 44%</code>), <strong>tidak ada animasi HRD sama sekali</strong> — area tengah kosong melompong!</li>
-              <li><strong>Animasi belum menyebar:</strong> fitur lain (mode <code>Jadi HRD</code>, <code>PvP</code>, <code>Antrean Ordal/Budi/Event</code>, <code>Simulasi &amp; Komplain AI</code>, <code>Kantor/Misi Bos</code>, <code>Quiz Lab</code>, <code>Banding/Kotak Hadiah</code>) belum memakai panggung reaksi HRD terpadu.</li>
-              <li><strong>Bonus — Batas <code>0/400</code> di Obrolan AI:</strong> selain <code>maks 240 karakter</code> di Misi &amp; Proyek, input chat AI juga terkunci <code>400</code> karakter.</li>
-              <li><strong>Bonus — Header sempit:</strong> tombol gembok kanan atas di <em>Ruang Rekrutmen</em> tampak sedikit mepet/terpotong di tepi kanan layar HP.</li>
+              <li><strong>Nominal Penalti G:</strong> input angka di Admin (contoh: <code>50 G</code>, <code>100 G</code>, atau <code>0</code> untuk mematikan sementara).</li>
+              <li><strong>Pencatatan Ledger:</strong> potongan masuk ke <code>Kas Kuis</code> / brankas secara atomik di <code>worker.js</code> (anti-race &amp; anti-dobel klik).</li>
+              <li><strong>Tanpa Hardcode:</strong> semua nilai dibaca langsung dari konfigurasi server agar langsung berlaku ke semua pemain.</li>
+            </ul>
+          </div>
+          <div class="bug-box sol">
+            <h3>Perapian Tambahan di Layar Kuis</h3>
+            <ul>
+              <li><strong>Avatar Mentor:</strong> ikuti <code>AI_PERSONA_REGISTRY</code> (nama &amp; gender cocok, tidak selalu pria tua).</li>
+              <li><strong>Soal Baru Cepat:</strong> <em>cache</em>/generator soal server-side dengan fallback bank soal agar pergantian instan tanpa macet.</li>
+              <li><strong>Bersih &amp; Simpel:</strong> tampilkan info ringkas seperti <code>Salah: -50 G • Soal diganti</code> di catatan bawah soal.</li>
             </ul>
           </div>
         </div>
       </article>
 
-      <!-- Bagian B: Demo Interaktif Komponen Animasi Tunggal (AltaStageAvatar) -->
-      <article class="panel-card tone-purple">
-        <h2>
-          <span>B. Pratinjau Konsep: 1 Mesin Animasi <code>AltaStageAvatar</code> (HRD ↔ AI Live)</span>
-          <span class="pill purple">Coba Klik State!</span>
-        </h2>
-        <p class="lead">
-          Ini simulasi ringan (murni SVG + CSS 60fps, tanpa library berat) tentang bagaimana <strong>1 komponen reusable</strong> bisa dipasang penuh di lobi utama sekaligus mode <strong>ringkas (compact)</strong> di atas <em>Ruang Obrolan Live</em> dan semua fitur lain — langsung bereaksi terhadap <strong>mood</strong>, <strong>persentase emosi</strong>, <strong>giliran</strong>, &amp; <strong>status bicara AI</strong>:
-        </p>
+      <article class="card simple-highlight">
+        <div class="card-head">
+          <div>
+            <h2>&#129529; Ringkasan Aturan Sebelumnya (Tetap Berlaku)</h2>
+            <p class="card-desc">Semua poin sebelumnya tetap masuk ke prompt gabungan di Tab 3.</p>
+          </div>
+          <span class="badge amber">Terpadu</span>
+        </div>
+        <div class="replace-table-wrap">
+          <table class="replace-table">
+            <thead>
+              <tr><th>Bagian</th><th>Ringkasan Perubahan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A. UI Simpel</strong></td><td>Hapus teks <code>10.000.000 G</code>, <code>10M</code>, <code>8-kantong</code>, <code>drift 0 G</code>, <code>ALTA-Chain v17</code>, <code>Closed-Loop</code> dari tampilan UI (backend tetap utuh).</td></tr>
+              <tr><td><strong>B. AI &amp; Avatar Gender</strong></td><td>Buat <code>AI_PERSONA_REGISTRY</code>: perempuan (<code>Clara</code>, <code>Sari</code>) pakai avatar perempuan; laki-laki (<code>Dion</code>, <code>HRD ALTA</code>) pakai avatar laki-laki. Hapus duplikasi <em>sedang mengetik...</em>.</td></tr>
+              <tr><td><strong>C. Fix Menu &#9881;&#65039;</strong></td><td>Pindahkan panel &amp; backdrop keluar dari <code>&lt;header&gt;</code> langsung ke <code>&lt;body&gt;</code> agar tidak terpotong ke atas layar; bump cache <code>sw.js</code>.</td></tr>
+              <tr><td><strong>D. UI Admin Modern</strong></td><td>11 tab &rarr; 4 grup bersih, Toggle Switch modern di <code>Social &amp; Kill-Switch</code>, input durasi 4 kolom + preset, filter Laporan Bug 2 kolom.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
 
-        <div class="stage-demo-wrap">
-          <div class="stage-screen" id="demoStage" data-mood="tenang" data-speaking="true">
-            <div class="stage-hud">
-              <span class="stage-loc" id="demoLoc">RUANG OBROLAN LIVE • AI</span>
-              <span class="stage-mood-badge" id="demoBadge">Tenang • 44%</span>
-            </div>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Ceklis Pengerjaan Gabungan (22 Poin)</h2>
+            <p class="card-desc">Progres tersimpan otomatis di perangkat Anda.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetChecks">Reset</button>
+        </div>
+        <div class="progress-row">
+          <span>Progres</span>
+          <strong id="progressText">0 / 22 selesai</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <ul class="checklist" id="checklist"></ul>
+      </article>
+    </section>
 
-            <div class="stage-main">
-              <!-- SVG Reusable Character -->
-              <svg class="avatar-svg" viewBox="0 0 120 110" role="img" aria-label="Pratinjau animasi karakter HRD sinkron AI">
-                <!-- Lampu gantung tipis -->
-                <line x1="60" y1="0" x2="60" y2="12" stroke="#64748b" stroke-width="2"></line>
-                <path d="M44 16 Q60 6 76 16 Z" fill="#ea580c" opacity="0.88"></path>
-                <!-- Sparkle Diterima -->
-                <g class="av-sparkle" fill="#34d399">
-                  <path d="M18 32 l2.5 5 l5 2.5 l-5 2.5 l-2.5 5 l-2.5 -5 l-5 -2.5 l5 -2.5 z"></path>
-                  <path d="M101 26 l2 4 l4 2 l-4 2 l-2 4 l-2 -4 l-4 -2 l4 -2 z"></path>
-                </g>
-                <!-- Thinking dots -->
-                <g class="av-think-dots" fill="#38bdf8">
-                  <circle cx="94" cy="36" r="3"></circle>
-                  <circle cx="102" cy="29" r="4"></circle>
-                  <circle cx="111" cy="21" r="5"></circle>
-                </g>
-                <!-- Badan / Kemeja / Blazer -->
-                <g class="av-body">
-                  <path id="avJacket" d="M22 108 C22 79 40 72 60 72 C80 72 98 79 98 108 Z" fill="#e2e8f0"></path>
-                  <path id="avInner" d="M49 72 L60 88 L71 72 Z" fill="#f8fafc"></path>
-                  <path id="avTie" d="M57 78 L63 78 L65 103 L60 108 L55 103 Z" fill="#ef4444"></path>
-                  <!-- Leher -->
-                  <rect x="52" y="64" width="16" height="12" rx="4" fill="#f5c99f"></rect>
-                </g>
-                <!-- Kepala -->
-                <g class="av-head">
-                  <!-- Rambut belakang (khusus Clara/female) -->
-                  <path id="avHairBack" d="M31 44 C31 24 89 24 89 44 L92 72 Q84 74 79 68 L79 52 L41 52 L41 68 Q36 74 28 72 Z" fill="#1e293b" opacity="0"></path>
-                  <!-- Telinga -->
-                  <circle cx="33" cy="50" r="5" fill="#eab88a"></circle>
-                  <circle cx="87" cy="50" r="5" fill="#eab88a"></circle>
-                  <!-- Wajah -->
-                  <rect x="35" y="25" width="50" height="44" rx="22" fill="#f6cda6"></rect>
-                  <!-- Rambut atas -->
-                  <path id="avHairTop" d="M35 42 C35 20 85 20 85 42 C82 32 70 29 60 29 C50 29 38 32 35 42 Z" fill="#f1f5f9"></path>
-                  <!-- Alis -->
-                  <rect class="av-brow-l" x="43" y="40" width="12" height="3" rx="1.5" fill="#cbd5e1"></rect>
-                  <rect class="av-brow-r" x="65" y="40" width="12" height="3" rx="1.5" fill="#cbd5e1"></rect>
-                  <!-- Mata & Pupil -->
-                  <g class="av-eyes">
-                    <rect x="44" y="46" width="10" height="7" rx="3.5" fill="#ffffff"></rect>
-                    <rect x="66" y="46" width="10" height="7" rx="3.5" fill="#ffffff"></rect>
-                    <g class="av-pupils" fill="#0f172a">
-                      <circle cx="49" cy="49.5" r="2.6"></circle>
-                      <circle cx="71" cy="49.5" r="2.6"></circle>
-                    </g>
-                  </g>
-                  <!-- Kacamata -->
-                  <g id="avGlasses" fill="none" stroke="#eab308" stroke-width="2">
-                    <rect x="41" y="44" width="16" height="11" rx="3"></rect>
-                    <rect x="63" y="44" width="16" height="11" rx="3"></rect>
-                    <line x1="57" y1="49" x2="63" y2="49"></line>
-                  </g>
-                  <!-- Mulut -->
-                  <path class="av-mouth" id="avMouth" d="M51 60 Q60 66 69 60" fill="none" stroke="#9f1239" stroke-width="2.6" stroke-linecap="round"></path>
-                </g>
-              </svg>
+    <!-- TAB 2: Simulasi Interaktif ALTA Quiz Lab -->
+    <section id="tab-preview" class="tab-panel" role="tabpanel">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Simulasi Live: ALTA Quiz Lab</h2>
+            <p class="card-desc">Coba pilih jawaban <strong>salah</strong> untuk melihat GOLD langsung dipotong, AI marah, dan soal lama langsung dihapus &amp; diganti soal baru.</p>
+          </div>
+          <span class="badge emerald">Interaktif</span>
+        </div>
 
-              <div class="stage-bubble">
-                <div class="stage-speaker">
-                  <span id="demoSpeaker">Clara Wibowo (HRD Manager)</span>
-                  <span id="demoStateTag" style="color: #94a3b8; font-weight: 600;">AI Live • Bicara</span>
-                </div>
-                <p class="stage-quote" id="demoQuote">
-                  "Selamat datang. Bisa ceritakan singkat bagaimana Anda menjalankan peran dan menjaga standar SOP?"
-                </p>
-                <div class="stage-bar-wrap">
-                  <span>Giliran <strong id="demoTurn">0/7</strong></span>
-                  <div class="stage-bar"><div class="stage-bar-fill" id="demoBarFill"></div></div>
-                  <span id="demoPct">44%</span>
-                </div>
+        <div class="quiz-shell">
+          <div class="quiz-admin-bar">
+            <label for="simPenaltyInp">Atur Penalti Admin (Salah = -G):</label>
+            <input type="number" class="quiz-penalty-inp" id="simPenaltyInp" min="0" max="5000" step="10" value="50">
+          </div>
+
+          <div class="quiz-stats">
+            <div class="quiz-stat"><small>Gold Anda</small><strong class="gold" id="simGold">1.000 G</strong></div>
+            <div class="quiz-stat"><small>Soal Terhapus</small><strong class="danger" id="simDeleted">0</strong></div>
+            <div class="quiz-stat"><small>Skor Benar</small><strong id="simScore">0</strong></div>
+          </div>
+
+          <div class="quiz-mentor" id="simMentor">
+            <div class="quiz-mentor-av" id="simMentorAv">&#128105;&#8205;&#127979;</div>
+            <div class="quiz-mentor-info">
+              <div class="quiz-mentor-head">
+                <strong>Mentor Quiz Lab</strong>
+                <span class="badge emerald" id="simMentorBadge">Tenang</span>
               </div>
+              <p id="simMentorMsg">Level 3: baca soal dengan cermat sebelum menjawab.</p>
             </div>
           </div>
 
-          <div class="demo-controls">
-            <div class="demo-row">
-              <span class="demo-row-label">Mood AI:</span>
-              <button type="button" class="demo-pill active" data-demo-mood="tenang">Tenang • 44%</button>
-              <button type="button" class="demo-pill" data-demo-mood="thinking">Berpikir…</button>
-              <button type="button" class="demo-pill" data-demo-mood="waspada">Waspada • 68%</button>
-              <button type="button" class="demo-pill" data-demo-mood="judes">Judes • 89%</button>
-              <button type="button" class="demo-pill" data-demo-mood="diterima">Puas / Diterima</button>
+          <div class="quiz-qcard">
+            <div class="quiz-qmeta">
+              <span class="badge accent" id="simQLevel">LEVEL 3</span>
+              <span class="badge rose" id="simPenaltyTag">Salah: -50 G &amp; Hapus Soal</span>
             </div>
-            <div class="demo-row">
-              <span class="demo-row-label">Karakter:</span>
-              <button type="button" class="demo-pill active" data-demo-persona="clara">Clara Wibowo</button>
-              <button type="button" class="demo-pill" data-demo-persona="hrd_alta">HRD ALTA</button>
-              <button type="button" class="demo-pill" data-demo-persona="ceo">CEO / Klien</button>
-              <span class="demo-row-label" style="margin-left: 8px;">Ukuran:</span>
-              <button type="button" class="demo-pill" id="demoCompactToggle">Mode Compact</button>
-            </div>
+            <p class="quiz-qtext" id="simQText"></p>
+            <div class="quiz-opts" id="simQOpts"></div>
           </div>
-        </div>
 
-        <h3 style="margin: 16px 0 6px; font-size: 13.5px; color: #ddd6fe;">Peta Pemasangan Animasi HRD di Seluruh Fitur:</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Fitur / Halaman</th>
-                <th>Mode Tampil</th>
-                <th>Sinkronisasi Animasi</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ruang Obrolan Live (AI Live)</strong></td>
-                <td class="purp"><code>compact</code> sticky di atas chat</td>
-                <td>Langsung terikat ke persona (mis. <code>Clara Wibowo</code>), meteran emosi (<code>44%</code> → ekspresi/lampu/warna), status mengetik (<code>thinking</code>), lip-sync bicara saat balasan AI tiba, &amp; reaksi tombol <code>Eskalasi</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Latihan / Wawancara HRD AI</strong></td>
-                <td class="purp"><code>full</code> (panggung utama)</td>
-                <td>Menyatukan panggung <code>HRD ALTA</code> dengan state AI: tak lagi beda mood antara panggung utama dan sesi AI Live.</td>
-              </tr>
-              <tr>
-                <td><strong>Antrean Spesial</strong> (<code>Tono Ordal</code>, <code>Budi Fotokopi</code>, <code>Event</code>)</td>
-                <td class="purp"><code>full</code> + prop/tema</td>
-                <td>Mengganti gaya rambut/dasi/lampu/badge nama dan dialog reaksi otomatis saat diklik.</td>
-              </tr>
-              <tr>
-                <td><strong>6 Mode Rekrutmen &amp; PvP</strong> (<code>Pelamar</code>, <code>Jadi HRD</code>, <code>PvP Online</code>, <code>1 HP</code>, <code>2-Tab</code>, <code>Duel AI</code>)</td>
-                <td class="purp"><code>full</code> / <code>dual</code></td>
-                <td>Di <code>Pelamar</code> tampil HRD; di <code>Jadi HRD</code> tampil kandidat yang bereaksi; di <code>PvP Online</code> sinkron dengan status lawan (mengetik, menjawab, vonis <code>DITERIMA/DITOLAK</code>).</td>
-              </tr>
-              <tr>
-                <td><strong>Simulasi &amp; Komplain AI (4 Persona)</strong></td>
-                <td class="purp"><code>compact</code> di atas chat</td>
-                <td>Setiap persona (<em>Komplain Pelanggan, Klien, HRD, CEO</em>) punya preset wajah/blazer/warna &amp; meteran tensi hidup.</td>
-              </tr>
-              <tr>
-                <td><strong>Kantor PT ALTA</strong> (Misi Bos, Proyek, Absensi, Rapat)</td>
-                <td class="purp"><code>mini</code> header strip</td>
-                <td>Reaksi Bos/HRD saat kirim laporan progres, absen tepat waktu/telat, dapat SP, pujian, atau promosi.</td>
-              </tr>
-              <tr>
-                <td><strong>ALTA Quiz Lab, Banding &amp; Kotak Hadiah</strong></td>
-                <td class="purp"><code>mini</code> banner reaksi</td>
-                <td>Penguji/HRD mengangguk &amp; sparkle saat jawaban benar / banding diterima / hadiah &amp; slip gaji masuk; cemberut ringan saat salah/ditolak.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-      <!-- Bagian C: Kajian Teknis Jujur (12 Juta Kata / Unlimited + PDF/File/Video) -->
-      <article class="panel-card tone-blue">
-        <h2>
-          <span>C. Kajian Teknis: "12 Juta Kata / Unlimited" + Upload PDF, File &amp; Video</span>
-          <span class="pill blue">KV vs Cloudflare R2</span>
-        </h2>
-        <p class="lead">
-          Agar aplikasi tidak crash atau kena HTTP 413/OOM di Cloudflare, teks raksasa dan file media tidak boleh ditaruh di <code>ALTA_KV</code> atau <code>localStorage</code>:
-        </p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Jalur Penyimpanan</th>
-                <th>Batas Teknis Nyata</th>
-                <th>Cocok Untuk</th>
-                <th>Risiko / Biaya</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong><code>&lt;textarea&gt;</code> + <code>localStorage</code></strong></td>
-                <td class="bad">±5–10 MB; HP freeze di atas ±200.000 karakter</td>
-                <td>Draft sementara ringan</td>
-                <td class="bad">12 juta kata (±75–100 MB) = <strong>Crash</strong></td>
-              </tr>
-              <tr>
-                <td><strong><code>ALTA_KV</code> (Workers KV)</strong></td>
-                <td class="warn">Maks <strong>25 MiB/key</strong>; gratis <strong>1 GB</strong>; RAM <strong>128 MB</strong></td>
-                <td>Metadata, toggle Admin, teks laporan aman (mis. 50.000 karakter di key terpisah)</td>
-                <td class="bad">Video/PDF/12 juta kata jebol kuota</td>
-              </tr>
-              <tr>
-                <td><strong><code>Cloudflare R2</code> (<code>ALTA_FILES</code>)</strong></td>
-                <td class="good">Single <strong>5 GiB</strong>; multipart <strong>4.995 TiB</strong>; gratis <strong>10 GB/bln</strong>, egress <strong>gratis</strong></td>
-                <td class="good"><strong>PDF, Dokumen (s/d 12 juta kata), Gambar, Audio &amp; Video</strong></td>
-                <td class="good">Wajib direct/multipart upload + kuota Admin</td>
-              </tr>
-              <tr>
-                <td><strong>Link Eksternal (HTTPS)</strong></td>
-                <td class="good"><strong>0 MB</strong> beban server, tanpa R2</td>
-                <td class="good">Video besar, Drive, Loom, GitHub</td>
-                <td class="good">Langsung aktif detik ini juga</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout gold" style="margin-top: 10px;">
-          <strong>Update Temuan Baru (`0/400` di Ruang Obrolan Live):</strong>
-          Selain <code>maks 240 karakter</code> di <em>Misi &amp; Proyek</em>, input chat AI di <em>Ruang Obrolan Live</em> terkunci <code>0/400</code>. Untuk <strong>laporan non-AI</strong> boleh dinaikkan ke <code>50.000</code>–<code>R2 Unlimited</code>; sedangkan untuk <strong>obrolan AI Live</strong>, disarankan naik ke <code>1.000–2.000 karakter</code> (bukan jutaan kata agar kuota token AI &amp; responsivitas tidak jebol!), dengan dukungan lampiran ringkas/link HTTPS bila perlu.
-        </div>
-
-        <div class="tag-grid">
-          <div class="tag-card"><strong>Link Eksternal (HTTPS)</strong><span>Aktif tanpa R2 (0 MB beban server).</span></div>
-          <div class="tag-card"><strong>PDF &amp; Dokumen Teks</strong><span><code>.pdf .txt .md .csv .docx .xlsx .pptx</code></span></div>
-          <div class="tag-card"><strong>Gambar / Screenshot</strong><span><code>.jpg .jpeg .png .webp</code></span></div>
-          <div class="tag-card"><strong>Video Progres</strong><span><code>.mp4 .webm .mov</code> (wajib R2 multipart)</span></div>
-          <div class="tag-card"><strong>Audio / Voice Note</strong><span><code>.mp3 .wav .m4a .ogg</code></span></div>
-          <div class="tag-card caution"><strong>Blokir Keras Anti-XSS</strong><span><code>.zip</code> default OFF. Blokir: <code>.html .svg .js .exe .apk .php .sh</code></span></div>
-        </div>
-      </article>
-
-      <!-- Bagian D: Target Alur Kas & Auto-Payroll -->
-      <article class="panel-card tone-gold">
-        <h2>
-          <span>D. Target Alur Kas: Auto-Payroll &amp; Kas Admin Nyata</span>
-          <span class="pill gold">Kasus ANOS 1.000 G</span>
-        </h2>
-        <div class="flow-box">
-          <div class="flow-title">
-            <span>Audit: <code>SAL_ALTA-HLN7_2026-12_085</code> (1.000 G)</span>
-            <span>Auto-Deduct • Terima Beres</span>
+          <div class="quiz-log" id="simLog">Status: Siap. Coba klik salah satu opsi jawaban di atas.</div>
+          <div style="margin-top: 10px; text-align: center;">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetQuizSim">Ulang Simulasi Kuis</button>
           </div>
-          <div class="flow-grid">
-            <div class="flow-item">
-              <div class="flow-item-label">Kas Admin (Hero &amp; Pill)</div>
-              <div class="flow-item-val">10.000.000 → <span class="down">9.999.000 G</span></div>
-            </div>
-            <div class="flow-item">
-              <div class="flow-item-label">Akun Player (ANOS)</div>
-              <div class="flow-item-val">Langsung Masuk <span class="up">+1.000 G</span></div>
-            </div>
-            <div class="flow-item">
-              <div class="flow-item-label">Total Loop 8-Kantong</div>
-              <div class="flow-item-val"><span class="flat">Tetap 10.000.000 G</span> (drift 0)</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Bagian E: Arsip Insiden 606fd8e -->
-      <article class="panel-card tone-red">
-        <h2>
-          <span>E. Arsip Insiden Commit <code>606fd8e</code> (Pelajaran Wajib)</span>
-          <span class="pill red">Jangan Ulangi</span>
-        </h2>
-        <ol class="issue-list">
-          <li><strong>Hindari refactor massal ke <code>main</code>:</strong> <code>606fd8e</code> gagal <code>X 3 / 5</code>, mengganti Capacitor ke Express, menghapus <code>compareSemver</code> di <code>alta-updater.js</code>, dan sempat memotong 6 kartu menu portal. Screenshot terbaru sudah menampilkan <strong><code>v2.13.11</code></strong> kembali bersih!</li>
-          <li><strong>Jaga repo dari file prompt:</strong> jangan commit file <code>*Master_Prompt*</code> ke <code>public/assets/aistudio/</code>.</li>
-          <li><strong>Aturan 1 layar = 1 tampilan GOLD:</strong> di <em>Ruang Rekrutmen</em>, pastikan saldo tidak dobel saat migrasi header <code>⚙️</code>.</li>
-        </ol>
-      </article>
-
-      <!-- Bagian F: Roadmap 9 Batch Aman -->
-      <article class="panel-card tone-purple">
-        <h2>
-          <span>F. Roadmap Eksekusi Aman (9 Batch Kecil)</span>
-          <span class="pill purple">1 Batch = 1 Branch/PR</span>
-        </h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Batch</th>
-                <th>Fokus</th>
-                <th>File yang Boleh Disentuh</th>
-                <th>Batas Ketat</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1</strong></td>
-                <td>Pastikan rollback <code>606fd8e</code> → <code>db01c24</code> bersih</td>
-                <td>Cek via <code>git status</code> / <code>git diff</code></td>
-                <td>Tanpa <code>*Master_Prompt*</code>, Capacitor utuh, CI hijau</td>
-              </tr>
-              <tr>
-                <td><strong>2</strong></td>
-                <td>Audit <code>SAL_ALTA-HLN7_2026-12_085</code> + Auto-Payroll + Kas Admin turun nyata</td>
-                <td><code>worker.js</code> (parsial), <code>wrangler.toml</code> (cron), <code>js/admin-economy.js</code></td>
-                <td>Jangan sentuh <code>bun.lock</code> / <code>alta-updater.js</code></td>
-              </tr>
-              <tr>
-                <td><strong>3</strong></td>
-                <td>Patch bug &amp; keamanan inti <code>worker.js</code> (WITA, <code>/status</code>, auth, CORS, hash, TTL)</td>
-                <td><code>worker.js</code> (parsial)</td>
-                <td>Tanpa hapus route mana pun</td>
-              </tr>
-              <tr>
-                <td><strong>4</strong></td>
-                <td>Bug kritis PvP <code>HRD vs Pelamar</code></td>
-                <td><code>worker.js</code> (<code>/api/interview/room/*</code>), <code>js/wawancara-*.js</code>, <code>css/wawancara.css</code></td>
-                <td>Uji di 2 HP sebelum merge</td>
-              </tr>
-              <tr>
-                <td><strong>5</strong></td>
-                <td>Blockchain + standar Bitcoin (<code>Double SHA-256</code>, <code>Merkle</code>, <code>ECDSA</code>, anchor)</td>
-                <td><code>worker.js</code> (modul chain), audit <code>js/admin-economy.js</code></td>
-                <td>Secret wajib di Cloudflare, tanpa private key di repo</td>
-              </tr>
-              <tr>
-                <td><strong>6</strong></td>
-                <td>Header <code>⚙️</code> (tutup saat scroll, cegah gembok terpotong) + <strong>1 layar = 1 GOLD</strong> + kata yatim Portal</td>
-                <td><code>index.html</code>, <code>kuis.html</code>, <code>wawancara.html</code>, CSS/JS terkait</td>
-                <td>Pertahankan semua 10 kartu &amp; handler asli</td>
-              </tr>
-              <tr>
-                <td><strong>7</strong></td>
-                <td>Modernisasi UI <code>admin.html</code></td>
-                <td><code>admin.html</code>, <code>css/admin-it.css</code>, <code>js/admin-shell.js</code></td>
-                <td>Jangan ubah alur login 3-lapis</td>
-              </tr>
-              <tr>
-                <td class="good"><strong>8</strong></td>
-                <td>Laporan Panjang (hapus 240 &amp; audit <code>0/400</code>) + Toggle Upload Admin + R2 (<code>ALTA_FILES</code>)</td>
-                <td><code>worker.js</code> (<code>/api/reports/*</code>), <code>wrangler.toml</code>, modal Misi/Proyek, panel Admin</td>
-                <td>Validasi magic bytes, anti-XSS, jangan simpan video di KV</td>
-              </tr>
-              <tr>
-                <td class="purp"><strong>9 (Baru)</strong></td>
-                <td><strong>Animasi HRD Utama Sinkron AI Live (<code>AltaStageAvatar</code>) + Pasang di Semua Fitur</strong></td>
-                <td><code>js/alta-stage-avatar.js</code> (baru), <code>css/alta-stage-avatar.css</code> (baru), hook di <code>wawancara-*</code>, chat AI, kantor/misi, kuis, banding/hadiah</td>
-                <td>Pure SVG+CSS 60fps, tanpa library berat, dukung <code>prefers-reduced-motion</code></td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </article>
     </section>
 
-    <!-- TAB 2: Prompt Siap Salin Per Batch -->
-    <section id="tab-prompts" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-prompts">
+    <!-- TAB 3: Prompt Siap Salin untuk neo -->
+    <section id="tab-prompt" class="tab-panel" role="tabpanel">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Prompt Gabungan untuk <code>neo</code></h2>
+            <p class="card-desc">Sudah mencakup <strong>ALTA Quiz Lab (penalti G + AI marah + hapus &amp; ganti soal)</strong>, <strong>UI Simpel</strong>, <strong>Avatar &amp; AI Gender</strong>, <strong>Fix Menu &#9881;&#65039;</strong>, dan <strong>UI Admin Modern</strong>.</p>
+          </div>
+          <span class="badge emerald">Siap Salin</span>
+        </div>
 
-      <!-- Prompt Terbaru: Batch 9 -->
-      <article class="panel-card tone-purple">
-        <h2>
-          <span>Batch 9 (Terbaru) — Animasi HRD Utama Sinkron AI Live &amp; Pasang di Semua Fitur</span>
-          <span class="pill purple">Siap Kirim</span>
-        </h2>
-        <p class="lead">
-          Menyatukan panggung animasi <strong><code>HRD ALTA</code></strong> dengan <strong>Ruang Obrolan Live (<code>Clara Wibowo</code>)</strong> menggunakan 1 komponen reusable ringan (<code>AltaStageAvatar</code>), lalu memasangnya ke semua mode Rekrutmen/PvP, Simulasi &amp; Komplain AI, Kantor/Misi Bos, Quiz Lab, dan Banding/Kotak Hadiah.
-        </p>
         <div class="code-box">
           <div class="code-head">
-            <span>prompt-batch-9-animasi-hrd-ai.txt</span>
-            <button type="button" class="btn btn-purple btn-sm" id="btnCopyBatch9">Salin Batch 9</button>
+            <span>prompt-alta-terpadu-dengan-quiz.txt</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyPrompt">Salin Prompt</button>
           </div>
-          <pre class="code-pre" id="preBatch9"></pre>
+          <pre class="code-pre" id="promptPre"></pre>
         </div>
       </article>
-
-      <!-- Batch 8 -->
-      <article class="panel-card tone-blue">
-        <h2>
-          <span>Batch 8 — Laporan Panjang (Hapus 240 &amp; Audit 0/400) + Upload PDF/File/Video (Toggle Admin + R2)</span>
-          <span class="pill blue">Siap Kirim</span>
-        </h2>
-        <p class="lead">
-          Menghapus batas sempit <code>maks 240 karakter</code> di modal <em>Misi &amp; Proyek</em> (plus menaikkan batas wajar <code>0/400</code> di chat AI Live), menambahkan arsitektur teks raksasa &amp; upload file aman via <strong>Cloudflare R2</strong>, serta toggle granular per tipe file di Admin.
-        </p>
-        <div class="code-box">
-          <div class="code-head">
-            <span>prompt-batch-8-laporan-dan-upload.txt</span>
-            <button type="button" class="btn btn-blue btn-sm" id="btnCopyBatch8">Salin Batch 8</button>
-          </div>
-          <pre class="code-pre" id="preBatch8"></pre>
-        </div>
-      </article>
-
-      <!-- Opsi A (Arsip Rollback) -->
-      <article class="panel-card tone-green">
-        <h2>
-          <span>Arsip Opsi A — Rollback Bersih ke <code>db01c24</code> (<code>v2.13.11</code>)</span>
-          <span class="pill green">Arsip</span>
-        </h2>
-        <div class="code-box">
-          <div class="code-head">
-            <span>prompt-opsi-a-rollback.txt</span>
-            <button type="button" class="btn btn-green btn-sm" id="btnCopyOpsiA">Salin Opsi A</button>
-          </div>
-          <pre class="code-pre" id="preOpsiA"></pre>
-        </div>
-        <div class="code-box">
-          <div class="code-head">
-            <span>bash (non-destructive git revert)</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnCopyGitCmd">Salin Bash</button>
-          </div>
-          <pre class="code-pre" id="preGitCmd"></pre>
-        </div>
-      </article>
-
-      <!-- Opsi B (Arsip Tambal v2.14.0) -->
-      <article class="panel-card tone-gold">
-        <h2>
-          <span>Arsip Opsi B — Tambal <code>v2.14.0</code></span>
-          <span class="pill gold">Arsip</span>
-        </h2>
-        <div class="code-box">
-          <div class="code-head">
-            <span>prompt-opsi-b-patch-v214.txt</span>
-            <button type="button" class="btn btn-primary btn-sm" id="btnCopyOpsiB">Salin Opsi B</button>
-          </div>
-          <pre class="code-pre" id="preOpsiB"></pre>
-        </div>
-      </article>
-
-      <aside class="deploy-note" style="margin-top: 0;">
-        <h2>&#10003; Langkah Wajib Setelah Deploy</h2>
-        <ol>
-          <li><strong>Uji Batch 9 di HP:</strong> buka <em>Ruang Rekrutmen → Latihan / Wawancara HRD AI</em>, lalu buka <em>Ruang Obrolan Live</em> (<code>Clara Wibowo</code>) — pastikan panggung animasi muncul di atas chat, berubah saat AI mengetik/membalas, dan ikut bereaksi saat persentase emosi berubah. Uji juga <code>Antrean Ordal/Budi/Event</code>, <code>PvP</code>, <code>Simulasi AI</code>, <code>Misi Bos</code>, dan <code>Quiz Lab</code>.</li>
-          <li><strong>Setup Cloudflare R2 (untuk Batch 8):</strong> buat bucket R2 lalu bind sebagai <code>ALTA_FILES</code> di <code>wrangler.toml</code> agar upload PDF, dokumen jutaan kata, gambar, audio &amp; video aktif penuh.</li>
-          <li><strong>Cloudflare Secrets (Batch 2 &amp; 5):</strong> pastikan <code>CHAIN_SIGNING_PRIVATE_KEY</code>, <code>ADMIN_SECRET</code>, dan <code>MASTER_KEY_SEED</code> terpasang.</li>
-          <li>Lakukan <strong>hard refresh / hapus cache situs</strong> di Brave HP setelah deploy agar aset <code>sw.js</code> terbaru langsung dimuat.</li>
-        </ol>
-      </aside>
-    </section>
-
-    <!-- TAB 3: Ceklis Master Spec Lengkap (10 Bagian: 0..9) -->
-    <section id="tab-checklist" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-checklist">
-      <div class="progress-wrap">
-        <div class="progress-head">
-          <span>Progres Ceklis Master Spec (10 Bagian)</span>
-          <strong id="progressText">0 / 75 selesai (0%)</strong>
-        </div>
-        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" id="progressBar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="actions" style="margin-top: 12px;">
-          <button type="button" class="btn btn-sm" id="btnToggleAll">Buka Semua</button>
-          <button type="button" class="btn btn-danger-soft btn-sm" id="btnResetChecks">Reset Ceklis</button>
-        </div>
-      </div>
-
-      <nav class="chips-row" aria-label="Lompat cepat ke bagian" id="chipsRow"></nav>
-      <div class="sections-list" id="sectionsList"></div>
-    </section>
-
-    <!-- TAB 4: Master Prompt Utuh (Referensi Arsip v5) -->
-    <section id="tab-raw" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-raw">
-      <div class="panel-card tone-red" style="padding: 12px 14px; margin-bottom: 12px;">
-        <p style="margin: 0; font-size: 13px; color: #fecdd3;">
-          <strong>Peringatan:</strong> Tab ini hanya sebagai <strong>referensi arsip utuh (v5)</strong> yang mencakup seluruh bagian (termasuk <strong>Batch 8 Laporan/R2</strong> &amp; <strong>Batch 9 Animasi HRD ↔ AI Live</strong>). Jangan ditempel sekaligus dalam 1 prompt ke <code>neo</code> — selalu kirim 1 batch kecil per sesi dari tab <strong>Prompt Siap Salin</strong>.
-        </p>
-      </div>
-      <div class="code-box">
-        <div class="code-head">
-          <span>prompt-neo-sistem-alta-arsip-v5.txt</span>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-ghost btn-sm" id="btnDownloadTxtTab">Unduh .txt</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btnCopyRaw">Salin Teks Utuh</button>
-          </div>
-        </div>
-        <pre class="code-pre scrollable" id="rawPromptPre"></pre>
-      </div>
     </section>
 
     <footer class="footer">
-      PT SISTEM ALTA • Laporan Tunggal Terpadu (offline-friendly, tanpa dependensi eksternal) • Ceklis tersimpan otomatis di browser Anda
+      PT ALTA &bull; Laporan Terpadu (Offline-friendly &bull; Ceklis tersimpan otomatis)
     </footer>
   </main>
 
@@ -1754,675 +565,286 @@
     (function () {
       'use strict';
 
-      var GIT_REVERT_CMD = [
-        'git checkout main',
-        'git pull origin main',
-        'git revert --no-edit 606fd8e',
-        'git push origin main'
-      ].join('\n');
-
-      var PROMPT_BATCH_9 = [
-        'BATCH 9 — ANIMASI HRD UTAMA SINKRON DENGAN AI LIVE & REUSABLE DI SEMUA FITUR',
-        'Repo: konhi-px/SISTEM_ALTA (branch terpisah `feat/hrd-stage-ai-sync`, bedah parsial — JANGAN refactor massal).',
-        '',
-        'MASALAH DARI SCREENSHOT TERBARU (`1000103183.jpg` & `1000103181.jpg`):',
-        '1. Di `Ruang Rekrutmen` (`v2.13.11`), panggung animasi `HRD ALTA` (`DIVISI REKRUTMEN ALTA`, badge `Judes`, jendela hujan, lampu gantung, rak buku, avatar pelamar kecil) terpisah dari sesi AI Live.',
-        '2. Saat masuk ke modal `Ruang Obrolan Live` (`Clara Wibowo (HRD Manager) • Wawancara Kompetensi Internal`, `Tenang • 44%`, `Giliran 0/7 • AI Live`), TIDAK ADA animasi HRD sama sekali (layar tengah kosong melompong).',
-        '3. Fitur-fitur lain (mode `Jadi HRD`, `PvP Online / 1 HP / 2-Tab / Duel AI`, `Antrean Tono Ordal / Budi Fotokopi / Event`, `Simulasi & Komplain AI`, `Kantor PT ALTA / Misi Bos`, `Quiz Lab`, `Banding & Kotak Hadiah`) belum memiliki animasi reaksi HRD terpadu.',
+      var UNIFIED_PROMPT = [
+        'PATCH TERPADU PT SISTEM ALTA: AI KUIS CERDAS (SALAH = -GOLD + AI MARAH + HAPUS & GANTI SOAL) + UI SIMPEL + AVATAR GENDER + FIX MENU (⚙️) + UI ADMIN MODERN',
+        'Repo: konhi-px/SISTEM_ALTA (kerjakan di branch terpisah, bedah parsial — JANGAN refactor massal).',
         '',
         'ATURAN KERAS:',
-        '- Verifikasi dulu struktur SVG/CSS animasi HRD asli yang sudah ada di `wawancara.html` / `css/wawancara.css` / `js/wawancara-*.js` — gunakan & kembangkan gaya asli tersebut (JANGAN ganti dengan library eksternal berat seperti Lottie/Three.js).',
-        '- Pure inline SVG + CSS keyframes 60fps, wajib mendukung `@media (prefers-reduced-motion: reduce)`.',
-        '- JANGAN menghapus route `worker.js`, 10 kartu portal, `ALTA_KV`, saldo player, Capacitor/`bun.lock`, atau login Admin 3-lapis.',
-        '- JANGAN meng-commit file `*Master_Prompt*` ke repo.',
-        '- Saat merender di layar `360px`, pastikan modal chat tetap punya ruang lega untuk gelembung chat + input di atas keyboard Android.',
+        '- JANGAN ubah alur login Admin 3-lapis, keamanan backend `worker.js`, `ALTA_KV` yang tidak terkait, `bun.lock`/Capacitor, maupun `alta-updater.js`.',
+        '- JANGAN menghapus fungsi/ID/event handler asli dari 11 tab Admin maupun 4 fitur di menu ⚙️.',
+        '- JANGAN bayar ulang `SAL_ALTA-HLN7_2026-12_085` (1.000 G ANOS) — sudah `PAYROLL_PAID`.',
+        '- JANGAN commit file HTML laporan / `*Master_Prompt*` ke dalam repo.',
         '',
-        '1. BUAT 1 KOMPONEN REUSABLE TUNGGAL (`AltaStageAvatar`):',
-        '- Ekstrak/bungkus logika panggung animasi HRD ke modul ringan baru (mis. `js/alta-stage-avatar.js` + `css/alta-stage-avatar.css`) agar tidak copy-paste HTML/SVG di banyak file.',
-        '- Sediakan 3 ukuran (`variant`):',
-        '  * `full`: panggung penuh ala `DIVISI REKRUTMEN ALTA` (ruang kerja, jendela hujan, lampu gantung, rak buku, avatar pelamar kecil, nameplate).',
-        '  * `compact`: banner/strip sticky ringkas (`height ~74-92px`) di bagian atas modal chat/AI Live (karakter + badge mood/tensi + indikator speaking/typing, tetap lega saat keyboard HP muncul).',
-        '  * `mini`: kartu reaksi kecil (`height ~52-64px`) untuk toast/header/panel Misi Bos, Quiz Lab, Banding & Kotak Hadiah.',
-        '- State animasi & ekspresi dinamis (`setState({ persona, mood, tensionPct, activity, line })`):',
-        '  * `activity`: `idle` (napas & kedip), `listening` (saat user mengetik), `thinking` (menunggu respons AI — mata melirik + titik `...` + kepala miring), `speaking` (mulut bergerak/lip-sync sementara saat pesan AI baru tiba, durasi proporsional panjang teks), `verdict` (reaksi hasil akhir).',
-        '  * `mood` terikat langsung ke skor/persentase emosi AI Live (0-100%):',
-        '    - `tenang` / ramah (0-49%): alis santai, senyum tipis, lampu/glow hijau-teal.',
-        '    - `waspada` / serius (50-74%): alis sedikit turun, mata fokus, glow amber.',
-        '    - `judes` / tegang / marah (75-100%): alis menukik tajam, mulut cemberut, getaran halus, glow merah-oranye.',
-        '    - `diterima` / puas / berhasil: senyum lebar, anggukan, sparkle hijau.',
-        '    - `ditolak` / kecewa / eskalasi: ekspresi tegas/geleng kepala halus.',
-        '  * `persona` presets (gaya rambut, jas/blazer, dasi/aksesoris, warna lampu & nameplate):',
-        '    - `hrd_alta` (HRD ALTA utama: rambut putih, kacamata, dasi merah)',
-        '    - `clara` (Clara Wibowo — HRD Manager: rambut/blazer profesional)',
-        '    - `tono_ordal`, `budi_fotokopi`, `event` (karakter antrean spesial)',
-        '    - `klien`, `pelanggan_komplain`, `ceo` (untuk 4 persona Simulasi & Komplain AI)',
-        '    - `pelamar_ai` / `lawan_pvp` (saat user bermain sebagai `Jadi HRD` atau di room PvP)',
-        '    - `mentor_kuis` & `bos_kantor` (untuk Quiz Lab & Kantor PT ALTA).',
+        '================================================================',
+        'BAGIAN A — OPTIMASI CERDAS ALTA QUIZ LAB (PRIORITAS BARU)',
+        '================================================================',
+        'Target file: `kuis.html`, `js/kuis-core.js`, `worker.js` (endpoint kuis), & pengaturan Admin terkait.',
+        '1. Saat pemain menjawab SALAH:',
+        '   - Potong saldo GOLD pemain secara atomik di server (`worker.js`) sebesar `quizWrongPenaltyGold` (clamp minimal saldo = `0 G`, cegah double-submit/race condition).',
+        '   - Setorkan potongan ke Kas Kuis/brankas sesuai aturan buku besar agar saldo tetap konsisten.',
+        '   - Tampilkan reaksi instan pada `Mentor Quiz Lab`: status merah **`Marah`**, animasi getar singkat, dan komentar AI tegas yang menyebutkan konteks kesalahan + nominal `-G`.',
+        '   - **HAPUS soal yang salah** dari antrean/daftar aktif pemain secara permanen (jangan muncul lagi di sesi yang sama) dan **langsung ganti dengan soal baru** (auto-advance setelah jeda singkat ~0.8–1.2 dtk agar pemain sempat melihat balasan marah AI).',
+        '2. Pengaturan Admin untuk Penalti Kuis:',
+        '   - Tambahkan field **`Penalti Jawaban Salah Kuis (GOLD)`** (`quizWrongPenaltyGold`, integer >= 0, default mis. `50`) di Konsol Admin.',
+        '   - Jika diset `0`, tidak ada pengurangan GOLD (hanya AI marah + hapus & ganti soal).',
+        '   - Tampilkan informasi ringkas di bawah soal kuis (contoh: `Salah: -50 G • Soal diganti`).',
+        '3. Optimasi AI Mentor Kuis:',
+        '   - Hubungkan `Mentor Quiz Lab` ke `AI_PERSONA_REGISTRY` agar nama & avatar sesuai gender.',
+        '   - Ringkaskan prompt AI + `AbortController` timeout + fallback bank soal lokal/KV agar pergantian soal selalu cepat.',
         '',
-        '2. SAMBUNGKAN ANIMASI HRD UTAMA DENGAN AI LIVE (WAJIB SINKRON 100%):',
-        '- Di `Ruang Obrolan Live` (modal `Clara Wibowo` & seluruh sesi AI Live): pasang `AltaStageAvatar` mode `compact` tepat di bawah bar `Tenang • 44% | Giliran 0/7 • AI Live` dan di atas area pesan chat.',
-        '- Buat event/state bridge tunggal (mis. `window.AltaStageBus.emit(...)` atau callback terpusat) yang dipanggil otomatis pada:',
-        '  * Saat sesi AI dibuka -> sinkronkan persona aktif (`Clara Wibowo` / dll.) + mood awal (`tenang`, `44%`).',
-        '  * Saat pemain mengetik/mengirim tanggapan -> pindah ke `listening` lalu `thinking` saat menunggu API worker.',
-        '  * Saat balasan AI diterima -> update `mood` & `tensionPct` dari respons server/AI (atau parser sentimen lokal yang konsisten dengan bar emosi), lalu jalankan `speaking` selama 1.5–4 detik.',
-        '  * Saat tombol `Eskalasi ke Admin/Atasan` ditekan -> tampilkan animasi `waspada/tegas` + status eskalasi.',
-        '  * Saat sesi selesai (`DITERIMA` / `DITOLAK` / `CADANGAN` / nilai akhir) -> jalankan `verdict`.',
-        '- Sinkronkan juga panggung `full` di balik modal (`Ruang Rekrutmen` utama) sehingga saat modal `Ruang Obrolan Live` ditutup, mood & ekspresi `HRD ALTA` di layar utama tetap cocok dengan hasil wawancara AI (bukan nyangkut di `Judes` padahal baru saja `Tenang • 44%`!).',
+        '================================================================',
+        'BAGIAN B — HAPUS SELURUH TEKS TEKNIS & BUAT UI SIMPEL',
+        '================================================================',
+        '- Hapus dari seluruh teks tampilan UI: `10.000.000 G`, `10 juta G`, `10M`, `8-kantong`, `8 kantong`, `ekonomi tertutup`, `Closed-Loop`, `drift 0 G`, `ALTA-Chain v17`, `Chain v17`, `Chain MATCH`.',
+        '- Modal `Saldo GOLD Akun`: cukup tampilkan `Saldo GOLD`, angka besar (`1.000 G`), keterangan `Saldo akun aktif.`, tombol `Segarkan` & `Tutup`.',
+        '- Subjudul beranda: `Portal resmi PT SISTEM ALTA`. Header/Hero Admin: `Sistem Online` + `Kas Admin: <saldo aktual>`. Dropdown payroll: `Kas Admin (Brankas Utama)`.',
+        '- Backend ledger di `worker.js` tetap utuh — hanya teks tampilan UI yang disederhanakan.',
         '',
-        '3. PASANG ANIMASI HRD DI FITUR-FITUR LAIN:',
-        '- `Ruang Rekrutmen` (`Latihan / Wawancara HRD AI`, `Tono Ordal`, `Budi Fotokopi`, `Event`): update persona, lampu & dialog otomatis sesuai pilihan.',
-        '- 6 mode Rekrutmen & PvP (`Pelamar`, `Jadi HRD`, `PvP Online`, `PvP 1 HP`, `PvP 2-Tab`, `Duel AI`):',
-        '  * `Pelamar` / `Duel AI`: tampilkan HRD bereaksi terhadap jawaban.',
-        '  * `Jadi HRD`: tampilkan avatar pelamar/kandidat yang bereaksi terhadap pertanyaan & vonis user.',
-        '  * `PvP Online`: ikat animasi dengan event room (lawan mengetik -> `thinking`, kirim jawaban/pertanyaan -> `speaking`, vonis/offer -> `verdict`).',
-        '- `Simulasi & Komplain AI`: pasang mode `compact` di header ruang obrolan untuk ke-4 persona.',
-        '- `Kantor PT ALTA` (Misi Bos, Proyek, Absensi, Rapat, SP/Pujian/Promosi): pasang mode `mini` yang bereaksi saat kirim laporan, absen, atau terima keputusan.',
-        '- `ALTA Quiz Lab`: pasang mode `mini` penguji HRD/mentor (senyum/sparkle saat benar, geleng/cemberut ringan saat salah, pikir saat waktu berjalan).',
-        '- `Banding & Surat Keputusan` + `Kotak Hadiah`: pasang reaksi mini sesuai status (diterima/hadiah/slip gaji vs ditolak).',
+        '================================================================',
+        'BAGIAN C — OPTIMASI SELURUH AI & AVATAR SESUAI GENDER/NAMA',
+        '================================================================',
+        '- Buat 1 `AI_PERSONA_REGISTRY` (`id, name, role, gender, avatarVariant, accentColor`).',
+        '- `female` (`Clara Wibowo`, `Sari`, dll.) wajib avatar perempuan; `male` (`Dion`, `HRD ALTA`, dll.) wajib avatar laki-laki. Dilarang fallback diam-diam ke pria tua.',
+        '- Ringkaskan system prompt, `max_tokens` (140-260), `AbortController` timeout (10-12 dtk), optimistic UI, dan hapus duplikasi teks `sedang mengetik...`.',
         '',
-        '4. PERAPIAN MINOR BONUS DARI SCREENSHOT `1000103183.jpg`:',
-        '- Perbaiki header kanan `Ruang Rekrutmen` agar ikon gembok kuning paling kanan tidak mepet/terpotong pada layar HP `360px` (pastikan `flex-wrap: nowrap`, ukuran/gap proporsional, atau gabungkan ikon sekunder ke menu ringkas tanpa menghapus handler).',
-        '- Pastikan `1 layar = 1 tampilan GOLD` konsisten (tidak dobel saldo saat berpindah tab/modal).',
+        '================================================================',
+        'BAGIAN D — FIX MENU PENGATURAN (⚙️) & MODERNISASI UI ADMIN',
+        '================================================================',
+        '- Pindahkan DOM panel menu ⚙️ + backdrop KELUAR dari `<header>` langsung ke `<body>`. Bottom-sheet di HP (`<= 480px`), dropdown rata kanan di desktop, auto-tutup klik luar/`Escape`, & bump cache `sw.js`.',
+        '- UI Admin `Versi & Sistem`: 11 tab -> 4 grup rapi, Toggle Switch modern di `Social & Kill-Switch`, input durasi 4 kolom + chip preset, filter `Laporan Bug` 2 kolom, hapus duplikasi kartu & teks usang di `Audit & Backup PT`.',
         '',
-        'FORMAT LAPORAN WAJIB:',
-        '1. Daftar file SVG/animasi HRD lama yang ditemukan dan dipakai ulang.',
-        '2. Penjelasan singkat arsitektur `AltaStageAvatar` + bridge sinkronisasi ke AI Live (mapping `tensionPct` -> `mood` & event `activity`).',
-        '3. Tabel fitur mana saja yang sudah terpasang (`full` / `compact` / `mini`).',
-        '4. Daftar file yang diubah/ditambah + diff perubahan saja (JANGAN dump seluruh isi file).',
-        '5. Konfirmasi: 10 kartu portal utuh, performa ringan (`prefers-reduced-motion` aktif), `worker.js` & `ALTA_KV` aman, Capacitor utuh, login Admin 3-lapis utuh, dan tidak ada `*Master_Prompt*` di repo.'
+        'VERIFIKASI WAJIB:',
+        '1. Uji kuis: jawaban salah memotong GOLD sesuai setting Admin, AI berubah ke `Marah`, soal terhapus & langsung terganti soal baru.',
+        '2. Konfirmasi setting `quizWrongPenaltyGold` tersimpan & langsung terbaca dari server.',
+        '3. Daftar file diubah + diff ringkas saja.'
       ].join('\n');
 
-      var PROMPT_BATCH_8 = [
-        'BATCH 8 — PERPANJANG BATAS LAPORAN PROGRES (HAPUS 240 KARAKTER + AUDIT 0/400 OBROLAN AI) + FITUR UPLOAD PDF/DOKUMEN/GAMBAR/AUDIO/VIDEO DENGAN TOGGLE KONTROL ADMIN',
-        'Repo: konhi-px/SISTEM_ALTA (kerjakan di branch terpisah `feat/report-attachments`, bedah parsial — JANGAN refactor massal).',
-        '',
-        'MASALAH NYATA DARI SCREENSHOT:',
-        '- Modal "Misi & Proyek" (`1000103175.jpg`) terkunci `Tulis laporan progres (maks 240 karakter)...` — terlalu sempit dan belum ada lampiran file/PDF/video/link.',
-        '- Modal "Ruang Obrolan Live" (`1000103181.jpg`) juga terkunci `0/400` karakter.',
-        '- Perlu dukungan laporan sangat panjang (target user: sampai jutaan kata / "12 juta kata / unlimited" secara arsitektural aman) serta toggle di Konsol Admin untuk mengaktifkan/menonaktifkan upload PDF, dokumen, gambar, audio, video, dan link.',
-        '',
-        'ATURAN TEKNIS & BATAS CLOUDFLARE (WAJIB DIPATUHI):',
-        '- JANGAN simpan teks jutaan kata (12 juta kata ≈ 75-100 MB!) atau file PDF/video mentah ke `ALTA_KV` (limit 25 MiB/key, gratis 1 GB), `localStorage` (±5-10 MB), maupun RAM `worker.js` (128 MB)!',
-        '- Untuk **obrolan AI Live** (`0/400`), naikkan secara wajar (mis. `1.000-2.000 karakter` yang bisa diatur Admin) agar tidak meledakkan biaya/limit token AI; jangan buka jutaan kata langsung ke prompt LLM.',
-        '- BLOKIR keras file berbahaya/XSS: `.html`, `.htm`, `.svg`, `.js`, `.mjs`, `.php`, `.exe`, `.apk`, `.sh`, `.bat`.',
-        '- JANGAN hapus route `worker.js`, jangan ubah `ALTA_KV` ekonomi / saldo ANOS / `Frame Neon Sound`, jangan sentuh `bun.lock`/Capacitor, jangan ubah login Admin 3-lapis.',
-        '',
-        '1. BACKEND (`worker.js` parsial + opsional binding `R2` di `wrangler.toml`):',
-        '- Config dinamis di KV `config:report_upload`: `textMode` (`kv_safe` 50.000 char | `extended` 500.000 char | `r2_unlimited` > 100 KB otomatis `.txt` ke R2), `maxTextChars`, `maxAiChatChars` (default 1500), `attachmentsEnabled`, `allowedTypes` (`links` true, `pdf`, `docs`, `images`, `audio`, `video`, `archives` `.zip` default FALSE), `maxSizeMb`, `maxFilesPerReport`, `dailyQuotaMbPerUser`, `totalStorageCapGb` (default 8 GB).',
-        '- `GET /api/reports/config` (status aktif + `r2Bound`) & `POST /api/admin/reports/config` (sesi Admin 3-lapis segar).',
-        '- Pisahkan body laporan panjang ke key `report_body:<id>` (atau R2 `ALTA_FILES`). Simpan ringkasan + `wordCount` + `charCount` + `bodyRef` + `attachments[]` + `sha256` di objek misi.',
-        '- Direct/multipart upload R2 (`init / part / complete / abort` atau presigned URL), validasi `resolveVerifiedPlayer()`, rate limit, ekstensi + MIME + magic bytes. Jika `ALTA_FILES` belum di-bind: HTTP `503 R2_NOT_BOUND` (teks panjang & Link HTTPS tetap jalan!).',
-        '- Download/preview dengan cek izin, `X-Content-Type-Options: nosniff`, `Content-Disposition: attachment` untuk dokumen/arsip.',
-        '',
-        '2. FRONTEND PEMAIN & KONSOL ADMIN:',
-        '- Hapus `maxlength="240"` di modal Misi & Proyek; ganti ke `<textarea>` auto-grow (`font-size: 16px`) + penghitung Kata/Karakter + peringatan lembut > 100.000 karakter dengan pintas upload `.txt/.md/.pdf` + zona Link HTTPS / upload R2 (progress bar, batal, preview aman).',
-        '- Panel Admin `Pengaturan Laporan & Lampiran`: status `R2 TERHUBUNG / BELUM DI-BIND`, mode & batas teks + `maxAiChatChars`, master toggle + switch granular per jenis file, batas MB/kuota, tombol `Simpan Pengaturan` full-width `min-height: 44px`.',
-        '',
-        'FORMAT LAPORAN WAJIB:',
-        '1. Daftar semua form yang tadinya terbatas (`240`, `400`, dll.) beserta file & baris.',
-        '2. Alur teks panjang & direct/multipart upload R2 (`ALTA_FILES`).',
-        '3. Daftar ekstensi/MIME diizinkan vs diblokir + validasi magic bytes.',
-        '4. Daftar file diubah + diff saja + konfirmasi keamanan.'
-      ].join('\n');
-
-      var PROMPT_OPSI_A = [
-        'BATALKAN (revert) commit 606fd8e pada repo konhi-px/SISTEM_ALTA (branch main) agar seluruh 28 file — termasuk 6 kartu menu portal yang hilang, alta-updater.js, Capacitor (bun.lock), worker.js, sw.js, dan admin.html — kembali 100% identik dengan parent commit db01c24 (v2.13.11).',
-        'Jalankan `git checkout main && git pull origin main && git revert --no-edit 606fd8e && git push origin main` (JANGAN force-push).',
-        'Verifikasi: `git status` clean, `git diff --stat db01c24 HEAD` kosong, tidak ada `*Master_Prompt*` di repo, CI hijau.'
-      ].join('\n');
-
-      var PROMPT_OPSI_B = [
-        'Perbaiki kerusakan commit 606fd8e secara bedah parsial (JANGAN refactor massal, JANGAN sentuh ALTA_KV / saldo ANOS 1.000 G / Frame Neon Sound):',
-        '1. Pastikan seluruh 10 kartu portal aktif lengkap beserta handler aslinya.',
-        '2. Terapkan aturan 1 LAYAR = 1 TAMPILAN GOLD.',
-        '3. Hapus `public/assets/aistudio/*Master_Prompt*`, pulihkan Capacitor (`bun.lock`) & `alta-updater.js`, sinkronkan versi.',
-        '4. Laporkan diff saja + status check CI 5/5 hijau.'
-      ].join('\n');
-
-      var MASTER_PROMPT = [
-        'Lakukan paket perbaikan menyeluruh pada repo konhi-px/SISTEM_ALTA secara bedah parsial (WAJIB pecah 1 batch kecil = 1 branch/PR — jangan commit massal).',
-        '',
-        'ATURAN KERAS:',
-        '- JANGAN timpa seluruh worker.js (hindari commit a9b37b2) & JANGAN hapus massal seperti 606fd8e.',
-        '- JANGAN hapus route worker.js, ALTA_KV, saldo ANOS (1.000 G), Frame Neon Sound, maupun localStorage pemain.',
-        '- JANGAN bayar ulang transaksi PAID (`SAL_ALTA-HLN7_2026-12_085`).',
-        '- JANGAN ganti Capacitor ke Express & JANGAN commit file `*Master_Prompt*`.',
-        '- JANGAN ubah login Admin 3-lapis & JANGAN hardcode secret/private key/wallet BTC asli.',
-        '- Gunakan 1 konstanta versi tunggal di seluruh aplikasi.',
-        '',
-        '1. PATCH WORKER.JS: `getWitaDateKey`, `/status` (`getStorageModeInfo`), auth admin (`/unlock` 404, `curCfg.version`, `adminAuthFail`), CORS (`X-Alta-Interview-Version`), `sealVaultHash`, TTL `X-Alta-Expires-At`, `Math.max(60, ttl)`, `resolveVerifiedPlayer()`, `rewardSourceWallet`, hapus `studio:mcode` lama & batas profil 2048.',
-        '2. AUTO-PAYROLL + KAS ADMIN NYATA + BLOCKCHAIN/BITCOIN: Cron `scheduled()` + lazy check idempoten + `Slip Gaji` langsung `PAID`; audit `SAL_ALTA-HLN7_2026-12_085`; Kas Admin berkurang nyata (terpisah dari Loop 8-Kantong 10.000.000 G); ALTA-Chain v17 (Double SHA-256, Hash Chain, Merkle Root/Proof, ECDSA P-256 `CHAIN_SIGNING_PRIVATE_KEY`, Verifikasi & Ekspor Hash Anchor).',
-        '3. PvP ONLINE HRD vs PELAMAR: `creatorRole`, `/join` paksa lawan, `/action` 403, `sanitizeInterviewRoomPublic`, `myRole`/`isHost`, CSPRNG `guestToken`, pill segmented, sembunyikan total tombol HRD & kunci tab `Jadi HRD` saat `myRole !== \'hrd\'`.',
-        '4. HEADER `⚙️` + 1 LAYAR = 1 GOLD: satukan ikon kanan atas (tutup saat scroll, cegah ikon gembok terpotong di 360px), 1 tampilan GOLD per layar, anti fallback `0 G`.',
-        '5. PORTAL 10 KARTU & CROSS-BROWSER: 5x2 sejajar, `height: 100%`, `text-wrap: balance`, ikon SVG seragam, `overflow-x: clip`, `100dvh`, `safe-area-inset-*`, input >= 16px, `@media (hover: hover)`.',
-        '6. MODERNISASI UI `admin.html`: header 1 baris, Hero Card tunggal (KAS ADMIN turun nyata), 10 kartu SVG 3 kategori (`Auto-Payroll`), rapikan Rekrutmen/Pembukuan/Karyawan/Hadiah Non-Gold.',
-        '7. LAPORAN PANJANG (HAPUS 240 & AUDIT 0/400) + UPLOAD PDF/FILE/VIDEO (TOGGLE ADMIN + R2 `ALTA_FILES`): teks ke `report_body:<id>` / R2 (dukung s/d 12 juta kata), direct/multipart R2, toggle granular per tipe file di Admin, magic bytes + blokir anti-XSS.',
-        '8. ANIMASI HRD UTAMA SINKRON AI LIVE + SEMUA FITUR (`AltaStageAvatar`): pure SVG+CSS 60fps (`full` / `compact` / `mini`), terikat ke persona (`HRD ALTA`, `Clara Wibowo`, `Tono Ordal`, `Budi Fotokopi`, `Event`, `Klien/Komplain/CEO`, `Pelamar AI`, `Mentor Kuis`, `Bos Kantor`), `mood` & `tensionPct`, `idle/listening/thinking/speaking/verdict`, dipasang di Ruang Obrolan Live, seluruh mode Rekrutmen/PvP, Simulasi & Komplain AI, Kantor PT ALTA, Quiz Lab, Banding & Kotak Hadiah.',
-        '9. LAPORAN WAJIB TIAP BATCH: akar masalah, arsitektur, tabel fitur/file + diff perubahan saja, dan konfirmasi integritas penuh.'
-      ].join('\n');
-
-      var SECTIONS = [
-        {
-          id: 'sec-0', num: '0', shortLabel: 'Aturan Keras', title: 'Aturan Keras & Anti-Insiden 606fd8e', tone: 'tone-red', openDefault: false,
-          copyText: 'ATURAN KERAS: 1 batch kecil = 1 branch/PR; jangan timpa worker.js / hapus route; jangan ganti Capacitor ke Express; jangan commit *Master_Prompt*; jangan reset ALTA_KV / saldo / Frame Neon Sound / bayar dobel SAL_ALTA-HLN7_2026-12_085; jangan ubah login 3-lapis; tanpa secret/private key/wallet BTC asli di repo.',
-          items: [
-            'Kerjakan <strong>1 batch kecil = 1 branch/PR</strong> — jangan commit massal langsung ke <code>main</code>.',
-            'JANGAN menimpa seluruh <code>worker.js</code> dan JANGAN hapus endpoint/route mana pun.',
-            'JANGAN mengganti Capacitor ke Express (jaga <code>bun.lock</code>) dan JANGAN meng-commit file <code>*Master_Prompt*</code>.',
-            'JANGAN ubah/reset <code>ALTA_KV</code>, saldo <code>ANOS</code> (<code>1.000 G</code>), maupun <code>Frame Neon Sound</code>; jaga Total Loop <code>10.000.000 G</code> (drift <code>0 G</code>).',
-            'JANGAN bayar ulang <code>SAL_ALTA-HLN7_2026-12_085</code> (<code>1.000 G</code> ANOS) — audit saja.',
-            'JANGAN ubah login Admin 3-lapis dan JANGAN hardcode secret/private key/wallet BTC asli di repo.',
-            'Gunakan 1 konstanta versi tunggal di frontend, <code>admin.html</code>, <code>worker.js</code>, dan banner pengumuman.'
-          ]
-        },
-        {
-          id: 'sec-1', num: '1', shortLabel: 'Worker.js', title: 'Patch worker.js (Bug & Keamanan Inti)', tone: 'tone-gold', openDefault: false,
-          copyText: '1. PATCH WORKER.JS: getWitaDateKey -> ptWitaParts(ts).ymd; /status panggil getStorageModeInfo(kv); auth (/unlock 404, curCfg.version, adminAuthFail); CORS (X-Alta-Interview-Version); sealVaultHash; TTL X-Alta-Expires-At & Math.max(60, ttl); resolveVerifiedPlayer(), rewardSourceWallet, hapus mcode lama & batas profil 2048.',
-          items: [
-            '<code>getWitaDateKey(ts)</code>: ganti <code>.slice(0, 10)</code> ke <code>ptWitaParts(ts).ymd</code>.',
-            'Endpoint <code>/status</code> (dan <code>/</code>): panggil <code>getStorageModeInfo(kv)</code>.',
-            'Keamanan Auth Admin: hapus fallback seed statis, <code>/api/master/unlock</code> wajib HTTP 404 saat config kosong, cek <code>curCfg.version</code>, helper <code>adminAuthFail</code>.',
-            'CORS: tambahkan <code>X-Alta-Interview-Version</code>; hindari <code>*</code> bersama <code>credentials: include</code>.',
-            'Segel hash brankas: <code>await sealVaultHash(kv, vault)</code> di <code>loadGoldVaultWithMintTick</code>, <code>settlePvpRoomEscrow</code>, <code>executeCheatDestruction</code>.',
-            'Cache &amp; KV TTL: <code>X-Alta-Expires-At</code> di <code>createHybridEdgeStore</code> &amp; <code>Math.max(60, ...)</code> di <code>createBoundKvStore.setItem</code>.',
-            'Lookup akun &amp; dompet: <code>resolveVerifiedPlayer()</code>, urutan <code>rewardSourceWallet</code>, hapus <code>studio:mcode</code> lama &amp; batas JSON profil <code>2048</code>.'
-          ]
-        },
-        {
-          id: 'sec-2', num: '2', shortLabel: 'Auto-Payroll & Kas', title: 'Auto-Payroll + Kas Admin Berkurang + Blockchain & Bitcoin', tone: 'tone-green', openDefault: false,
-          copyText: '2. AUTO-PAYROLL + KAS ADMIN NYATA + BLOCKCHAIN/BITCOIN: default AKTIF (scheduled() + cron + lazy check + Slip Gaji langsung PAID), audit SAL_ALTA-HLN7_2026-12_085, Kas Admin turun nyata terpisah dari Loop 10M, ALTA-Chain v17 (Double SHA-256, Merkle Root/Proof, ECDSA P-256, Verifikasi & Anchor).',
-          items: [
-            'Ubah payroll ke <strong>Auto-Payroll &amp; Auto-Deduct (default: AKTIF)</strong> — langsung <code>PAID</code> ke saldo player.',
-            'Eksekusi server-side: Cron <code>scheduled()</code> + lazy check idempoten + tombol <code>Slip Gaji</code> langsung <code>PAID</code>.',
-            'Toggle Admin (<code>Auto-Payroll</code>, jadwal, sumber kas) &amp; ubah label lama <em>"Payroll Manual"</em>.',
-            'Audit <code>SAL_ALTA-HLN7_2026-12_085</code> (<code>1.000 G</code> ANOS) tanpa bayar dobel.',
-            '<strong>Kas Admin Berkurang Nyata</strong> tiap transfer/gaji/keluar perusahaan.',
-            'Pisahkan tampilan <strong>Kas Admin</strong>, <strong>Kas Perusahaan</strong>, <strong>Beredar Player</strong>, &amp; <strong>Loop 8-Kantong</strong> (<code>10.000.000 G</code>).',
-            'Bypass throttle 4 jam &amp; cache 24 jam, naikkan <code>stateRevision</code> player, bukti 2 sisi.',
-            'Perkuat <code>ALTA-Chain v17</code>: Double SHA-256, Hash-Chained Ledger, Merkle Tree (<code>merkleRoot</code>/<code>merkleProof</code>).',
-            'Tanda tangan <strong>ECDSA P-256</strong> (<code>CHAIN_SIGNING_PRIVATE_KEY</code>) + anti double-spend + hard cap <code>10.000.000 G</code>.',
-            'Tombol read-only Admin: <strong>Verifikasi Rantai &amp; Merkle</strong> &amp; <strong>Ekspor Hash Anchor (.txt)</strong>.'
-          ]
-        },
-        {
-          id: 'sec-3', num: '3', shortLabel: 'PvP HRD', title: 'Bug Kritis PvP Online "HRD vs Pelamar"', tone: 'tone-red', openDefault: false,
-          copyText: '3. PvP HRD vs PELAMAR: creatorRole, /join paksa lawan (maks 2), /action 403, sanitizeInterviewRoomPublic, myRole+isHost, CSPRNG guestToken, pill segmented, sembunyikan total tombol HRD & kunci tab Jadi HRD saat myRole !== hrd.',
-          items: [
-            '<code>/room/create</code> terima <code>creatorRole</code>; <code>/room/join</code> memaksa peran kebalikan (maks 2).',
-            '<code>/room/action</code> balas HTTP <code>403</code> jika peran tidak cocok.',
-            '<code>sanitizeInterviewRoomPublic(room)</code> + selalu kirim <code>myRole</code> &amp; <code>isHost</code>.',
-            'CSPRNG untuk <code>guestToken</code> / kode room &amp; jaga token persisten saat polling.',
-            'Frontend: pill segmented + pilihan <code>Saya jadi: [HRD] [Pelamar]</code>.',
-            'Sembunyikan penuh tombol HRD &amp; kunci tab <code>Jadi HRD</code> saat <code>myRole !== \'hrd\'</code>.'
-          ]
-        },
-        {
-          id: 'sec-4', num: '4', shortLabel: 'Menu ⚙️ & 1 GOLD', title: 'Header Menu ⚙️ + Aturan 1 Layar = 1 GOLD', tone: 'tone-gold', openDefault: false,
-          copyText: '4. HEADER MENU ⚙️ + 1 LAYAR = 1 GOLD: satukan 4 ikon kanan atas ke ⚙️ (tutup saat scroll, cegah ikon gembok terpotong di header Rekrutmen), 1 saldo GOLD per layar, format id-ID, anti fallback 0 G, pertahankan handler asli.',
-          items: [
-            'Satukan ikon kanan atas ke 1 tombol <code>⚙️</code> (<code>40×40px</code>) + badge unread.',
-            'Cegah ikon gembok paling kanan terpotong/mepet di header <em>Ruang Rekrutmen</em> pada layar <code>360px</code>.',
-            '<strong>1 Layar = 1 Tampilan GOLD:</strong> tidak boleh dobel antara header, bar, &amp; kartu profil.',
-            'Sub-halaman tanpa pill header utama cukup 1 strip sticky GOLD ringkas.',
-            'Format <code>id-ID</code> (<code>tabular-nums</code>), <strong>dilarang fallback ke <code>0 G</code></strong> saat offline.',
-            'Panel <code>⚙️</code> berkelompok, auto-tutup klik luar/<code>Escape</code>/scroll, pertahankan 100% handler asli.'
-          ]
-        },
-        {
-          id: 'sec-5', num: '5', shortLabel: 'Portal & Browser', title: 'Perapian 10 Kartu Portal & Lintas Browser', tone: '', openDefault: false,
-          copyText: '5. PORTAL 10 KARTU & CROSS-BROWSER: 5x2 sejajar, tutup popover saat scroll, rapikan kata yatim live/Bounty, ikon SVG seragam, overflow-x: clip, 100dvh, safe-area-inset-*, input >= 16px, @media (hover: hover).',
-          items: [
-            'Pertahankan seluruh <strong>10 kartu fitur utuh</strong> dalam grid <code>repeat(2, minmax(0, 1fr))</code>.',
-            'Perbaiki popover <code>⚙️</code> agar tidak terpotong saat scroll.',
-            'Rapikan kata yatim (<code>live</code> &amp; <code>Bounty</code>) dengan <code>text-wrap: balance</code>.',
-            'Pertahankan ikon SVG seragam, tombol profil <code>40–44px</code>, &amp; <code>Frame Neon Sound</code>.',
-            'Cross-browser: <code>overflow-x: clip</code>, <code>100dvh</code>, <code>safe-area-inset-*</code>, input <code>&gt;= 16px</code>, <code>-webkit-backdrop-filter</code>, <code>@media (hover: hover)</code>.'
-          ]
-        },
-        {
-          id: 'sec-6', num: '6', shortLabel: 'UI Admin', title: 'Modernisasi UI Konsol Admin (admin.html)', tone: 'tone-gold', openDefault: false,
-          copyText: '6. MODERNISASI UI ADMIN: header 1 baris, Hero Card tunggal (KAS ADMIN turun nyata), 10 kartu SVG 3 kategori (Auto-Payroll), rapikan Rekrutmen/Pembukuan/Karyawan (Aksi Lainnya + PHK), Hadiah Non-Gold full-width.',
-          items: [
-            'Header admin 1 baris sticky (pill <strong>KAS ADMIN</strong> aktual + <code>Kunci Sesi</code>).',
-            'Hero Card tunggal: <strong>KAS ADMIN (BRANKAS)</strong> turun nyata + sub-indikator loop 10M &amp; Chain v17.',
-            '10 kartu SVG inline 3 kategori; ubah <code>Payroll Manual</code> → <strong>Auto-Payroll</strong>.',
-            'Rapikan <strong>Rekrutmen &amp; Banding</strong> &amp; <strong>Pembukuan Studio</strong>.',
-            'Kartu karyawan: aksi utama di luar, sisanya + <code>PHK</code> di drawer <code>Aksi Lainnya ▾</code>.',
-            '<strong>Hadiah Non-Gold</strong> berlabel + tombol <code>Simpan Hadiah</code> full-width.'
-          ]
-        },
-        {
-          id: 'sec-7', num: '7', shortLabel: 'Laporan & Upload', title: 'Laporan Panjang (Hapus 240 & Audit 0/400) + Upload R2 (Toggle Admin)', tone: 'tone-blue', openDefault: false,
-          copyText: PROMPT_BATCH_8,
-          items: [
-            'Hapus batas pendek <code>maks 240 karakter</code> di modal <strong>Misi &amp; Proyek</strong> &amp; form laporan sejenis.',
-            'Audit &amp; naikkan batas <code>0/400</code> di <strong>Ruang Obrolan Live (AI)</strong> ke angka wajar (mis. <code>1.000–2.000 karakter</code>, bisa diatur Admin) agar kuota token AI tetap aman.',
-            'Jangan simpan teks jutaan kata (12 juta kata ≈ 75–100 MB!) atau video/PDF di <code>ALTA_KV</code> / <code>localStorage</code> / RAM Worker.',
-            'Pisahkan body laporan panjang ke <code>report_body:&lt;id&gt;</code> atau objek <code>.txt</code> di <strong>Cloudflare R2</strong> (<code>ALTA_FILES</code>).',
-            'Direct/multipart upload R2 (<code>init / part / complete / abort</code>) untuk PDF, dokumen, gambar, audio, &amp; video.',
-            'Fallback ramah bila <code>ALTA_FILES</code> belum di-bind: teks panjang &amp; <strong>Link HTTPS</strong> tetap aktif; biner balas <code>503 R2_NOT_BOUND</code>.',
-            'Panel Admin <strong>Pengaturan Laporan &amp; Lampiran</strong> (<code>GET /api/reports/config</code> &amp; <code>POST /api/admin/reports/config</code>).',
-            'Toggle granular per tipe file di Admin (<code>Link</code>, <code>PDF</code>, <code>Dokumen</code>, <code>Gambar</code>, <code>Audio</code>, <code>Video</code>, <code>.zip</code> OFF) + batas MB &amp; kuota.',
-            'Validasi magic bytes + <strong>BLOKIR</strong> <code>.html .htm .svg .js .mjs .php .exe .apk .sh .bat</code> + header <code>nosniff</code>.',
-            'UI auto-grow textarea (<code>16px</code>) + penghitung kata/karakter + progress bar &amp; preview aman.'
-          ]
-        },
-        {
-          id: 'sec-8', num: '8', shortLabel: 'Animasi HRD+AI', title: 'Animasi HRD Utama Sinkron AI Live & Semua Fitur (AltaStageAvatar)', tone: 'tone-purple', openDefault: true,
-          copyText: PROMPT_BATCH_9,
-          items: [
-            'Ekstrak panggung <code>HRD ALTA</code> menjadi <strong>1 komponen reusable ringan</strong> (<code>js/alta-stage-avatar.js</code> + <code>css/alta-stage-avatar.css</code>) — pure SVG + CSS 60fps, tanpa library berat, dukung <code>prefers-reduced-motion</code>.',
-            'Sediakan 3 ukuran: <code>full</code> (lobi rekrutmen), <code>compact</code> (di atas chat modal AI Live, tetap lega saat keyboard HP muncul), dan <code>mini</code> (Misi Bos, Quiz Lab, Banding/Hadiah).',
-            'Binding langsung <code>activity</code>: <code>idle</code> (napas &amp; kedip), <code>listening</code>, <code>thinking</code> (mata melirik + titik <code>...</code>), <code>speaking</code> (lip-sync mulut saat balasan AI tiba), dan <code>verdict</code>.',
-            'Binding langsung <code>mood</code> ke persentase emosi AI Live: <code>tenang</code> (0–49%), <code>waspada</code> (50–74%), <code>judes</code> (75–100%), <code>diterima</code>/puas, &amp; <code>ditolak</code>/eskalasi.',
-            'Preset karakter (<code>persona</code>): <code>hrd_alta</code>, <code>clara</code> (Clara Wibowo), <code>tono_ordal</code>, <code>budi_fotokopi</code>, <code>event</code>, <code>klien</code>, <code>pelanggan_komplain</code>, <code>ceo</code>, <code>pelamar_ai</code>, <code>mentor_kuis</code>, <code>bos_kantor</code>.',
-            'Pasang di <strong>Ruang Obrolan Live</strong> tepat di bawah bar <code>Tenang • 44% | Giliran 0/7 • AI Live</code> + sinkronkan balik ke panggung utama saat modal ditutup (jangan nyangkut <code>Judes</code>!).',
-            'Pasang di seluruh <strong>6 mode Rekrutmen &amp; PvP</strong> (<code>Pelamar</code>, <code>Jadi HRD</code>, <code>PvP Online</code>, <code>1 HP</code>, <code>2-Tab</code>, <code>Duel AI</code>) &amp; antrean spesial.',
-            'Pasang di <strong>Simulasi &amp; Komplain AI</strong> (4 persona), <strong>Kantor PT ALTA</strong> (Misi Bos/Absensi/SP/Promosi), <strong>ALTA Quiz Lab</strong>, dan <strong>Banding/Kotak Hadiah</strong>.',
-            'Perbaiki header <code>Ruang Rekrutmen</code> agar ikon gembok kanan tidak mepet/terpotong di layar <code>360px</code>.'
-          ]
-        },
-        {
-          id: 'sec-9', num: '9', shortLabel: 'Laporan neo', title: 'Format Laporan Wajib dari neo', tone: 'tone-green', openDefault: false,
-          copyText: 'FORMAT LAPORAN WAJIB: 1. Audit SAL_ALTA-HLN7_2026-12_085; 2. Auto-Payroll; 3. Akar bug PvP HRD; 4. Skema Blockchain/Bitcoin & env; 5. Menu ⚙️ & 1 GOLD; 6. Form 240/400 & R2/MIME; 7. Arsitektur AltaStageAvatar & tabel fitur terpasang; 8. Diff perubahan saja; 9. Konfirmasi integritas penuh.',
-          items: [
-            'Audit <code>SAL_ALTA-HLN7_2026-12_085</code> (<code>1.000 G</code> ANOS).',
-            'Detail <strong>Auto-Payroll</strong> (Cron <code>scheduled()</code> + lazy check + <code>PAID</code> langsung).',
-            'Akar masalah (fungsi &amp; baris) bug tombol HRD muncul di HP Pelamar.',
-            'Skema Blockchain + standar Bitcoin &amp; nama env secret Cloudflare Secrets.',
-            'Daftar handler menu <code>⚙️</code> + konfirmasi <strong>1 layar = 1 tampilan GOLD</strong>.',
-            'Daftar form terbatas (<code>240</code>, <code>400</code>), skema R2 (<code>ALTA_FILES</code>), &amp; MIME/ekstensi.',
-            'Arsitektur <code>AltaStageAvatar</code>, bridge ke AI Live, &amp; tabel fitur yang sudah terpasang.',
-            'Daftar file yang diubah + diff saja (JANGAN dump seluruh isi file).',
-            'Konfirmasi <strong>10 kartu portal utuh</strong>, route <code>worker.js</code> aman, Capacitor utuh, tanpa <code>*Master_Prompt*</code>, KV aman, Kas Admin turun nyata, Loop <code>10.000.000 G</code>, dan login Admin 3-lapis utuh.'
-          ]
-        }
+      var CHECKLIST_ITEMS = [
+        '[Quiz AI] Jawaban salah otomatis memotong GOLD pemain di server sebesar quizWrongPenaltyGold (min 0 G).',
+        '[Quiz AI] Admin bisa mengatur nominal potongan GOLD (quizWrongPenaltyGold) di Konsol Admin.',
+        '[Quiz AI] Mentor Quiz Lab langsung berubah ke status Marah + animasi getar + komentar tegas.',
+        '[Quiz AI] Soal yang dijawab salah langsung dihapus permanen dari sesi & diganti soal baru.',
+        '[Simpel UI] Hapus kata "10.000.000 G", "10M", "8-kantong", "drift 0 G", "ALTA-Chain v17", dan "Closed-Loop" dari UI.',
+        '[Simpel UI] Sederhanakan modal Saldo GOLD Akun (Saldo GOLD, angka besar, Segarkan & Tutup).',
+        '[Simpel UI] Logika perhitungan saldo & keamanan backend di worker.js tetap utuh.',
+        '[AI & Avatar] Registry Persona terpusat dengan field gender & avatarVariant eksplisit.',
+        '[AI & Avatar] Avatar perempuan (Clara, Sari) & laki-laki (Dion, HRD ALTA) sesuai gender.',
+        '[AI & Avatar] Prompt ringkas, max_tokens terukur, AbortController timeout & fallback cepat.',
+        '[AI & Avatar] Optimistic UI aktif: ekspresi avatar langsung berubah sesuai isi pesan.',
+        '[AI & Avatar] Duplikasi teks "sedang mengetik..." dihapus (cukup 1 indikator).',
+        '[AI & Avatar] Chip quick-reply pendek/tidak terpotong di 360px.',
+        '[Menu ⚙️] Panel & backdrop dipindahkan keluar dari <header> langsung ke <body>.',
+        '[Menu ⚙️] Bottom-sheet HP & dropdown desktop rapi, auto-tutup klik luar/Escape, cache sw.js di-bump.',
+        '[Admin] Header dipadatkan jadi 1 topbar + 1 strip status simpel.',
+        '[Admin] 11 tab horizontal dikelompokkan jadi 4 grup rapi tanpa teks terpotong.',
+        '[Admin] 4 checkbox Social & Kill-Switch diganti Toggle Switch modern.',
+        '[Admin] Input durasi Cooldown & Heartbeat diringkas jadi grid 4 kolom + chip preset.',
+        '[Admin] Filter Status & Kategori di Laporan Bug sejajar 2 kolom.',
+        '[Admin] Duplikasi widget Ekosistem Perusahaan & teks lama di Audit & Backup PT dibersihkan.',
+        '[Admin] Audit Log menampilkan badge warna per event.'
       ];
 
-      // Isi blok prompt & referensi
-      document.getElementById('preBatch9').textContent = PROMPT_BATCH_9;
-      document.getElementById('preBatch8').textContent = PROMPT_BATCH_8;
-      document.getElementById('preOpsiA').textContent = PROMPT_OPSI_A;
-      document.getElementById('preOpsiB').textContent = PROMPT_OPSI_B;
-      document.getElementById('preGitCmd').textContent = GIT_REVERT_CMD;
-      document.getElementById('rawPromptPre').textContent = MASTER_PROMPT;
+      document.getElementById('promptPre').textContent = UNIFIED_PROMPT;
 
-      // Demo Interaktif AltaStageAvatar
-      var demoStage = document.getElementById('demoStage');
-      var demoBadge = document.getElementById('demoBadge');
-      var demoSpeaker = document.getElementById('demoSpeaker');
-      var demoStateTag = document.getElementById('demoStateTag');
-      var demoQuote = document.getElementById('demoQuote');
-      var demoTurn = document.getElementById('demoTurn');
-      var demoBarFill = document.getElementById('demoBarFill');
-      var demoPct = document.getElementById('demoPct');
-      var demoLoc = document.getElementById('demoLoc');
-
-      var avHairTop = document.getElementById('avHairTop');
-      var avHairBack = document.getElementById('avHairBack');
-      var avJacket = document.getElementById('avJacket');
-      var avInner = document.getElementById('avInner');
-      var avTie = document.getElementById('avTie');
-      var avGlasses = document.getElementById('avGlasses');
-      var avMouth = document.getElementById('avMouth');
-
-      var DEMO_MOODS = {
-        tenang: {
-          label: 'Tenang • 44%', pct: '44%', turn: '0/7', speaking: true, state: 'AI Live • Bicara',
-          mouth: 'M51 60 Q60 66 69 60',
-          quote: '"Selamat datang. Bisa ceritakan singkat bagaimana Anda menjalankan peran dan menjaga standar SOP?"'
-        },
-        thinking: {
-          label: 'Mengetik…', pct: '44%', turn: '1/7', speaking: false, state: 'AI Live • Berpikir',
-          mouth: 'M53 62 L67 62',
-          quote: 'Menganalisis jawaban kandidat terhadap standar SOP & integritas PT SISTEM ALTA…'
-        },
-        waspada: {
-          label: 'Waspada • 68%', pct: '68%', turn: '3/7', speaking: true, state: 'AI Live • Bicara',
-          mouth: 'M52 63 Q60 60 68 63',
-          quote: '"Jawaban Anda masih terlalu umum. Bisa berikan contoh nyata saat Anda menghadapi krisis?"'
-        },
-        judes: {
-          label: 'Judes • 89%', pct: '89%', turn: '5/7', speaking: true, state: 'AI Live • Tegang',
-          mouth: 'M50 65 Q60 57 70 65',
-          quote: '"Maaf, itu bertentangan dengan SOP kami. Jika seperti ini saya pertimbangkan eskalasi ke atasan."'
-        },
-        diterima: {
-          label: 'Puas • DITERIMA', pct: '18%', turn: '7/7', speaking: false, state: 'Verdict • Lolos',
-          mouth: 'M49 58 Q60 69 71 58',
-          quote: '"Luar biasa! Cara kerja Anda sangat rapi dan sesuai budaya PT SISTEM ALTA. Selamat bergabung!"'
-        }
-      };
-
-      var DEMO_PERSONAS = {
-        clara: {
-          name: 'Clara Wibowo (HRD Manager)', loc: 'RUANG OBROLAN LIVE • AI',
-          hairTop: '#1e293b', hairBackOpacity: '1', jacket: '#334155', inner: '#e2e8f0', tie: '#38bdf8', glassesOpacity: '0.35'
-        },
-        hrd_alta: {
-          name: 'HRD ALTA', loc: 'DIVISI REKRUTMEN ALTA',
-          hairTop: '#f1f5f9', hairBackOpacity: '0', jacket: '#e2e8f0', inner: '#f8fafc', tie: '#ef4444', glassesOpacity: '1'
-        },
-        ceo: {
-          name: 'CEO / Klien Prioritas', loc: 'SIMULASI & KOMPLAIN AI',
-          hairTop: '#475569', hairBackOpacity: '0', jacket: '#0f172a', inner: '#fef3c7', tie: '#f59e0b', glassesOpacity: '0.9'
-        }
-      };
-
-      var activeDemoMood = 'tenang';
-      var activeDemoPersona = 'clara';
-
-      function renderDemoStage() {
-        var m = DEMO_MOODS[activeDemoMood] || DEMO_MOODS.tenang;
-        var p = DEMO_PERSONAS[activeDemoPersona] || DEMO_PERSONAS.clara;
-        demoStage.setAttribute('data-mood', activeDemoMood);
-        demoStage.setAttribute('data-speaking', String(m.speaking));
-        demoBadge.textContent = m.label;
-        demoSpeaker.textContent = p.name;
-        demoLoc.textContent = p.loc;
-        demoStateTag.textContent = m.state;
-        demoQuote.textContent = m.quote;
-        demoTurn.textContent = m.turn;
-        demoBarFill.style.width = m.pct;
-        demoPct.textContent = m.pct;
-
-        avHairTop.setAttribute('fill', p.hairTop);
-        avHairBack.setAttribute('opacity', p.hairBackOpacity);
-        avJacket.setAttribute('fill', p.jacket);
-        avInner.setAttribute('fill', p.inner);
-        avTie.setAttribute('fill', p.tie);
-        avGlasses.setAttribute('opacity', p.glassesOpacity);
-        avMouth.setAttribute('d', m.mouth);
-      }
-
-      document.querySelectorAll('[data-demo-mood]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeDemoMood = btn.getAttribute('data-demo-mood');
-          document.querySelectorAll('[data-demo-mood]').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          renderDemoStage();
-        });
-      });
-
-      document.querySelectorAll('[data-demo-persona]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeDemoPersona = btn.getAttribute('data-demo-persona');
-          document.querySelectorAll('[data-demo-persona]').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          renderDemoStage();
-        });
-      });
-
-      var compactBtn = document.getElementById('demoCompactToggle');
-      compactBtn.addEventListener('click', function () {
-        var isCompact = demoStage.classList.toggle('compact');
-        compactBtn.classList.toggle('active', isCompact);
-        compactBtn.textContent = isCompact ? 'Mode Compact: ON' : 'Mode Compact';
-      });
-
-      renderDemoStage();
-
-      // Toast & Copy helper
       var toastTimer = null;
       function showToast(msg) {
         var el = document.getElementById('toast');
-        if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
       }
 
-      function fallbackCopy(text) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        return ok;
-      }
-
-      function copyText(text, label) {
+      document.getElementById('btnCopyPrompt').addEventListener('click', function () {
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(label || 'Tersalin!');
-          }).catch(function () {
-            showToast(fallbackCopy(text) ? (label || 'Tersalin!') : 'Gagal menyalin');
-          });
+          navigator.clipboard.writeText(UNIFIED_PROMPT).then(function () { showToast('Prompt terpadu tersalin!'); });
         } else {
-          showToast(fallbackCopy(text) ? (label || 'Tersalin!') : 'Gagal menyalin');
+          var ta = document.createElement('textarea');
+          ta.value = UNIFIED_PROMPT;
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast('Prompt terpadu tersalin!');
         }
-      }
+      });
 
-      function downloadBlob(content, filename, mime) {
-        try {
-          var blob = new Blob([content], { type: mime });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast('File ' + filename + ' diunduh!');
-        } catch (e) {
-          showToast('Gagal mengunduh file');
-        }
-      }
-
-      // Tabs logic
+      // Tabs
       var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
       var tabPanels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
-
-      function activateTab(targetId) {
-        tabBtns.forEach(function (btn) {
-          var active = btn.getAttribute('aria-controls') === targetId;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-selected', String(active));
-        });
-        tabPanels.forEach(function (panel) {
-          panel.classList.toggle('active', panel.id === targetId);
-        });
-      }
-
       tabBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activateTab(btn.getAttribute('aria-controls'));
+          var target = btn.getAttribute('aria-controls');
+          tabBtns.forEach(function (b) {
+            var act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
+          tabPanels.forEach(function (p) { p.classList.toggle('active', p.id === target); });
         });
       });
 
-      // Ceklis + migrasi progres dari versi sebelumnya
-      var STORAGE_KEY = 'alta_unified_report_checks_v5';
-      var OLD_KEYS = ['alta_unified_report_checks_v4', 'alta_unified_report_checks_v3', 'alta_master_prompt_checks_v2'];
-      var checkedMap = {};
-      try {
-        var saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) {
-          for (var k = 0; k < OLD_KEYS.length; k++) {
-            var oldVal = localStorage.getItem(OLD_KEYS[k]);
-            if (oldVal) { saved = oldVal; break; }
-          }
-        }
-        if (saved) {
-          var parsed = JSON.parse(saved);
-          if (parsed && typeof parsed === 'object') checkedMap = parsed;
-        }
-      } catch (e) { checkedMap = {}; }
-
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap)); } catch (e) {}
-      }
-
-      var totalItems = SECTIONS.reduce(function (sum, s) { return sum + s.items.length; }, 0);
-      var chipsRow = document.getElementById('chipsRow');
-      var sectionsList = document.getElementById('sectionsList');
-
+      // Checklist
+      var STORE_KEY = 'alta_unified_report_checks_v5';
+      var checks = {};
+      try { checks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { checks = {}; }
+      function saveChecks() { try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {} }
+      var listEl = document.getElementById('checklist');
       function updateProgress() {
-        var doneCount = 0;
-        SECTIONS.forEach(function (sec) {
-          var secDone = 0;
-          sec.items.forEach(function (_, idx) {
-            if (checkedMap[sec.id + ':' + idx]) {
-              doneCount++;
-              secDone++;
-            }
-          });
-          var metaEl = document.getElementById('meta-' + sec.id);
-          if (metaEl) metaEl.textContent = secDone + ' / ' + sec.items.length + ' poin selesai';
-        });
-        var pct = totalItems > 0 ? Math.round((doneCount / totalItems) * 100) : 0;
-        document.getElementById('progressText').textContent = doneCount + ' / ' + totalItems + ' selesai (' + pct + '%)';
-        document.getElementById('heroScope').textContent = doneCount + ' / ' + totalItems + ' selesai';
-        document.getElementById('progressFill').style.width = pct + '%';
-        var bar = document.getElementById('progressBar');
-        bar.setAttribute('aria-valuemax', String(totalItems));
-        bar.setAttribute('aria-valuenow', String(doneCount));
+        var done = 0;
+        CHECKLIST_ITEMS.forEach(function (_, i) { if (checks[i]) done++; });
+        document.getElementById('progressText').textContent = done + ' / ' + CHECKLIST_ITEMS.length + ' selesai';
+        document.getElementById('progressFill').style.width = Math.round((done / CHECKLIST_ITEMS.length) * 100) + '%';
       }
-
-      SECTIONS.forEach(function (sec) {
-        var chip = document.createElement('a');
-        chip.className = 'chip';
-        chip.href = '#' + sec.id;
-        chip.innerHTML = '<span class="chip-num">' + sec.num + '</span><span>' + sec.shortLabel + '</span>';
-        chip.addEventListener('click', function () {
-          activateTab('tab-checklist');
-          var det = document.getElementById(sec.id);
-          if (det) det.open = true;
+      CHECKLIST_ITEMS.forEach(function (txt, idx) {
+        var li = document.createElement('li');
+        var label = document.createElement('label');
+        label.className = 'check-row' + (checks[idx] ? ' done' : '');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = Boolean(checks[idx]);
+        cb.addEventListener('change', function () {
+          if (cb.checked) checks[idx] = true; else delete checks[idx];
+          label.classList.toggle('done', cb.checked);
+          saveChecks();
+          updateProgress();
         });
-        chipsRow.appendChild(chip);
-
-        var det = document.createElement('details');
-        det.className = 'spec-card' + (sec.tone ? ' ' + sec.tone : '');
-        det.id = sec.id;
-        if (sec.openDefault) det.open = true;
-
-        var summary = document.createElement('summary');
-        summary.innerHTML =
-          '<div class="summary-left">' +
-            '<div class="sec-badge">' + sec.num + '</div>' +
-            '<div class="summary-text">' +
-              '<div class="summary-title">' + sec.title + '</div>' +
-              '<div class="summary-meta" id="meta-' + sec.id + '">0 / ' + sec.items.length + ' poin selesai</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="summary-right">' +
-            '<button type="button" class="btn btn-ghost btn-sm btn-copy-sec">Salin</button>' +
-            '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
-          '</div>';
-
-        summary.querySelector('.btn-copy-sec').addEventListener('click', function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          copyText(sec.copyText, 'Bagian ' + sec.num + ' tersalin!');
-        });
-
-        var body = document.createElement('div');
-        body.className = 'card-body';
-
-        var ul = document.createElement('ul');
-        ul.className = 'check-list';
-
-        sec.items.forEach(function (htmlItem, idx) {
-          var key = sec.id + ':' + idx;
-          var li = document.createElement('li');
-          var label = document.createElement('label');
-          label.className = 'check-item' + (checkedMap[key] ? ' done' : '');
-
-          var cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = Boolean(checkedMap[key]);
-          cb.addEventListener('change', function () {
-            if (cb.checked) {
-              checkedMap[key] = true;
-              label.classList.add('done');
-            } else {
-              delete checkedMap[key];
-              label.classList.remove('done');
-            }
-            saveState();
-            updateProgress();
-          });
-
-          var span = document.createElement('span');
-          span.className = 'check-text';
-          span.innerHTML = htmlItem;
-
-          label.appendChild(cb);
-          label.appendChild(span);
-          li.appendChild(label);
-          ul.appendChild(li);
-        });
-
-        body.appendChild(ul);
-        det.appendChild(summary);
-        det.appendChild(body);
-        sectionsList.appendChild(det);
+        var span = document.createElement('span');
+        span.textContent = txt;
+        label.appendChild(cb);
+        label.appendChild(span);
+        li.appendChild(label);
+        listEl.appendChild(li);
       });
-
       updateProgress();
-
-      // Tombol aksi
-      document.getElementById('btnCopyBatch9Header').addEventListener('click', function () {
-        copyText(PROMPT_BATCH_9, 'Prompt Batch 9 (Animasi HRD ↔ AI) tersalin!');
-      });
-      document.getElementById('btnCopyBatch9Hero').addEventListener('click', function () {
-        copyText(PROMPT_BATCH_9, 'Prompt Batch 9 (Animasi HRD ↔ AI) tersalin!');
-      });
-      document.getElementById('btnCopyBatch9').addEventListener('click', function () {
-        copyText(PROMPT_BATCH_9, 'Prompt Batch 9 (Animasi HRD ↔ AI) tersalin!');
-      });
-      document.getElementById('btnCopyBatch8Hero').addEventListener('click', function () {
-        copyText(PROMPT_BATCH_8, 'Prompt Batch 8 (Laporan & Upload R2) tersalin!');
-      });
-      document.getElementById('btnCopyBatch8').addEventListener('click', function () {
-        copyText(PROMPT_BATCH_8, 'Prompt Batch 8 (Laporan & Upload R2) tersalin!');
-      });
-      document.getElementById('btnCopyOpsiA').addEventListener('click', function () {
-        copyText(PROMPT_OPSI_A, 'Arsip Prompt Opsi A tersalin!');
-      });
-      document.getElementById('btnCopyOpsiB').addEventListener('click', function () {
-        copyText(PROMPT_OPSI_B, 'Arsip Prompt Opsi B tersalin!');
-      });
-      document.getElementById('btnCopyGitCmd').addEventListener('click', function () {
-        copyText(GIT_REVERT_CMD, 'Perintah git revert tersalin!');
-      });
-      document.getElementById('btnCopyRaw').addEventListener('click', function () {
-        copyText(MASTER_PROMPT, 'Arsip Master Prompt v5 tersalin!');
-      });
-
-      var allOpen = false;
-      var btnToggleAll = document.getElementById('btnToggleAll');
-      btnToggleAll.addEventListener('click', function () {
-        allOpen = !allOpen;
-        sectionsList.querySelectorAll('details.spec-card').forEach(function (d) { d.open = allOpen; });
-        btnToggleAll.textContent = allOpen ? 'Tutup Semua' : 'Buka Semua';
-      });
-
       document.getElementById('btnResetChecks').addEventListener('click', function () {
-        checkedMap = {};
-        saveState();
-        sectionsList.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
-          cb.checked = false;
-          if (cb.parentElement) cb.parentElement.classList.remove('done');
-        });
+        checks = {};
+        saveChecks();
+        listEl.querySelectorAll('input').forEach(function (cb) { cb.checked = false; cb.parentElement.classList.remove('done'); });
         updateProgress();
-        showToast('Semua ceklis direset!');
+        showToast('Ceklis direset');
       });
 
-      document.getElementById('btnDownloadHtml').addEventListener('click', function () {
-        var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        downloadBlob(fullHtml, 'SISTEM_ALTA_Master_Prompt_neo.html', 'text/html;charset=utf-8');
-      });
+      // ============================================================
+      // SIMULASI ALTA QUIZ LAB
+      // ============================================================
+      var QUESTION_BANK = [
+        { q: 'Apa konsekuensi pada Bintang Rank jika tumbang (KO Darurat) melawan Boss Menara?', opts: ['Tidak ada perubahan', 'Berkurang 1 Bintang', 'Berkurang 2 Bintang', 'Naik Rank otomatis'], ans: 1 },
+        { q: 'Apa langkah pertama saat menemukan anomali atau bug di sistem?', opts: ['Abaikan saja', 'Laporkan lewat menu QA & sertakan bukti', 'Hapus akun sendiri', 'Tunggu pemain lain protes'], ans: 1 },
+        { q: 'Mengapa password dan secret tidak boleh ditulis langsung di file HTML publik?', opts: ['Supaya file lebih pendek', 'Agar tidak terbaca orang luar & disalahgunakan', 'Supaya warna lebih gelap', 'Tidak ada alasan'], ans: 1 },
+        { q: 'Apa fungsi utama SOP dalam tim PT SISTEM ALTA?', opts: ['Menghambat pekerjaan', 'Menjaga konsistensi, akurasi & keamanan kerja', 'Membuat laporan lebih panjang', 'Hanya hiasan'], ans: 1 }
+      ];
 
-      function dlTxt() {
-        downloadBlob(MASTER_PROMPT, 'prompt-neo-sistem-alta-v5.txt', 'text/plain;charset=utf-8');
+      var qPool = QUESTION_BANK.slice();
+      var simGold = 1000;
+      var simDeleted = 0;
+      var simScore = 0;
+      var simBusy = false;
+
+      var simPenaltyInp = document.getElementById('simPenaltyInp');
+      var simGoldEl = document.getElementById('simGold');
+      var simDeletedEl = document.getElementById('simDeleted');
+      var simScoreEl = document.getElementById('simScore');
+      var simMentor = document.getElementById('simMentor');
+      var simMentorAv = document.getElementById('simMentorAv');
+      var simMentorBadge = document.getElementById('simMentorBadge');
+      var simMentorMsg = document.getElementById('simMentorMsg');
+      var simPenaltyTag = document.getElementById('simPenaltyTag');
+      var simQText = document.getElementById('simQText');
+      var simQOpts = document.getElementById('simQOpts');
+      var simLog = document.getElementById('simLog');
+
+      function getPenalty() {
+        var v = parseInt(simPenaltyInp.value, 10);
+        return isNaN(v) || v < 0 ? 0 : v;
       }
-      document.getElementById('btnDownloadTxt').addEventListener('click', dlTxt);
-      document.getElementById('btnDownloadTxtTab').addEventListener('click', dlTxt);
+
+      function syncQuizHeader() {
+        var pen = getPenalty();
+        simGoldEl.textContent = simGold.toLocaleString('id-ID') + ' G';
+        simDeletedEl.textContent = String(simDeleted);
+        simScoreEl.textContent = String(simScore);
+        simPenaltyTag.textContent = pen > 0 ? ('Salah: -' + pen + ' G & Hapus Soal') : 'Salah: Hapus Soal (Penalti 0 G)';
+      }
+
+      function renderQuestion() {
+        syncQuizHeader();
+        simBusy = false;
+        if (qPool.length === 0) {
+          qPool = QUESTION_BANK.slice();
+          simLog.textContent = 'Bank soal simulasi diisi ulang otomatis.';
+        }
+        var current = qPool[0];
+        simQText.textContent = current.q;
+        simQOpts.innerHTML = '';
+        ['A', 'B', 'C', 'D'].forEach(function (letter, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = '<span class="k">' + letter + '.</span><span>' + current.opts[idx] + '</span>';
+          btn.addEventListener('click', function () { answerQuestion(idx, btn); });
+          simQOpts.appendChild(btn);
+        });
+      }
+
+      function answerQuestion(idx, clickedBtn) {
+        if (simBusy) return;
+        simBusy = true;
+        var current = qPool[0];
+        var buttons = simQOpts.querySelectorAll('button');
+        buttons.forEach(function (b) { b.disabled = true; });
+
+        if (idx === current.ans) {
+          clickedBtn.classList.add('correct');
+          simScore++;
+          simMentor.classList.remove('angry');
+          simMentorAv.innerHTML = '&#128522;';
+          simMentorBadge.className = 'badge emerald';
+          simMentorBadge.textContent = 'Puas';
+          simMentorMsg.textContent = 'Bagus! Jawaban tepat dan sesuai SOP. Lanjut ke soal berikutnya.';
+          simLog.textContent = 'Benar! Soal selesai, pindah ke soal berikutnya...';
+          qPool.shift();
+          syncQuizHeader();
+          setTimeout(renderQuestion, 850);
+        } else {
+          clickedBtn.classList.add('wrong');
+          var pen = getPenalty();
+          simGold = Math.max(0, simGold - pen);
+          simDeleted++;
+          simMentor.classList.remove('angry');
+          void simMentor.offsetWidth;
+          simMentor.classList.add('angry');
+          simMentorAv.innerHTML = '&#128545;';
+          simMentorBadge.className = 'badge rose';
+          simMentorBadge.textContent = 'Marah';
+          simMentorMsg.textContent = pen > 0
+            ? ('Salah! Kamu tidak teliti — saldo dipotong -' + pen + ' G & soal ini saya hapus dan ganti baru!')
+            : 'Salah! Kamu tidak teliti — soal ini saya hapus dan langsung saya ganti baru!';
+          simLog.textContent = 'Soal dihapus permanen (-' + pen + ' G). Mengganti soal baru...';
+          qPool.shift();
+          syncQuizHeader();
+          setTimeout(renderQuestion, 1150);
+        }
+      }
+
+      simPenaltyInp.addEventListener('input', syncQuizHeader);
+      document.getElementById('btnResetQuizSim').addEventListener('click', function () {
+        qPool = QUESTION_BANK.slice();
+        simGold = 1000;
+        simDeleted = 0;
+        simScore = 0;
+        simMentor.classList.remove('angry');
+        simMentorAv.innerHTML = '&#128105;&#8205;&#127979;';
+        simMentorBadge.className = 'badge emerald';
+        simMentorBadge.textContent = 'Tenang';
+        simMentorMsg.textContent = 'Level 3: baca soal dengan cermat sebelum menjawab.';
+        simLog.textContent = 'Simulasi direset.';
+        renderQuestion();
+      });
+
+      renderQuestion();
     })();
   </script>
 </body>
