@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>PT ALTA — Update V12.1.0: Grafis, Arena, Audio &amp; Blockchain v16.1</title>
+  <title>PT ALTA — Update V12.2.0: Hapus Kuis di Game &amp; Admin</title>
   <style>
     :root {
       --bg: #070b12;
@@ -35,10 +35,6 @@
       --rose-soft: rgba(244, 63, 94, 0.12);
       --rose-border: rgba(244, 63, 94, 0.32);
 
-      --violet: #a78bfa;
-      --violet-soft: rgba(167, 139, 250, 0.12);
-      --violet-border: rgba(167, 139, 250, 0.30);
-
       --radius: 16px;
       --radius-md: 12px;
       --radius-sm: 9px;
@@ -53,8 +49,8 @@
       min-height: 100vh;
       min-height: 100dvh;
       background:
-        radial-gradient(960px 380px at 15% -80px, rgba(56, 189, 248, 0.15), transparent 65%),
-        radial-gradient(820px 360px at 90% -40px, rgba(245, 158, 11, 0.12), transparent 60%),
+        radial-gradient(960px 380px at 15% -80px, rgba(244, 63, 94, 0.13), transparent 65%),
+        radial-gradient(820px 360px at 90% -40px, rgba(56, 189, 248, 0.12), transparent 60%),
         radial-gradient(640px 260px at 50% 100%, rgba(16, 185, 129, 0.10), transparent 65%),
         var(--bg);
       color: var(--text);
@@ -95,10 +91,10 @@
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
       width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
-      background: linear-gradient(135deg, #38bdf8 0%, #f59e0b 55%, #10b981 100%);
+      background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 55%, #38bdf8 100%);
       color: #06131f; font-weight: 800; font-size: 12px; letter-spacing: 0.03em;
       display: grid; place-items: center;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.26);
     }
     .brand-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
     .brand-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -106,7 +102,7 @@
     .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); flex-shrink: 0; }
     .ver-pill {
       font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-      color: #7dd3fc; background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: #fda4af; background: var(--rose-soft); border: 1px solid var(--rose-border);
       padding: 4px 10px; border-radius: 999px; flex-shrink: 0; white-space: nowrap;
     }
 
@@ -114,7 +110,7 @@
 
     .hero {
       background:
-        radial-gradient(500px 180px at 85% 0%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(500px 180px at 85% 0%, rgba(244, 63, 94, 0.14), transparent 65%),
         linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(12, 18, 29, 0.98) 100%);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
@@ -124,7 +120,7 @@
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-      color: #7dd3fc; background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: #fda4af; background: var(--rose-soft); border: 1px solid var(--rose-border);
       padding: 4px 10px; border-radius: 999px; margin-bottom: 11px;
     }
     .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 3.8vw, 26px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.24; }
@@ -134,10 +130,10 @@
     .kpi { background: rgba(7, 11, 18, 0.56); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 13px; min-width: 0; }
     .kpi-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
     .kpi-value { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kpi-value.accent { color: #7dd3fc; }
+    .kpi-value.rose { color: #fda4af; }
     .kpi-value.amber { color: #fde68a; }
     .kpi-value.emerald { color: #6ee7b7; }
-    .kpi-value.violet { color: #c4b5fd; }
+    .kpi-value.accent { color: #7dd3fc; }
 
     .tabs {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
@@ -155,13 +151,9 @@
     .tab-panel.active { display: block; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
-    .card.accent-highlight {
-      border-color: var(--accent-border);
-      background: radial-gradient(620px 240px at 0% 0%, rgba(56, 189, 248, 0.10), transparent 62%), var(--surface);
-    }
-    .card.amber-highlight {
-      border-color: var(--amber-border);
-      background: radial-gradient(620px 240px at 0% 0%, rgba(245, 158, 11, 0.10), transparent 62%), var(--surface);
+    .card.rose-highlight {
+      border-color: var(--rose-border);
+      background: radial-gradient(620px 240px at 0% 0%, rgba(244, 63, 94, 0.10), transparent 62%), var(--surface);
     }
     .card.emerald-highlight {
       border-color: var(--emerald-border);
@@ -177,10 +169,9 @@
       padding: 3px 9px; border-radius: 999px; white-space: nowrap;
       border: 1px solid var(--border-strong); color: var(--text-soft); background: rgba(255, 255, 255, 0.04);
     }
-    .badge.accent { color: #7dd3fc; background: var(--accent-soft); border-color: var(--accent-border); }
+    .badge.rose { color: #fda4af; background: var(--rose-soft); border-color: var(--rose-border); }
     .badge.emerald { color: #6ee7b7; background: var(--emerald-soft); border-color: var(--emerald-border); }
     .badge.amber { color: #fde68a; background: var(--amber-soft); border-color: var(--amber-border); }
-    .badge.violet { color: #c4b5fd; background: var(--violet-soft); border-color: var(--violet-border); }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(7, 11, 18, 0.55); }
     table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
@@ -188,18 +179,10 @@
     th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); background: rgba(255, 255, 255, 0.02); }
     tr:last-child td { border-bottom: 0; }
 
-    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .spec-box {
-      background: rgba(7, 11, 18, 0.55); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
-      padding: 14px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .spec-box h3 { margin: 0; font-size: 14.2px; display: flex; align-items: center; gap: 7px; }
-    .spec-box ul { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; }
-
     .progress-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; gap: 8px; }
     .progress-row strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .progress-track { height: 7px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 55%, #10b981 100%); border-radius: 999px; transition: width 0.22s ease; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 55%, #10b981 100%); border-radius: 999px; transition: width 0.22s ease; }
 
     .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .check-row {
@@ -233,7 +216,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       cursor: pointer; white-space: nowrap;
     }
-    .btn-primary { background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%); border-color: rgba(125, 211, 252, 0.45); color: #051320; font-weight: 700; }
+    .btn-primary { background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%); border-color: rgba(253, 164, 175, 0.45); color: #051320; font-weight: 700; }
     .btn-ghost { background: rgba(255, 255, 255, 0.03); border-color: var(--border); color: var(--text-soft); }
     .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
@@ -250,7 +233,6 @@
 
     @media (max-width: 780px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .spec-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -258,176 +240,105 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">12.1</div>
+        <div class="brand-mark" aria-hidden="true">12.2</div>
         <div class="brand-meta">
-          <div class="brand-title">PT ALTA &bull; Update V12.1.0</div>
-          <div class="brand-sub"><span class="status-dot"></span><span>Grafis HD &bull; Arena Lebar &bull; Blockchain v16.1 &amp; Bitcoin v16.2 &bull; Audio Pro</span></div>
+          <div class="brand-title">PT ALTA &bull; Update V12.2.0</div>
+          <div class="brand-sub"><span class="status-dot"></span><span>Hapus Kuis di Game &amp; Admin &bull; Alihkan ke Kas Operasional</span></div>
         </div>
       </div>
-      <span class="ver-pill">V12.0 &rarr; V12.1.0</span>
+      <span class="ver-pill">V12.1.0 &rarr; V12.2.0</span>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">&#9889; Update V12.1.0 &bull; Sistem, Keamanan &amp; Audio</div>
-      <h1>Grafis HD (Rendah/Sedang/Tinggi), Arena Lebih Lebar, Blockchain v16.1 &amp; Audio Lebih Jelas</h1>
+      <div class="hero-eyebrow">&#128465;&#65039; Update V12.2.0 &bull; Pembersihan Kuis</div>
+      <h1>Hapus Semua Sisa Kuis di Game &amp; Admin, Alihkan Reward ke Kas Operasional</h1>
       <p>
-        Pembaruan <strong>V12.1.0</strong> berfokus pada tiga peningkatan utama: <strong>Grafis &amp; UI 3D</strong> (preset kualitas Rendah/Sedang/Tinggi, balok lebih HD, arena lebih lebar + skin arena), <strong>Keamanan Ekonomi</strong> (Blockchain <strong>v16.1</strong> &amp; standar kriptografi Bitcoin <strong>v16.2</strong>), serta <strong>Audio Pro</strong> (SFX &amp; musik lebih besar, efek combo dioptimalkan, lancar di seluruh perangkat).
+        Berdasarkan screenshot terbaru <strong>GAME BLOK ALTA (<code>1000103406.jpg</code>)</strong> dan <strong>Brankas &amp; Kas Admin (<code>1000103408.jpg</code>)</strong>, masih tersisa tulisan <code>Kas Kuis habis</code> di game serta baris <code>Kas Kuis (0 G)</code> &amp; panel <code>Alokasi Kas Kuis</code> di Admin. Pada <strong>V12.2.0</strong>, seluruh sisa kuis dihapus bersih dan reward naik level diarahkan ke <strong>Kas Operasional (<code>500.000 G</code>)</strong>.
       </p>
       <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-label">Preset Grafis</div><div class="kpi-value accent">Rendah &bull; Sedang &bull; Tinggi</div></div>
-        <div class="kpi"><div class="kpi-label">Arena &amp; UI 3D</div><div class="kpi-value emerald">Lebih Lebar &amp; HD</div></div>
-        <div class="kpi"><div class="kpi-label">Keamanan Chain</div><div class="kpi-value amber">v16.1 &bull; BTC v16.2</div></div>
-        <div class="kpi"><div class="kpi-label">Audio Engine</div><div class="kpi-value violet">Volume Boost &amp; Cross-Device</div></div>
+        <div class="kpi"><div class="kpi-label">Sisa di Game</div><div class="kpi-value rose">Kas Kuis habis</div></div>
+        <div class="kpi"><div class="kpi-label">Sisa di Admin</div><div class="kpi-value amber">Alokasi Kas Kuis</div></div>
+        <div class="kpi"><div class="kpi-label">Sumber Baru</div><div class="kpi-value emerald">Kas Operasional (500K G)</div></div>
+        <div class="kpi"><div class="kpi-label">Total Saldo</div><div class="kpi-value accent">10.000.000 G (Tetap)</div></div>
       </div>
     </section>
 
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-sistem" id="btn-tab-sistem">1. Sistem &amp; Grafis</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-audio" id="btn-tab-audio">2. Audio &amp; Ceklis</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-temuan" id="btn-tab-temuan">1. Temuan Screenshot</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-ceklis" id="btn-tab-ceklis">2. Ceklis (7 Poin)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prompt" id="btn-tab-prompt">3. Prompt neo</button>
     </div>
 
     <!-- TAB 1 -->
-    <section id="tab-sistem" class="tab-panel active" role="tabpanel">
-      <article class="card accent-highlight">
+    <section id="tab-temuan" class="tab-panel active" role="tabpanel">
+      <article class="card rose-highlight">
         <div class="card-head">
           <div>
-            <h2>&#127912; Preset Kualitas Grafis (Rendah / Sedang / Tinggi)</h2>
-            <p class="card-desc">Tersimpan di perangkat pemain agar HP spek rendah tetap mulus 60fps dan HP spek tinggi tampil maksimal HD.</p>
+            <h2>&#128269; Sisa Kuis yang Ditemukan di 2 Screenshot</h2>
+            <p class="card-desc">Seluruh teks &amp; panel kuis berikut akan dihapus atau diganti agar selaras penuh dengan <strong>GAME BLOK ALTA</strong>.</p>
           </div>
-          <span class="badge accent">3D Engine</span>
+          <span class="badge rose">V12.2.0 Cleanup</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Mode</th>
-                <th>Resolusi / DPR</th>
-                <th>Efek &amp; Partikel</th>
-                <th>Bayangan &amp; Glow</th>
+                <th>Lokasi</th>
+                <th>Tampilan Saat Ini</th>
+                <th>Perubahan di V12.2.0</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Rendah</strong></td>
-                <td><code>1x</code> (ringan)</td>
-                <td>Partikel minimal, tanpa <em>screen shake</em> berat</td>
-                <td>Datar/cepat, hemat baterai</td>
+                <td><strong>Game</strong> (<code>1000103406.jpg</code>)</td>
+                <td>Banner: <code>Bonus naik level: +25 G &bull; Kas Kuis habis</code></td>
+                <td>Hapus kata <code>Kas Kuis</code>; tampilkan saldo &amp; sumber asli (mis. <code>Bonus naik level: +25 G &bull; Kas Operasional</code>)</td>
               </tr>
               <tr>
-                <td><strong>Sedang</strong></td>
-                <td><code>1.5x</code> (seimbang)</td>
-                <td>Partikel standar, *laser sweep*, &amp; combo pop</td>
-                <td>Bevel 3D &amp; glow halus</td>
+                <td><strong>Admin</strong> (<code>1000103408.jpg</code>)</td>
+                <td>Baris kantong: <code>Kas Kuis: 0 G</code></td>
+                <td>Hapus / sembunyikan dari daftar kantong aktif (saldo tetap <code>0 G</code>, total terkunci tetap <code>10.000.000 G</code>)</td>
               </tr>
               <tr>
-                <td><strong>Tinggi (HD)</strong></td>
-                <td><code>max 2x</code> (tajam)</td>
-                <td>Penuh: partikel kubus 3D, *bloom*, konfeti, *hit-stop*</td>
-                <td>Highlight specular tajam &amp; bayangan dalam</td>
+                <td><strong>Admin</strong> (<code>1000103408.jpg</code>)</td>
+                <td>Panel <code>Alokasi Kas Kuis (500.000 G)</code> &amp; tombol <code>Pindahkan Saldo</code></td>
+                <td>Ubah menjadi <strong>Alokasi Kas Operasional</strong> (atau <strong>Kas Hadiah Blok</strong>) untuk mengatur dana hadiah <code>GAME BLOK ALTA</code></td>
               </tr>
             </tbody>
           </table>
         </div>
       </article>
 
-      <article class="card amber-highlight">
-        <div class="card-head">
-          <div>
-            <h2>&#128737;&#65039; Blockchain v16.1, Bitcoin v16.2 &amp; Keamanan Ekonomi</h2>
-            <p class="card-desc">Tetap tanpa wallet BTC asli / tanpa private key di repo; seluruh signing key wajib di Cloudflare Secrets.</p>
-          </div>
-          <span class="badge amber">Ekonomi &amp; Kripto</span>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-box">
-            <h3>&#9939; Blockchain v16.1 &amp; Bitcoin v16.2</h3>
-            <ul>
-              <li><strong>Double SHA-256</strong> untuk setiap <code>txHash</code> &amp; <code>blockHash</code>.</li>
-              <li><strong>Merkle Root &amp; Proof</strong> untuk verifikasi transaksi hadiah/skin.</li>
-              <li>Tanda tangan digital <strong>ECDSA</strong> + <strong>HMAC-SHA256</strong> + enkripsi <strong>AES-256-GCM</strong>.</li>
-              <li>Opsi ekspor digest hash publik (gaya OpenTimestamps).</li>
-            </ul>
-          </div>
-          <div class="spec-box">
-            <h3>&#128274; Keamanan Sistem Ekonomi</h3>
-            <ul>
-              <li>Validasi atomik &amp; idempotent (<code>txId</code> + <code>chainNonce</code>) anti <em>double-spend</em>.</li>
-              <li>Tolak keras saldo negatif, nominal ilegal, atau drift &ne; <code>0 G</code>.</li>
-              <li>Kunci perubahan <strong>Kas Admin</strong> &amp; <strong>Toko Skin</strong> di server (<code>worker.js</code>).</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
       <article class="card emerald-highlight">
         <div class="card-head">
           <div>
-            <h2>&#129521; Blok Lebih HD, Arena Lebih Lebar &amp; Skin Arena</h2>
-            <p class="card-desc">Memaksimalkan ruang layar HP agar drag balok lebih lega dan tampilan 3D lebih megah.</p>
+            <h2>&#128737;&#65039; Keamanan Saldo Saat Menghapus Kuis</h2>
+            <p class="card-desc">Saldo pemain &amp; total kas di <code>ALTA_KV</code> dijamin tidak berubah.</p>
           </div>
-          <span class="badge emerald">Visual &amp; Layout</span>
+          <span class="badge emerald">Aman 100%</span>
         </div>
-        <div class="spec-grid">
-          <div class="spec-box">
-            <h3>&#128208; Arena Lebih Lebar + Skin Arena</h3>
-            <ul>
-              <li>Kurangi padding samping berlebih agar papan 8&times;8 lebih lebar &amp; mudah ditekan.</li>
-              <li>Tambahkan <strong>Skin Arena</strong> (contoh: <em>Midnight Obsidian</em>, <em>Cyber Grid</em>, <em>Royal Gold</em>, <em>Ice Glass</em>) yang bisa dipilih pemain &amp; dikelola Admin.</li>
-            </ul>
-          </div>
-          <div class="spec-box">
-            <h3>&#10024; Blok Lebih HD &amp; UI 3D Lebih Baik</h3>
-            <ul>
-              <li>Gradien *bevel* lebih tajam, tepi *specular* jernih, dan *drop shadow* realistis.</li>
-              <li>Kartu HUD, tombol, &amp; tray balok diberi kedalaman 3D modern tanpa mengorbankan 60fps.</li>
-            </ul>
-          </div>
-        </div>
+        <p style="margin:0;color:var(--text-soft);font-size:13px;">
+          Karena <strong>Kas Kuis saat ini sudah <code>0 G</code></strong>, memensiunkan pos tersebut tidak mengurangi saldo siapa pun:
+          <strong>Brankas Admin (<code>9.498.000 G</code>)</strong> + <strong>Kas Operasional (<code>500.000 G</code>)</strong> + <strong>Gold Pemain (<code>2.000 G</code>)</strong> = <strong><code>10.000.000 G</code></strong> (drift <code>0 G</code>).
+        </p>
       </article>
     </section>
 
     <!-- TAB 2 -->
-    <section id="tab-audio" class="tab-panel" role="tabpanel">
-      <article class="card accent-highlight">
-        <div class="card-head">
-          <div>
-            <h2>&#128266; Peningkatan Audio Pro (Semua Perangkat)</h2>
-            <p class="card-desc">Lebih keras, jernih, tidak pecah (anti-clipping), dan lancar di Android, iOS Safari, Brave, Chrome, &amp; APK Native.</p>
-          </div>
-          <span class="badge violet">Web Audio API</span>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-box">
-            <h3>&#127925; Volume Boost &amp; Kejernihan</h3>
-            <ul>
-              <li>Tambahkan <strong>Master Gain Boost</strong> + <strong>DynamicsCompressorNode</strong> agar SFX &amp; musik lebih keras tanpa distorsi.</li>
-              <li>Naikkan level volume bawaan <strong>Efek Suara (SFX)</strong> &amp; <strong>Musik Latar (BGM)</strong> secara seimbang.</li>
-            </ul>
-          </div>
-          <div class="spec-box">
-            <h3>&#128293; Combo, Bonus &amp; Cross-Device</h3>
-            <ul>
-              <li>Optimalkan SFX *combo*, pecah baris, bonus, naik level, &amp; beli skin (pitch bertingkat makin megah).</li>
-              <li>Auto-unlock <code>AudioContext</code> saat sentuhan pertama (wajib untuk iOS Safari / Android WebView) + slider volume SFX &amp; Musik.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
+    <section id="tab-ceklis" class="tab-panel" role="tabpanel">
       <article class="card">
         <div class="card-head">
           <div>
-            <h2>Ceklis Update V12.1.0 (12 Poin)</h2>
+            <h2>Ceklis Update V12.2.0 (7 Poin)</h2>
             <p class="card-desc">Progres tersimpan otomatis di browser Anda.</p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="btnResetChecks">Reset</button>
         </div>
         <div class="progress-row">
           <span>Progres</span>
-          <strong id="progressText">0 / 12 selesai</strong>
+          <strong id="progressText">0 / 7 selesai</strong>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <ul class="checklist" id="checklist"></ul>
@@ -440,13 +351,13 @@
         <div class="card-head">
           <div>
             <h2>Prompt Siap Salin untuk <code>neo</code></h2>
-            <p class="card-desc">Update <strong>V12.1.0</strong> lengkap: Grafis (Rendah/Sedang/Tinggi), Arena Lebar + Skin Arena, Blok HD, UI 3D, Blockchain v16.1 &amp; Bitcoin v16.2, serta Audio Pro.</p>
+            <p class="card-desc">Salin &amp; kirim langsung ke <code>neo</code> untuk membersihkan sisa Kuis di game dan admin.</p>
           </div>
-          <span class="badge emerald">Siap Kirim</span>
+          <span class="badge amber">Siap Kirim</span>
         </div>
         <div class="code-box">
           <div class="code-head">
-            <span>prompt-update-v12-1-0.txt</span>
+            <span>prompt-update-v12-2-0.txt</span>
             <button type="button" class="btn btn-primary btn-sm" id="btnCopyPrompt">Salin Prompt</button>
           </div>
           <pre class="code-pre" id="promptPre"></pre>
@@ -455,7 +366,7 @@
     </section>
 
     <footer class="footer">
-      PT ALTA &bull; Update V12.1.0 (Grafis HD, Arena Lebar, Blockchain v16.1 &amp; Bitcoin v16.2, Audio Pro)
+      PT ALTA &bull; Update V12.2.0 (Hapus Kuis di Game &amp; Admin)
     </footer>
   </main>
 
@@ -466,49 +377,32 @@
       'use strict';
 
       var PROMPT_TEXT = [
-        'TUGAS: UPDATE V12.1.0 — SISTEM, GRAFIS HD, ARENA LEBAR + SKIN ARENA, BLOCKCHAIN v16.1 & BITCOIN v16.2, SERTA AUDIO PRO',
-        'Repo: konhi-px/SISTEM_ALTA (WAJIB pertahankan saldo Gold, akun, data ALTA_KV, tanpa private key di repo, dan tanpa Bintang/EXP).',
+        'TUGAS: UPDATE V12.2.0 — HAPUS SISA KUIS DI GAME & ADMIN',
+        'Repo: konhi-px/SISTEM_ALTA (WAJIB jaga total saldo tetap 10.000.000 G / drift 0 G dan jangan reset data ALTA_KV atau saldo pemain 2.000 G).',
         '',
-        '=== 1. SISTEM, GRAFIS & ARENA ===',
-        '- Tambahkan pengaturan **Kualitas Grafis: Rendah / Sedang / Tinggi** (tersimpan di `localStorage`) yang langsung mengatur:',
-        '  * `Rendah`: DPR 1x, partikel minimal, tanpa screen shake berat, glow/bayangan sederhana (hemat baterai & mulus HP kentang).',
-        '  * `Sedang`: DPR 1.5x, partikel standar, bevel 3D & glow halus.',
-        '  * `Tinggi` (HD): DPR max 2x, partikel kubus 3D penuh, laser sweep, bloom/glow tajam, hit-stop, & konfeti naik level.',
-        '- **Optimasi Game**: pastikan 1 loop `requestAnimationFrame`, object pooling partikel, zero layout thrashing, drag 60fps konsisten.',
-        '- **Blok Lebih HD & UI 3D Lebih Baik**: perbaiki gradien bevel, specular highlight tepi, drop shadow realistis, serta kedalaman 3D pada kartu HUD, tombol, & tray balok.',
-        '- **Arena Lebih Lebar + Skin Arena**: kurangi padding samping di layar HP agar papan 8x8 lebih lebar & lega. Tambahkan **Skin Arena** (minimal: Midnight Obsidian [gratis], Cyber Grid, Royal Gold, Ice Glass) yang terhubung ke Toko Skin & bisa ditambah/diatur dari Admin.',
+        '=== 1. HAPUS KUIS DI GAME (GAME BLOK ALTA) ===',
+        '- Hapus seluruh teks/referensi `Kas Kuis` & `Kas Kuis habis` di banner/HUD GAME BLOK ALTA.',
+        '- Alihkan sumber bonus naik level (+25 G atau sesuai setting Admin) agar memotong `Kas Operasional` (bukan `Kas Kuis`).',
+        '- Tampilkan status yang akurat di game: mis. `Bonus naik level: +25 G • Kas Operasional` (atau `Kas Hadiah habis` jika Kas Operasional 0 G).',
         '',
-        '=== 2. BLOCKCHAIN v16.1, BITCOIN v16.2 & KEAMANAN EKONOMI ===',
-        '- Perbarui label & verifikasi ledger menjadi **ALTA-Chain v16.1** dengan standar kriptografi **Bitcoin v16.2** (tanpa wallet BTC asli):',
-        '  * Double SHA-256 (`SHA256(SHA256(payload))`) untuk `txHash` & `blockHash`.',
-        '  * Hash-chained blocks (`prevHash`, `blockHeight`, `timestamp`, `nonce`) + `merkleRoot` & `merkleProof`.',
-        '  * Tanda tangan digital `ECDSA P-256` (private key wajib dari Cloudflare Secrets) + `HMAC-SHA256` + `AES-256-GCM`.',
-        '  * Validasi ketat sistem ekonomi: `txId` idempotent, `chainNonce` monotonik, anti double-spend, tolak saldo negatif & drift != 0 G.',
-        '  * Pastikan endpoint & tombol audit Admin memverifikasi rantai, merkle root, dan konsistensi saldo secara akurat.',
+        '=== 2. HAPUS KUIS DI ADMIN (Brankas & Kas) ===',
+        '- Hapus / sembunyikan baris `Kas Kuis` dari daftar kantong di UI Admin (`Brankas & Kas`).',
+        '- Ganti/hapus panel `Alokasi Kas Kuis` menjadi **Alokasi Kas Operasional** (untuk memindahkan dana dari `Brankas Admin` ke `Kas Operasional` yang dipakai hadiah GAME BLOK ALTA).',
+        '- Hapus sisa file/tab/tombol/endpoint UI kuis yang sudah tidak dipakai (kecuali key ledger lama bila masih dibutuhkan untuk menjaga kompatibilitas verifikasi hash rantai lama).',
         '',
-        '=== 3. AUDIO PRO (SELURUH PERANGKAT) ===',
-        '- Perbaiki & perjelas seluruh **Efek Suara (SFX)** serta **perbesar volume SFX & Musik Latar (BGM)** dengan `Master Gain Boost` + `DynamicsCompressorNode` agar keras, jernih, dan bebas distorsi/clipping.',
-        '- Optimalkan SFX **combo, pecah baris, bonus, naik level, Game Over, & beli skin** (pitch bertingkat makin megah).',
-        '- Pastikan audio kompatibel di **seluruh perangkat** (Android Chrome/Brave, iOS Safari, Firefox, Edge, Capacitor APK): auto-unlock `AudioContext` pada interaksi sentuh pertama, tangani `visibilitychange` (pause/resume rapi saat pindah tab), dan sediakan slider volume SFX & Musik + tombol Mute.',
-        '',
-        '=== 4. VERSI & VERIFIKASI ===',
-        '- Naikkan versi ke `v12.1.0` secara konsisten di UI & `sw.js` (bump cache).',
-        '- Laporkan ringkas: file yang diubah, bukti 3 mode grafis bekerja, skin arena baru, ringkasan update Blockchain v16.1 / Bitcoin v16.2, dan hasil uji audio di mobile.'
+        '=== 3. VERSI & VERIFIKASI ===',
+        '- Naikkan versi ke `v12.2.0` secara konsisten di UI game, admin, & `sw.js` (bump cache).',
+        '- Laporkan ringkas: file yang diubah, bukti teks `Kas Kuis` sudah bersih di game & admin, serta konfirmasi total saldo tetap `10.000.000 G` (drift `0 G`).'
       ].join('\n');
 
       var CHECKS = [
-        'Tambahkan pengaturan kualitas grafis: **Rendah**, **Sedang**, **Tinggi (HD)**.',
-        'Optimasi loop `requestAnimationFrame` & pooling partikel 60fps.',
-        'Tingkatkan visual **blok lebih HD** (bevel, specular, shadow).',
-        'Perlebar **arena papan 8x8** di layar HP agar lebih lega.',
-        'Tambahkan **Skin Arena** (terhubung Toko Skin & panel Admin).',
-        'Perhalus **UI 3D** pada kartu HUD, tombol, & tray balok.',
-        'Update ledger ke **Blockchain v16.1** & standar **Bitcoin v16.2** (Double SHA-256, Merkle, ECDSA).',
-        'Perkuat keamanan ekonomi (anti double-spend, `txId`, `chainNonce`, drift 0 G).',
-        'Perbaiki efek suara & **perbesar volume SFX + Musik** dengan compressor anti-clipping.',
-        'Optimalkan SFX **combo, bonus, pecah baris, & naik level**.',
-        'Optimasi audio lintas perangkat (auto-unlock `AudioContext`, `visibilitychange`, slider volume).',
-        'Naikkan versi ke `v12.1.0` & bump cache `sw.js`.'
+        'Hapus teks `Kas Kuis habis` dari banner bonus di `GAME BLOK ALTA`.',
+        'Alihkan sumber bonus naik level dari `Kas Kuis` ke `Kas Operasional` di backend.',
+        'Hapus/sembunyikan baris `Kas Kuis` di UI Admin (`Brankas & Kas`).',
+        'Ganti panel `Alokasi Kas Kuis` menjadi `Alokasi Kas Operasional`.',
+        'Bersihkan sisa referensi/tab/file kuis yang tidak terpakai tanpa merusak verifikasi hash lama.',
+        'Pastikan total saldo tetap `10.000.000 G` (drift `0 G`) & saldo pemain aman.',
+        'Naikkan versi ke `v12.2.0` dan bump cache `sw.js`.'
       ];
 
       document.getElementById('promptPre').textContent = PROMPT_TEXT;
@@ -524,14 +418,14 @@
 
       document.getElementById('btnCopyPrompt').addEventListener('click', function () {
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(PROMPT_TEXT).then(function () { showToast('Prompt V12.1.0 tersalin!'); });
+          navigator.clipboard.writeText(PROMPT_TEXT).then(function () { showToast('Prompt V12.2.0 tersalin!'); });
         } else {
           var ta = document.createElement('textarea');
           ta.value = PROMPT_TEXT; ta.style.position = 'fixed'; ta.style.top = '-9999px';
           document.body.appendChild(ta); ta.select();
           try { document.execCommand('copy'); } catch (e) {}
           document.body.removeChild(ta);
-          showToast('Prompt V12.1.0 tersalin!');
+          showToast('Prompt V12.2.0 tersalin!');
         }
       });
 
@@ -549,7 +443,7 @@
         });
       });
 
-      var STORE_KEY = 'alta_v12_1_0_checks';
+      var STORE_KEY = 'alta_v12_2_0_checks';
       var checks = {};
       try { checks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { checks = {}; }
       function saveChecks() { try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {} }
@@ -585,3 +479,4 @@
   </script>
 </body>
 </html>
+```
