@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>PT ALTA — Update Minor GAME BLOK ALTA (JS 3D, Tanpa Bintang &amp; Admin)</title>
+  <title>PT ALTA — Arsitektur 100% JavaScript &amp; GAME BLOK ALTA 3D</title>
   <style>
     :root {
       --bg: #070b12;
@@ -53,9 +53,9 @@
       min-height: 100vh;
       min-height: 100dvh;
       background:
-        radial-gradient(960px 380px at 15% -80px, rgba(167, 139, 250, 0.16), transparent 65%),
-        radial-gradient(820px 360px at 90% -40px, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(640px 260px at 50% 100%, rgba(16, 185, 129, 0.06), transparent 65%),
+        radial-gradient(960px 380px at 15% -80px, rgba(245, 158, 11, 0.14), transparent 65%),
+        radial-gradient(820px 360px at 90% -40px, rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(640px 260px at 50% 100%, rgba(167, 139, 250, 0.08), transparent 65%),
         var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
@@ -95,10 +95,10 @@
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
       width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
-      background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 55%, #f59e0b 100%);
+      background: linear-gradient(135deg, #f59e0b 0%, #38bdf8 55%, #a78bfa 100%);
       color: #06131f; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
       display: grid; place-items: center;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.30);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
     }
     .brand-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
     .brand-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -106,7 +106,7 @@
     .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); flex-shrink: 0; }
     .ver-pill {
       font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-      color: #c4b5fd; background: var(--violet-soft); border: 1px solid var(--violet-border);
+      color: #fde68a; background: var(--amber-soft); border: 1px solid var(--amber-border);
       padding: 4px 10px; border-radius: 999px; flex-shrink: 0; white-space: nowrap;
     }
 
@@ -114,7 +114,7 @@
 
     .hero {
       background:
-        radial-gradient(500px 180px at 85% 0%, rgba(167, 139, 250, 0.18), transparent 65%),
+        radial-gradient(500px 180px at 85% 0%, rgba(245, 158, 11, 0.16), transparent 65%),
         linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(12, 18, 29, 0.98) 100%);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
@@ -124,7 +124,7 @@
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-      color: #c4b5fd; background: var(--violet-soft); border: 1px solid var(--violet-border);
+      color: #fde68a; background: var(--amber-soft); border: 1px solid var(--amber-border);
       padding: 4px 10px; border-radius: 999px; margin-bottom: 11px;
     }
     .hero h1 { margin: 0 0 8px; font-size: clamp(20px, 3.8vw, 26px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.24; }
@@ -134,9 +134,9 @@
     .kpi { background: rgba(7, 11, 18, 0.56); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 13px; min-width: 0; }
     .kpi-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
     .kpi-value { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-value.amber { color: #fde68a; }
     .kpi-value.accent { color: #7dd3fc; }
     .kpi-value.violet { color: #c4b5fd; }
-    .kpi-value.rose { color: #fda4af; }
     .kpi-value.emerald { color: #6ee7b7; }
 
     .tabs {
@@ -155,9 +155,9 @@
     .tab-panel.active { display: block; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
-    .card.rose-highlight {
-      border-color: var(--rose-border);
-      background: radial-gradient(620px 240px at 0% 0%, rgba(244, 63, 94, 0.12), transparent 62%), var(--surface);
+    .card.amber-highlight {
+      border-color: var(--amber-border);
+      background: radial-gradient(620px 240px at 0% 0%, rgba(245, 158, 11, 0.12), transparent 62%), var(--surface);
     }
     .card.violet-highlight {
       border-color: var(--violet-border);
@@ -181,10 +181,16 @@
       padding: 3px 9px; border-radius: 999px; white-space: nowrap;
       border: 1px solid var(--border-strong); color: var(--text-soft); background: rgba(255, 255, 255, 0.04);
     }
-    .badge.rose { color: #fda4af; background: var(--rose-soft); border-color: var(--rose-border); }
+    .badge.amber { color: #fde68a; background: var(--amber-soft); border-color: var(--amber-border); }
     .badge.emerald { color: #6ee7b7; background: var(--emerald-soft); border-color: var(--emerald-border); }
     .badge.accent { color: #7dd3fc; background: var(--accent-soft); border-color: var(--accent-border); }
     .badge.violet { color: #c4b5fd; background: var(--violet-soft); border-color: var(--violet-border); }
+
+    .tree-box {
+      background: #06090f; border: 1px solid var(--amber-border); border-radius: 12px;
+      padding: 14px 15px; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: #e2e8f0;
+      overflow-x: auto; white-space: pre;
+    }
 
     .demo-3d-wrap {
       display: flex; flex-direction: column; align-items: center; gap: 12px;
@@ -247,7 +253,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       cursor: pointer; white-space: nowrap;
     }
-    .btn-primary { background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%); border-color: rgba(125, 211, 252, 0.55); color: #051320; font-weight: 700; }
+    .btn-primary { background: linear-gradient(135deg, #f59e0b 0%, #38bdf8 100%); border-color: rgba(253, 230, 138, 0.45); color: #051320; font-weight: 700; }
     .btn-ghost { background: rgba(255, 255, 255, 0.03); border-color: var(--border); color: var(--text-soft); }
     .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
@@ -272,46 +278,104 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">PT</div>
         <div class="brand-meta">
-          <div class="brand-title">PT ALTA &bull; GAME BLOK ALTA 3D</div>
-          <div class="brand-sub"><span class="status-dot"></span><span>JavaScript 3D Engine &bull; Tanpa Bintang &bull; Integrasi Admin</span></div>
+          <div class="brand-title">PT ALTA &bull; Arsitektur 100% JavaScript</div>
+          <div class="brand-sub"><span class="status-dot"></span><span>Full JS Modules &bull; GAME BLOK ALTA 3D &bull; Admin Sync</span></div>
         </div>
       </div>
-      <span class="ver-pill">JS 3D EDITION</span>
+      <span class="ver-pill">100% JS ARCH</span>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">&#128293; Pure JavaScript 3D &bull; 60fps Mobile</div>
-      <h1>Upgrade GAME BLOK ALTA ke 3D dengan JavaScript Ringan</h1>
+      <div class="hero-eyebrow">&#9889; Pure ES Modules &bull; Zero Heavy Framework</div>
+      <h1>Rombak Arsitektur Game Menjadi 100% JavaScript</h1>
       <p>
-        Menggunakan <strong>JavaScript Canvas 3D proyeksi perspektif / isometrik</strong> (tanpa library eksternal berat agar tetap enteng di HP &amp; Capacitor Native), lengkap dengan balok kubus 3D ber-depth, efek ledakan pecah berputar 3D, <strong>penghapusan total hadiah bintang (&#9733;)</strong>, dan <strong>integrasi penuh ke Konsol Admin</strong>.
+        Seluruh tampilan, logika permainan, state, animasi <strong>3D Canvas</strong>, dan audio kini dikelola oleh <strong>modul JavaScript murni (ES Modules)</strong> yang rapi. File HTML cukup menjadi kerangka tipis (<em>thin shell</em>), sementara seluruh data <code>ALTA_KV</code> &amp; API <code>worker.js</code> tetap aman dan tidak berubah.
       </p>
       <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-label">Engine 3D</div><div class="kpi-value violet">Pure JS Canvas 3D</div></div>
-        <div class="kpi"><div class="kpi-label">Beban File</div><div class="kpi-value accent">0 KB Eksternal</div></div>
-        <div class="kpi"><div class="kpi-label">Hadiah Bintang</div><div class="kpi-value rose">DIHAPUS TOTAL</div></div>
-        <div class="kpi"><div class="kpi-label">Kontrol Admin</div><div class="kpi-value emerald">Gold, EXP &amp; Tukar</div></div>
+        <div class="kpi"><div class="kpi-label">Arsitektur</div><div class="kpi-value amber">100% JS Modules</div></div>
+        <div class="kpi"><div class="kpi-label">3D Engine</div><div class="kpi-value violet">Pure JS Canvas 3D</div></div>
+        <div class="kpi"><div class="kpi-label">Dependency</div><div class="kpi-value accent">0 Library Berat</div></div>
+        <div class="kpi"><div class="kpi-label">Integrasi Admin</div><div class="kpi-value emerald">Sinkron Langsung</div></div>
       </div>
     </section>
 
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-demo" id="btn-tab-demo">1. Preview 3D &amp; Ceklis</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-admin" id="btn-tab-admin">2. Integrasi Admin</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-arch" id="btn-tab-arch">1. Arsitektur 100% JS</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-3d" id="btn-tab-3d">2. Demo 3D &amp; Ceklis</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prompt" id="btn-tab-prompt">3. Prompt neo</button>
     </div>
 
     <!-- TAB 1 -->
-    <section id="tab-demo" class="tab-panel active" role="tabpanel">
+    <section id="tab-arch" class="tab-panel active" role="tabpanel">
+      <article class="card amber-highlight">
+        <div class="card-head">
+          <div>
+            <h2>&#128193; Struktur Folder Baru (100% JavaScript Modular)</h2>
+            <p class="card-desc">Semua HTML menjadi shell minimal (&lt; 25 baris); seluruh UI, routing, state &amp; efek dirender dari JS.</p>
+          </div>
+          <span class="badge amber">ES Modules</span>
+        </div>
+        <div class="tree-box">js/
+├── core/
+│   ├── store.js          # State pusat reaktif + sinkron API worker.js
+│   ├── api.js            # Wrapper fetch tunggal (auth, retry, WITA)
+│   ├── router.js         # Navigasi antar view tanpa reload penuh
+│   └── audio.js          # Web Audio SFX sintetis (pitch combo + mute)
+├── ui/
+│   ├── portal-view.js    # Render 10 kartu portal, profil &amp; menu ⚙️
+│   ├── blok-view.js      # UI modern GAME BLOK ALTA (SKOR/REKOR/LEVEL)
+│   └── admin-view.js     # Konsol Admin modern + kontrol GAME BLOK ALTA
+├── engine/
+│   ├── blok-3d.js        # Renderer kubus 3D pure JS Canvas 2D (60fps)
+│   └── blok-logic.js     # Papan 8x8, drag/drop, combo, tukar &amp; reward
+└── main.js               # Entry point tunggal (boot + Capacitor ready)</div>
+      </article>
+
+      <article class="card emerald-highlight">
+        <div class="card-head">
+          <div>
+            <h2>&#128737;&#65039; Keuntungan &amp; Aturan Aman Migrasi</h2>
+            <p class="card-desc">Peralihan ke 100% JavaScript dilakukan rapi tanpa merusak data pemain maupun build native.</p>
+          </div>
+          <span class="badge emerald">Anti-Regresi</span>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num">1 &bull; THIN HTML</div>
+            <strong>HTML Minimalis</strong>
+            <p><code>index.html</code>, <code>kuis.html</code>, <code>admin.html</code> hanya memuat <code>&lt;div id="app"&gt;</code> dan <code>js/main.js</code>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2 &bull; STATE PUSAT</div>
+            <strong>Satu Sumber Data</strong>
+            <p>Tidak ada lagi <code>Kas Admin: 0 G</code> atau saldo GOLD dobel; semua baca dari <code>store.js</code>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3 &bull; NO STAR</div>
+            <strong>Hapus Bintang</strong>
+            <p>Hadiah GAME BLOK ALTA 3D hanya <strong>EXP</strong> &amp; <strong>Gold dari <code>Kas Kuis</code></strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4 &bull; SAFE KV</div>
+            <strong>Server Tetap Utuh</strong>
+            <p>Semua route &amp; saldo di <code>worker.js</code> / <code>ALTA_KV</code> (<code>10.000.000 G</code>) tidak direset.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-3d" class="tab-panel" role="tabpanel">
       <article class="card violet-highlight">
         <div class="card-head">
           <div>
             <h2>&#129482; Demo Live: Balok 3D Pure JavaScript</h2>
-            <p class="card-desc">Geser/sentuh area canvas untuk memutar sudut kamera 3D, atau tekan tombol untuk mencoba ledakan pecah 3D.</p>
+            <p class="card-desc">Geser/sentuh area canvas untuk memutar kamera 3D, atau tekan tombol untuk mencoba ledakan pecah 3D.</p>
           </div>
-          <span class="badge violet">60fps &bull; Tanpa Library</span>
+          <span class="badge violet">60fps &bull; 0 KB Library</span>
         </div>
-
         <div class="demo-3d-wrap">
           <canvas id="demo3dCanvas" width="440" height="220"></canvas>
           <div class="demo-3d-controls">
@@ -321,45 +385,10 @@
         </div>
       </article>
 
-      <article class="card accent-highlight">
-        <div class="card-head">
-          <div>
-            <h2>&#10024; Spesifikasi JS 3D &amp; Peningkatan</h2>
-            <p class="card-desc">Ringan, mulus di WebView Android / Brave HP, dan tetap terhubung ke sistem reward.</p>
-          </div>
-          <span class="badge accent">Update Minor</span>
-        </div>
-        <div class="bug-grid">
-          <div class="bug-box fx">
-            <h3>Efek JS 3D</h3>
-            <ul>
-              <li>Setiap petak balok digambar sebagai <strong>kubus 3D</strong> (sisi atas terang, sisi depan &amp; samping gelap, <em>specular rim light</em>).</li>
-              <li><strong>Perspektif dinamis / tilt 3D</strong> tipis mengikuti posisi jari saat balok di-drag di atas papan 8&times;8.</li>
-              <li>Saat baris pecah: <strong>pecahan kubus 3D beterbangan &amp; berputar</strong> di udara dengan gravitasi + glow.</li>
-            </ul>
-          </div>
-          <div class="bug-box sol">
-            <h3>UI &amp; Optimasi</h3>
-            <ul>
-              <li>Kartu <strong>SKOR / REKOR / LEVEL</strong> bergaya glassmorphism modern dengan angka tabular &amp; progress bar neon.</li>
-              <li>Kuota tombol <code>&#8644; Tukar</code> mengambil konfigurasi Admin (default <code>2x</code>, tidak langsung <code>0x</code>).</li>
-              <li><code>requestAnimationFrame</code> tunggal dengan clamp <code>dt</code> &amp; <code>devicePixelRatio</code> max <code>2</code> agar baterai hemat.</li>
-            </ul>
-          </div>
-          <div class="bug-box sym">
-            <h3>Hapus Bintang</h3>
-            <ul>
-              <li><strong>Hapus total hadiah bintang (&#9733;)</strong> dari UI, notifikasi klaim, dan endpoint reward GAME BLOK ALTA.</li>
-              <li>Hadiah resmi tersisa hanya <strong>EXP</strong> dan <strong>Gold dari <code>Kas Kuis</code></strong>.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
       <article class="card">
         <div class="card-head">
           <div>
-            <h2>Ceklis Implementasi (10 Poin)</h2>
+            <h2>Ceklis Migrasi 100% JS (10 Poin)</h2>
             <p class="card-desc">Progres tersimpan otomatis di browser Anda.</p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="btnResetChecks">Reset</button>
@@ -373,56 +402,19 @@
       </article>
     </section>
 
-    <!-- TAB 2 -->
-    <section id="tab-admin" class="tab-panel" role="tabpanel">
-      <article class="card emerald-highlight">
-        <div class="card-head">
-          <div>
-            <h2>&#9881;&#65039; Integrasi GAME BLOK ALTA 3D ke Konsol Admin</h2>
-            <p class="card-desc">Semua parameter permainan diatur langsung dari Konsol Admin melalui <code>ALTA_KV</code>.</p>
-          </div>
-          <span class="badge emerald">Sinkron Langsung</span>
-        </div>
-
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="flow-num">1 &bull; KONTROL GAME</div>
-            <strong>Aktif / Maintenance</strong>
-            <p>Toggle <code>blockGameEnabled</code> di Admin untuk mengaktifkan/menjeda GAME BLOK ALTA 3D.</p>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">2 &bull; HADIAH (NO &#9733;)</div>
-            <strong>Gold &amp; EXP Level</strong>
-            <p>Atur nominal <strong>Gold per Level</strong> (sumber: <code>Kas Kuis</code>) &amp; <strong>EXP per Level</strong>. Opsi bintang dihapus penuh.</p>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">3 &bull; POWER-UP</div>
-            <strong>Kuota Tukar Balok</strong>
-            <p>Atur kuota awal tombol <code>Tukar</code> per sesi (default <code>2x</code>).</p>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">4 &bull; PANTAUAN</div>
-            <strong>Rekor &amp; Audit Log</strong>
-            <p>Pantau rekor tertinggi pemain &amp; mutasi hadiah <code>Kas Kuis</code> di Audit Log Admin.</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
     <!-- TAB 3 -->
     <section id="tab-prompt" class="tab-panel" role="tabpanel">
       <article class="card">
         <div class="card-head">
           <div>
             <h2>Prompt Siap Salin untuk <code>neo</code></h2>
-            <p class="card-desc">Fokus JavaScript 3D ringan, modernisasi UI, hapus bintang, dan integrasi Admin.</p>
+            <p class="card-desc">Rombak arsitektur frontend menjadi 100% JavaScript modular + GAME BLOK ALTA 3D.</p>
           </div>
-          <span class="badge violet">JS 3D Edition</span>
+          <span class="badge amber">100% JS Edition</span>
         </div>
-
         <div class="code-box">
           <div class="code-head">
-            <span>prompt-game-blok-alta-js-3d.txt</span>
+            <span>prompt-arsitektur-100-persen-js.txt</span>
             <button type="button" class="btn btn-primary btn-sm" id="btnCopyPrompt">Salin Prompt</button>
           </div>
           <pre class="code-pre" id="promptPre"></pre>
@@ -431,7 +423,7 @@
     </section>
 
     <footer class="footer">
-      PT ALTA &bull; GAME BLOK ALTA (Pure JavaScript 3D Edition)
+      PT ALTA &bull; Arsitektur 100% JavaScript &amp; GAME BLOK ALTA 3D
     </footer>
   </main>
 
@@ -442,51 +434,46 @@
       'use strict';
 
       var PROMPT_TEXT = [
-        'TUGAS: UPGRADE `GAME BLOK ALTA` (`kuis.html`) MENGGUNAKAN PURE JAVASCRIPT 3D + UI MODERN + HAPUS BINTANG + INTEGRASI ADMIN',
-        'Repo: konhi-px/SISTEM_ALTA (bedah parsial — JANGAN sentuh saldo/data pemain di ALTA_KV & JANGAN tambah dependency berat seperti Three.js agar APK/HP tetap ringan).',
+        'TUGAS: ROMBAK ARSITEKTUR FRONTEND `SISTEM_ALTA` MENJADI 100% JAVASCRIPT MODULAR (ES MODULES) + `GAME BLOK ALTA` JS 3D',
+        'Repo: konhi-px/SISTEM_ALTA (JANGAN sentuh/reset data pemain di ALTA_KV, JANGAN tambah dependency berat seperti React/Three.js agar APK Capacitor tetap super ringan).',
         '',
-        '1. RENDERER 3D DENGAN PURE JAVASCRIPT (HTML5 CANVAS 2D + PROYEKSI 3D):',
-        '- Buat modul renderer ringan `js/blok-3d.js` menggunakan Canvas 2D dengan proyeksi kubus 3D (extruded bevel, sisi atas/kiri/kanan/depan dengan pencahayaan terarah & specular highlight neon).',
-        '- Berikan efek **tilt perspektif 3D** halus pada papan 8x8 & balok yang sedang di-drag mengikuti posisi sentuhan jari (mouse/touch).',
-        '- Tambahkan **animasi jatuh 3D (bounce/squash)** saat balok diletakkan di papan dan **bayangan jatuh (drop shadow)** yang menempel di petak target.',
-        '- Saat baris/kolom penuh pecah: luncurkan **Laser Sweep 3D**, **pecahan kubus 3D berputar dengan gravitasi & glow**, **Micro Screen Shake**, **floating score (`+120`)**, banner Combo (`GOOD!`, `GREAT!`, `AMAZING!`, `ALTA MEGA!`), **Fever Aura** saat Combo >= 3x, dan **konfeti 3D** saat naik level atau pecahkan Rekor.',
-        '- Optimasi: gunakan 1 loop `requestAnimationFrame` dengan clamp `dt <= 0.05`, `devicePixelRatio` dibatasi maks `2`, dan patuhi `prefers-reduced-motion`.',
+        '1. STRUKTUR ARSITEKTUR 100% JAVASCRIPT:',
+        '- Jadikan file HTML (`index.html`, `kuis.html`, `admin.html`) sebagai kerangka tipis (thin shell) berisi `<div id="app"></div>` dan pemanggilan modul JS.',
+        '- Pindahkan seluruh rendering UI, state, routing, efek visual, dan audio ke modul JavaScript murni di `js/`:',
+        '  * `js/core/store.js` — state pusat reaktif (saldo GOLD, Kas Admin, profil, setting game) agar selalu sinkron langsung di seluruh layar.',
+        '  * `js/core/api.js` — wrapper fetch tunggal ke `worker.js` (auth, error handling, WITA).',
+        '  * `js/core/router.js` — navigasi antar view tanpa reload penuh.',
+        '  * `js/core/audio.js` — Web Audio SFX sintetis (pitch combo naik + tombol mute).',
+        '  * `js/ui/portal-view.js` — 10 kartu portal utuh, 1 pill GOLD di header, menu ⚙️ (bottom-sheet di HP).',
+        '  * `js/ui/blok-view.js` — UI modern `GAME BLOK ALTA` (SKOR, REKOR, LEVEL, progress bar glow, kuota `⇄ Tukar` dari Admin).',
+        '  * `js/ui/admin-view.js` — Konsol Admin modern + kontrol `GAME BLOK ALTA` (tanpa fitur lama Versi & Kill-Switch).',
+        '  * `js/engine/blok-3d.js` — renderer kubus 3D pure JavaScript Canvas 2D (tilt saat drag, bounce, Laser Sweep 3D, pecahan kubus 3D berputar, screen shake, konfeti).',
+        '  * `js/engine/blok-logic.js` — papan 8x8, drag/drop, preview baris penuh, combo, tukar balok, game over.',
+        '  * `js/main.js` — entry point tunggal.',
         '',
-        '2. UI MODERN & PERBAIKAN TOMBOL:',
-        '- Rapikan kartu `SKOR`, `REKOR`, `LEVEL` (glassmorphism dark-neon, angka tabular) dan progress bar level beranimasi glow.',
-        '- Perbaiki tombol `⇄ Tukar`: ambil kuota awal dari setting Admin (default `2x` per sesi, jangan langsung `0x`).',
-        '- Pastikan cukup 1 pill saldo GOLD di header atas.',
-        '',
-        '3. HAPUS TOTAL HADIAH BINTANG (★):',
-        '- Hapus seluruh pemberian, tampilan, badge, teks, dan perhitungan hadiah bintang (`★` / `stars`) dari UI & endpoint reward khusus `GAME BLOK ALTA`.',
-        '- Hadiah resmi yang tersisa hanya **EXP** dan **Gold dari `Kas Kuis`** (jika saldo Kas Kuis > 0 & fitur aktif).',
-        '',
-        '4. INTEGRASI PENUH KE KONSOL ADMIN (`admin.html`, JS admin, `worker.js`):',
-        '- Tambahkan pengaturan di Konsol Admin (`ALTA_KV`) yang langsung terbaca oleh game:',
-        '  * Toggle Aktif / Maintenance (`blockGameEnabled`).',
-        '  * Nominal reward **Gold per Level** (dari `Kas Kuis`, cek saldo cukup & jaga 8-kantong `10.000.000 G`, drift `0 G`).',
-        '  * Nominal reward **EXP per Level** (tanpa field bintang).',
-        '  * Kuota awal tombol **`Tukar Balok`** per sesi (0–5, default `2`).',
-        '  * Pantauan rekor tertinggi pemain & Audit Log klaim hadiah.',
+        '2. ATURAN GAME & EKONOMI:',
+        '- **Hapus total hadiah bintang (★)** dari UI & reward `GAME BLOK ALTA` (tersisa hanya **EXP** & **Gold dari `Kas Kuis`**).',
+        '- Pastikan `Kas Admin` di Dashboard sinkron langsung dengan `Brankas Admin` (bukan `0 G`).',
+        '- Optimalkan 1 loop `requestAnimationFrame` (clamp `dt <= 0.05`, DPR <= 2) agar mulus 60fps di HP & APK Native.',
+        '- Pertahankan `Capacitor` untuk build aplikasi native dan bump versi cache `sw.js`.',
         '',
         'VERIFIKASI & LAPORAN WAJIB:',
-        '1. Daftar file yang diubah (diff parsial).',
-        '2. Bukti render kubus 3D pure JS berjalan mulus 60fps tanpa library eksternal baru.',
-        '3. Konfirmasi tidak ada lagi hadiah/teks bintang di GAME BLOK ALTA.',
-        '4. Bukti perubahan setting Admin langsung berpengaruh ke game + bump versi cache `sw.js`.'
+        '1. Daftar struktur file `js/` baru dan file lama yang dibersihkan.',
+        '2. Bukti seluruh 10 kartu portal, Admin, dan `GAME BLOK ALTA` JS 3D berjalan lancar dari `js/main.js`.',
+        '3. Konfirmasi tidak ada hadiah bintang di `GAME BLOK ALTA` dan 8-kantong tetap tepat `10.000.000 G` (drift `0 G`).'
       ].join('\n');
 
       var CHECKS = [
-        'Buat renderer kubus 3D pure JavaScript (tanpa library eksternal berat).',
-        'Tambahkan efek tilt perspektif 3D saat balok di-drag di papan 8x8.',
-        'Tambahkan animasi bounce/squash & drop shadow saat balok mendarat.',
-        'Efek pecah baris dengan pecahan kubus 3D berputar + Laser Sweep + screen shake.',
-        'Optimasi 1 loop rAF (clamp dt, DPR <= 2) agar tetap 60fps di HP.',
-        'Modernisasi kartu SKOR, REKOR, LEVEL & progress bar level beranimasi glow.',
-        'Perbaiki kuota tombol `⇄ Tukar` sesuai setting Admin (default 2x).',
-        'Hapus total hadiah & teks bintang (`★`) dari reward & UI GAME BLOK ALTA.',
-        'Integrasikan panel Admin: toggle aktif, Gold/EXP per level & kuota Tukar.',
-        'Bump versi cache `sw.js` & jaga 8-kantong tetap tepat `10.000.000 G` (drift `0 G`).'
+        'Jadikan HTML sebagai thin shell (`<div id="app">`) yang memuat `js/main.js`.',
+        'Buat `js/core/store.js` sebagai satu sumber state reaktif (sinkron langsung).',
+        'Buat `js/core/api.js`, `js/core/router.js`, dan `js/core/audio.js`.',
+        'Pindahkan 10 kartu portal & menu ⚙️ (bottom-sheet HP) ke `js/ui/portal-view.js`.',
+        'Pindahkan UI Admin modern (tanpa Versi & Kill-Switch) ke `js/ui/admin-view.js`.',
+        'Bangun `js/engine/blok-3d.js` (kubus 3D pure JS, tilt drag, pecahan 3D berputar).',
+        'Bangun `js/engine/blok-logic.js` (8x8, combo, Tukar Balok dari Admin).',
+        'Hapus total hadiah & teks bintang (`★`) dari `GAME BLOK ALTA`.',
+        'Optimalkan 1 loop rAF (clamp dt, DPR <= 2) & pertahankan kompatibilitas Capacitor.',
+        'Bump versi cache `sw.js` & jaga 8-kantong tepat `10.000.000 G` (drift `0 G`).'
       ];
 
       document.getElementById('promptPre').textContent = PROMPT_TEXT;
@@ -494,22 +481,15 @@
       /* ===== Mini Pure JS 3D Cube Preview ===== */
       var canvas = document.getElementById('demo3dCanvas');
       var ctx = canvas.getContext('2d');
-      var rotY = 0.55;
-      var rotX = 0.42;
-      var dragging = false;
-      var lastX = 0, lastY = 0;
-      var shards = [];
+      var rotY = 0.55, rotX = 0.42, dragging = false, lastX = 0, lastY = 0, shards = [];
       var COLORS = ['#38bdf8', '#a78bfa', '#10b981', '#f59e0b', '#f43f5e'];
 
       function project(x, y, z, rx, ry, cx, cy, scale) {
         var cosY = Math.cos(ry), sinY = Math.sin(ry);
-        var x1 = x * cosY - z * sinY;
-        var z1 = x * sinY + z * cosY;
+        var x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
         var cosX = Math.cos(rx), sinX = Math.sin(rx);
-        var y2 = y * cosX - z1 * sinX;
-        var z2 = y * sinX + z1 * cosX;
-        var dist = 5.2;
-        var f = dist / (dist + z2);
+        var y2 = y * cosX - z1 * sinX, z2 = y * sinX + z1 * cosX;
+        var f = 5.2 / (5.2 + z2);
         return { x: cx + x1 * scale * f, y: cy + y2 * scale * f, z: z2 };
       }
 
@@ -564,15 +544,9 @@
         shards = [];
         for (var i = 0; i < 24; i++) {
           shards.push({
-            x: (Math.random() - 0.5) * 2.2,
-            y: (Math.random() - 0.5) * 1.2,
-            z: (Math.random() - 0.5) * 0.8,
-            vx: (Math.random() - 0.5) * 0.09,
-            vy: -Math.random() * 0.08 - 0.02,
-            vz: (Math.random() - 0.5) * 0.08,
-            s: 0.22 + Math.random() * 0.2,
-            c: COLORS[i % COLORS.length],
-            life: 1.0
+            x: (Math.random() - 0.5) * 2.2, y: (Math.random() - 0.5) * 1.2, z: (Math.random() - 0.5) * 0.8,
+            vx: (Math.random() - 0.5) * 0.09, vy: -Math.random() * 0.08 - 0.02, vz: (Math.random() - 0.5) * 0.08,
+            s: 0.22 + Math.random() * 0.2, c: COLORS[i % COLORS.length], life: 1.0
           });
         }
       }
@@ -588,9 +562,7 @@
           });
           shards = shards.filter(function (p) { return p.life > 0; });
         } else {
-          blockLayout.forEach(function (b) {
-            drawCube(b.x, b.y, b.z, 0.96, b.c, rotX, rotY, cx, cy, scale);
-          });
+          blockLayout.forEach(function (b) { drawCube(b.x, b.y, b.z, 0.96, b.c, rotX, rotY, cx, cy, scale); });
         }
         requestAnimationFrame(render3d);
       }
@@ -622,11 +594,8 @@
           navigator.clipboard.writeText(PROMPT_TEXT).then(function () { showToast('Prompt tersalin!'); });
         } else {
           var ta = document.createElement('textarea');
-          ta.value = PROMPT_TEXT;
-          ta.style.position = 'fixed';
-          ta.style.top = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
+          ta.value = PROMPT_TEXT; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+          document.body.appendChild(ta); ta.select();
           try { document.execCommand('copy'); } catch (e) {}
           document.body.removeChild(ta);
           showToast('Prompt tersalin!');
@@ -647,7 +616,7 @@
         });
       });
 
-      var STORE_KEY = 'alta_blok_js3d_v1';
+      var STORE_KEY = 'alta_full_js_arch_v1';
       var checks = {};
       try { checks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { checks = {}; }
       function saveChecks() { try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {} }
@@ -663,28 +632,21 @@
         var label = document.createElement('label');
         label.className = 'check-row' + (checks[idx] ? ' done' : '');
         var cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = Boolean(checks[idx]);
+        cb.type = 'checkbox'; cb.checked = Boolean(checks[idx]);
         cb.addEventListener('change', function () {
           if (cb.checked) checks[idx] = true; else delete checks[idx];
           label.classList.toggle('done', cb.checked);
-          saveChecks();
-          updateProgress();
+          saveChecks(); updateProgress();
         });
         var span = document.createElement('span');
         span.textContent = txt;
-        label.appendChild(cb);
-        label.appendChild(span);
-        li.appendChild(label);
-        listEl.appendChild(li);
+        label.appendChild(cb); label.appendChild(span); li.appendChild(label); listEl.appendChild(li);
       });
       updateProgress();
       document.getElementById('btnResetChecks').addEventListener('click', function () {
-        checks = {};
-        saveChecks();
+        checks = {}; saveChecks();
         listEl.querySelectorAll('input').forEach(function (cb) { cb.checked = false; cb.parentElement.classList.remove('done'); });
-        updateProgress();
-        showToast('Ceklis direset');
+        updateProgress(); showToast('Ceklis direset');
       });
     })();
   </script>
