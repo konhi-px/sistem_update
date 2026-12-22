@@ -1,11 +1,10 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>PT ALTA — Update V12.2.0: Hapus Kuis di Game &amp; Admin</title>
+  <title>PT ALTA — Update V12.10.1: KomikALTA + Admin Simpel &amp; Live 100%</title>
   <style>
     :root {
       --bg: #070b12;
@@ -49,7 +48,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       background:
-        radial-gradient(960px 380px at 15% -80px, rgba(244, 63, 94, 0.13), transparent 65%),
+        radial-gradient(960px 380px at 15% -80px, rgba(244, 63, 94, 0.15), transparent 65%),
         radial-gradient(820px 360px at 90% -40px, rgba(56, 189, 248, 0.12), transparent 60%),
         radial-gradient(640px 260px at 50% 100%, rgba(16, 185, 129, 0.10), transparent 65%),
         var(--bg);
@@ -67,7 +66,7 @@
 
     code {
       font-family: var(--font-mono);
-      font-size: 11.8px;
+      font-size: 11.6px;
       background: rgba(7, 11, 18, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.16);
       color: #7dd3fc;
@@ -90,11 +89,11 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
-      width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
-      background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 55%, #38bdf8 100%);
-      color: #06131f; font-weight: 800; font-size: 12px; letter-spacing: 0.03em;
-      display: grid; place-items: center;
-      box-shadow: 0 0 18px rgba(244, 63, 94, 0.26);
+      min-width: 48px; height: 34px; padding: 0 7px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, #f43f5e 0%, #fb7185 52%, #38bdf8 100%);
+      color: #06131f; font-weight: 800; font-size: 10.5px; letter-spacing: 0.01em;
+      display: grid; place-items: center; white-space: nowrap;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.28);
     }
     .brand-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
     .brand-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -110,7 +109,7 @@
 
     .hero {
       background:
-        radial-gradient(500px 180px at 85% 0%, rgba(244, 63, 94, 0.14), transparent 65%),
+        radial-gradient(500px 180px at 85% 0%, rgba(244, 63, 94, 0.16), transparent 65%),
         linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(12, 18, 29, 0.98) 100%);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
@@ -129,7 +128,7 @@
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .kpi { background: rgba(7, 11, 18, 0.56); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 13px; min-width: 0; }
     .kpi-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
-    .kpi-value { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-value { font-size: 13.8px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .kpi-value.rose { color: #fda4af; }
     .kpi-value.amber { color: #fde68a; }
     .kpi-value.emerald { color: #6ee7b7; }
@@ -153,7 +152,11 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
     .card.rose-highlight {
       border-color: var(--rose-border);
-      background: radial-gradient(620px 240px at 0% 0%, rgba(244, 63, 94, 0.10), transparent 62%), var(--surface);
+      background: radial-gradient(620px 240px at 0% 0%, rgba(244, 63, 94, 0.11), transparent 62%), var(--surface);
+    }
+    .card.accent-highlight {
+      border-color: var(--accent-border);
+      background: radial-gradient(620px 230px at 0% 0%, rgba(56, 189, 248, 0.09), transparent 62%), var(--surface);
     }
     .card.emerald-highlight {
       border-color: var(--emerald-border);
@@ -172,12 +175,25 @@
     .badge.rose { color: #fda4af; background: var(--rose-soft); border-color: var(--rose-border); }
     .badge.emerald { color: #6ee7b7; background: var(--emerald-soft); border-color: var(--emerald-border); }
     .badge.amber { color: #fde68a; background: var(--amber-soft); border-color: var(--amber-border); }
+    .badge.accent { color: #7dd3fc; background: var(--accent-soft); border-color: var(--accent-border); }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(7, 11, 18, 0.55); }
     table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); background: rgba(255, 255, 255, 0.02); }
     tr:last-child td { border-bottom: 0; }
+
+    .flow-note {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-border);
+      background: rgba(56, 189, 248, 0.07);
+      font-size: 12.6px;
+      color: var(--text-soft);
+    }
+
+    .scope-list { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
 
     .progress-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; gap: 8px; }
     .progress-row strong { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -240,71 +256,122 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">12.2</div>
+        <div class="brand-mark" aria-hidden="true">12.10.1</div>
         <div class="brand-meta">
-          <div class="brand-title">PT ALTA &bull; Update V12.2.0</div>
-          <div class="brand-sub"><span class="status-dot"></span><span>Hapus Kuis di Game &amp; Admin &bull; Alihkan ke Kas Operasional</span></div>
+          <div class="brand-title">PT ALTA &bull; Update V12.10.1</div>
+          <div class="brand-sub"><span class="status-dot"></span><span>KomikALTA Masuk Game Utama &bull; Admin Simpel &amp; Live 100%</span></div>
         </div>
       </div>
-      <span class="ver-pill">V12.1.0 &rarr; V12.2.0</span>
+      <span class="ver-pill">V12.10.0 &rarr; V12.10.1</span>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">&#128465;&#65039; Update V12.2.0 &bull; Pembersihan Kuis</div>
-      <h1>Hapus Semua Sisa Kuis di Game &amp; Admin, Alihkan Reward ke Kas Operasional</h1>
+      <div class="hero-eyebrow">&#128214; Update V12.10.1 &bull; Integrasi Admin &amp; Live Sync</div>
+      <h1>Integrasi KomikALTA di Game Utama + Panel Admin Simpel &amp; Langsung Nyambung 100%</h1>
       <p>
-        Berdasarkan screenshot terbaru <strong>GAME BLOK ALTA (<code>1000103406.jpg</code>)</strong> dan <strong>Brankas &amp; Kas Admin (<code>1000103408.jpg</code>)</strong>, masih tersisa tulisan <code>Kas Kuis habis</code> di game serta baris <code>Kas Kuis (0 G)</code> &amp; panel <code>Alokasi Kas Kuis</code> di Admin. Pada <strong>V12.2.0</strong>, seluruh sisa kuis dihapus bersih dan reward naik level diarahkan ke <strong>Kas Operasional (<code>500.000 G</code>)</strong>.
+        <strong>KomikALTA</strong> dipasang sebagai fitur baru di dalam aplikasi utama <code>konhi-px/SISTEM_ALTA</code> dan terhubung langsung ke tab baru <strong>Komik ALTA</strong> di <code>admin.html</code>. Semua menu admin diringkas jadi <strong>4 blok simpel</strong> (nyaman dipakai di HP) dan langsung tersinkron live ke pemain lewat <code>worker.js</code>, <code>ALTA_KV</code>, dan proxy Google Drive &mdash; <strong>tanpa rebuild APK</strong> dan tanpa mengganggu gameplay 3D <strong>GAME BLOK ALTA</strong>.
       </p>
       <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-label">Sisa di Game</div><div class="kpi-value rose">Kas Kuis habis</div></div>
-        <div class="kpi"><div class="kpi-label">Sisa di Admin</div><div class="kpi-value amber">Alokasi Kas Kuis</div></div>
-        <div class="kpi"><div class="kpi-label">Sumber Baru</div><div class="kpi-value emerald">Kas Operasional (500K G)</div></div>
-        <div class="kpi"><div class="kpi-label">Total Saldo</div><div class="kpi-value accent">10.000.000 G (Tetap)</div></div>
+        <div class="kpi"><div class="kpi-label">Integrasi</div><div class="kpi-value rose">Admin &harr; KomikALTA</div></div>
+        <div class="kpi"><div class="kpi-label">Kontrol Admin</div><div class="kpi-value accent">4 Blok Simpel</div></div>
+        <div class="kpi"><div class="kpi-label">Sinkronisasi</div><div class="kpi-value emerald">Live 100% (Worker)</div></div>
+        <div class="kpi"><div class="kpi-label">Saldo &amp; 3D</div><div class="kpi-value amber">10M G &amp; Asli</div></div>
       </div>
     </section>
 
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-temuan" id="btn-tab-temuan">1. Temuan Screenshot</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-ceklis" id="btn-tab-ceklis">2. Ceklis (7 Poin)</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-fitur" id="btn-tab-fitur">1. Admin &amp; Live API</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-ceklis" id="btn-tab-ceklis">2. Ceklis (9 Poin)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-prompt" id="btn-tab-prompt">3. Prompt neo</button>
     </div>
 
     <!-- TAB 1 -->
-    <section id="tab-temuan" class="tab-panel active" role="tabpanel">
+    <section id="tab-fitur" class="tab-panel active" role="tabpanel">
       <article class="card rose-highlight">
         <div class="card-head">
           <div>
-            <h2>&#128269; Sisa Kuis yang Ditemukan di 2 Screenshot</h2>
-            <p class="card-desc">Seluruh teks &amp; panel kuis berikut akan dihapus atau diganti agar selaras penuh dengan <strong>GAME BLOK ALTA</strong>.</p>
+            <h2>&#9881;&#65039; 4 Fitur Simpel di Tab <code>Komik ALTA</code> (<code>admin.html</code>)</h2>
+            <p class="card-desc">Anti ribet &mdash; tanpa edit JSON manual, langsung pakai tombol &amp; form pendek di HP.</p>
           </div>
-          <span class="badge rose">V12.2.0 Cleanup</span>
+          <span class="badge rose">Simpel &amp; Langsung Tayang</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Lokasi</th>
-                <th>Tampilan Saat Ini</th>
-                <th>Perubahan di V12.2.0</th>
+                <th>Blok di Admin</th>
+                <th>Isi &amp; Cara Pakai</th>
+                <th>Efek Langsung di <code>KomikALTA</code></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Game</strong> (<code>1000103406.jpg</code>)</td>
-                <td>Banner: <code>Bonus naik level: +25 G &bull; Kas Kuis habis</code></td>
-                <td>Hapus kata <code>Kas Kuis</code>; tampilkan saldo &amp; sumber asli (mis. <code>Bonus naik level: +25 G &bull; Kas Operasional</code>)</td>
+                <td><strong>1. Koneksi Drive</strong></td>
+                <td>Paste link/ID folder induk Google Drive, lalu klik <code>Tes &amp; Sinkron Drive</code>. Status tampil <code>Terhubung</code> / <code>Error</code>.</td>
+                <td>Membaca struktur folder &amp; file gambar lewat proxy Worker tanpa membuka kunci Drive di HTML.</td>
               </tr>
               <tr>
-                <td><strong>Admin</strong> (<code>1000103408.jpg</code>)</td>
-                <td>Baris kantong: <code>Kas Kuis: 0 G</code></td>
-                <td>Hapus / sembunyikan dari daftar kantong aktif (saldo tetap <code>0 G</code>, total terkunci tetap <code>10.000.000 G</code>)</td>
+                <td><strong>2. Kelola Komik</strong></td>
+                <td>Form ringkas: Judul, Sinopsis, Bahasa (<code>ID</code>/<code>JP</code>/<code>EN</code>), Status, Tipe, Genre (koma), Badge (<code>COLOR</code>/<code>ORIGINAL</code>), Cover dari Drive, tombol <code>Simpan &amp; Tayangkan</code>, switch <code>Tayang/Draft</code>, dan <code>Pin Populer</code>.</td>
+                <td>Langsung muncul/hilang di grid <strong>Populer</strong>, <strong>UPDATE KOMIK ALTA</strong>, pencarian, dan hitungan judul di kartu lobi.</td>
               </tr>
               <tr>
-                <td><strong>Admin</strong> (<code>1000103408.jpg</code>)</td>
-                <td>Panel <code>Alokasi Kas Kuis (500.000 G)</code> &amp; tombol <code>Pindahkan Saldo</code></td>
-                <td>Ubah menjadi <strong>Alokasi Kas Operasional</strong> (atau <strong>Kas Hadiah Blok</strong>) untuk mengatur dana hadiah <code>GAME BLOK ALTA</code></td>
+                <td><strong>3. Tambah Chapter</strong></td>
+                <td>Pilih komik &rarr; klik <code>+ Chapter</code> (Nomor, Judul opsional, pilih/paste folder gambar Drive atau klik <code>Ambil dari Drive</code>) &rarr; <code>Publikasikan</code>. Gambar otomatis diurutkan natural (<code>01, 02, 10...</code>).</td>
+                <td>Langsung masuk daftar chapter (<code>Terbaru &darr;</code>), update <code>Updated On</code>, tambah angka lonceng notif pemain, dan bisa dibaca 1 layar penuh.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Komentar &amp; Reaksi</strong></td>
+                <td>Daftar komentar terbaru (nama akun, ID <code>ALTA-...</code>, isi) + tombol <code>Hapus</code> 1 klik, serta ringkasan 7 reaksi <code>Upvote</code> per komik.</td>
+                <td>Komentar yang dihapus langsung hilang dari halaman detail komik pemain.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flow-note">
+          <strong>Pola folder Drive biar 1-klik sync:</strong> <code>KOMIK_ALTA / [Judul Komik] / cover.jpg</code> dan <code>Chapter 223 / 01.jpg, 02.jpg, ...</code> &mdash; begitu upload chapter baru di Drive dan klik <code>Sinkron Drive</code> di Admin, langsung muncul di aplikasi tanpa rebuild APK.
+        </div>
+      </article>
+
+      <article class="card accent-highlight">
+        <div class="card-head">
+          <div>
+            <h2>&#128268; Kontrak Koneksi 100% Live (<code>worker.js</code>)</h2>
+            <p class="card-desc">Semua data ditarik langsung dari server <code>alta-social-backend.opguwehmc.workers.dev</code> (bukan data dummy).</p>
+          </div>
+          <span class="badge accent">Real-Time Sync</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Akses</th>
+                <th>Endpoint Worker</th>
+                <th>Fungsi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge emerald">Publik</span></td>
+                <td><code>GET /comics/catalog</code><br><code>GET /comics/:slug</code><br><code>GET /comics/:slug/chapter/:ch</code></td>
+                <td>Katalog (filter <code>Populer</code>, <code>UPDATE</code>, cari, notif terbaru), detail komik (metadata, reaksi, komentar), &amp; daftar URL halaman chapter.</td>
+              </tr>
+              <tr>
+                <td><span class="badge emerald">Publik (Proxy)</span></td>
+                <td><code>GET /comics/media/:fileId</code></td>
+                <td>Proxy streaming gambar &amp; cover dari Google Drive dengan cache header; kredensial Drive tetap aman di Cloudflare Secrets.</td>
+              </tr>
+              <tr>
+                <td><span class="badge amber">Pemain</span></td>
+                <td><code>POST /comics/:slug/bookmark</code><br><code>POST /comics/:slug/react</code><br><code>POST /comics/:slug/comments</code></td>
+                <td>Simpan bookmark per akun, 1 reaksi aktif per akun dari 7 opsi <code>Upvote</code>, dan komentar otomatis pakai identitas sesi <code>SISTEM ALTA</code> aktif (mis. <code>ANOS &bull; ALTA-CSHLN7</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="badge rose">Admin 3 Lapis</span></td>
+                <td><code>GET /admin/comics</code><br><code>POST /admin/comics/drive/config</code><br><code>POST /admin/comics/drive/sync</code><br><code>POST /admin/comics/save</code><br><code>POST /admin/comics/delete</code><br><code>POST /admin/comics/chapter/save</code><br><code>POST /admin/comics/comment/delete</code></td>
+                <td>Dilindungi sesi login admin 3 lapis yang sudah aktif di <code>admin.html</code> &amp; <code>worker.js</code>. Hapus komik hanya menghapus metadata di KV (file asli di Drive tetap aman).</td>
               </tr>
             </tbody>
           </table>
@@ -314,15 +381,16 @@
       <article class="card emerald-highlight">
         <div class="card-head">
           <div>
-            <h2>&#128737;&#65039; Keamanan Saldo Saat Menghapus Kuis</h2>
-            <p class="card-desc">Saldo pemain &amp; total kas di <code>ALTA_KV</code> dijamin tidak berubah.</p>
+            <h2>&#128737;&#65039; Batas Ruang Lingkup &amp; Keamanan</h2>
+            <p class="card-desc">KomikALTA masuk ke lobi utama, tetapi gameplay inti &amp; saldo tetap terisolasi penuh.</p>
           </div>
           <span class="badge emerald">Aman 100%</span>
         </div>
-        <p style="margin:0;color:var(--text-soft);font-size:13px;">
-          Karena <strong>Kas Kuis saat ini sudah <code>0 G</code></strong>, memensiunkan pos tersebut tidak mengurangi saldo siapa pun:
-          <strong>Brankas Admin (<code>9.498.000 G</code>)</strong> + <strong>Kas Operasional (<code>500.000 G</code>)</strong> + <strong>Gold Pemain (<code>2.000 G</code>)</strong> = <strong><code>10.000.000 G</code></strong> (drift <code>0 G</code>).
-        </p>
+        <ul class="scope-list">
+          <li><strong>Masuk ke aplikasi utama, gameplay tetap asli:</strong> tombol <code>KOMIK ALTA</code> di lobi langsung membuka modul penuh 1 layar (UI gelap aksen merah yang sudah disetujui), sedangkan <code>GAME BLOK ALTA</code> (3D 60FPS, skor, level), <code>Toko Skin Blok</code>, <code>Kotak Hadiah</code>, dan <code>Lapor Bug AI</code> <strong>tidak diubah</strong> dan tidak memakai papan preview 8&times;8 tiruan.</li>
+          <li><strong>Tombol <code>Drive</code> pintar:</strong> di bar atas <code>KomikALTA</code>, tombol <code>Drive</code> hanya aktif/tampil untuk sesi Admin (langsung lompat ke tab <code>Komik ALTA</code> di <code>admin.html</code>). Pemain biasa tidak melihat kontrol admin.</li>
+          <li><strong>Isolasi <code>ALTA_KV</code>:</strong> semua data komik memakai prefix <code>comic:*</code> (<code>comic:config</code>, <code>comic:index</code>, <code>comic:item:*</code>, <code>comic:chapters:*</code>, <code>comic:reactions:*</code>, <code>comic:comments:*</code>, <code>comic:bookmarks:*</code>). Total saldo tetap <strong><code>10.000.000 G</code> (drift <code>0 G</code>)</strong> dan saldo pemain tidak tersentuh.</li>
+        </ul>
       </article>
     </section>
 
@@ -331,14 +399,14 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h2>Ceklis Update V12.2.0 (7 Poin)</h2>
+            <h2>Ceklis Update V12.10.1 (9 Poin)</h2>
             <p class="card-desc">Progres tersimpan otomatis di browser Anda.</p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="btnResetChecks">Reset</button>
         </div>
         <div class="progress-row">
           <span>Progres</span>
-          <strong id="progressText">0 / 7 selesai</strong>
+          <strong id="progressText">0 / 9 selesai</strong>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <ul class="checklist" id="checklist"></ul>
@@ -351,13 +419,13 @@
         <div class="card-head">
           <div>
             <h2>Prompt Siap Salin untuk <code>neo</code></h2>
-            <p class="card-desc">Salin &amp; kirim langsung ke <code>neo</code> untuk membersihkan sisa Kuis di game dan admin.</p>
+            <p class="card-desc">Salin &amp; kirim langsung ke <code>neo</code> untuk memasang KomikALTA + tab Admin simpel yang langsung nyambung 100%.</p>
           </div>
           <span class="badge amber">Siap Kirim</span>
         </div>
         <div class="code-box">
           <div class="code-head">
-            <span>prompt-update-v12-2-0.txt</span>
+            <span>prompt-update-v12-10-1.txt</span>
             <button type="button" class="btn btn-primary btn-sm" id="btnCopyPrompt">Salin Prompt</button>
           </div>
           <pre class="code-pre" id="promptPre"></pre>
@@ -366,7 +434,7 @@
     </section>
 
     <footer class="footer">
-      PT ALTA &bull; Update V12.2.0 (Hapus Kuis di Game &amp; Admin)
+      PT ALTA &bull; Update V12.10.1 (KomikALTA + Integrasi Admin Simpel &amp; Live 100%)
     </footer>
   </main>
 
@@ -377,32 +445,58 @@
       'use strict';
 
       var PROMPT_TEXT = [
-        'TUGAS: UPDATE V12.2.0 — HAPUS SISA KUIS DI GAME & ADMIN',
-        'Repo: konhi-px/SISTEM_ALTA (WAJIB jaga total saldo tetap 10.000.000 G / drift 0 G dan jangan reset data ALTA_KV atau saldo pemain 2.000 G).',
+        'TUGAS: UPDATE V12.10.1 — INTEGRASI KOMIKALTA KE APLIKASI UTAMA + PANEL ADMIN SIMPEL (LIVE 100%)',
+        'Repo: konhi-px/SISTEM_ALTA | Worker: alta-social-backend.opguwehmc.workers.dev (worker.js) | Admin: admin.html',
+        'KONTEKS PENTING: KomikALTA ADALAH fitur baru di dalam aplikasi/game utama SISTEM ALTA. Namun gameplay GAME BLOK ALTA (3D 60FPS, skor, level), Toko Skin Blok, Kotak Hadiah, Lapor Bug AI, dan ekonomi tertutup 10.000.000 G (drift 0 G) WAJIB tetap utuh apa adanya (hapus/jangan pasang modal Preview Papan 8x8 tiruan).',
         '',
-        '=== 1. HAPUS KUIS DI GAME (GAME BLOK ALTA) ===',
-        '- Hapus seluruh teks/referensi `Kas Kuis` & `Kas Kuis habis` di banner/HUD GAME BLOK ALTA.',
-        '- Alihkan sumber bonus naik level (+25 G atau sesuai setting Admin) agar memotong `Kas Operasional` (bukan `Kas Kuis`).',
-        '- Tampilkan status yang akurat di game: mis. `Bonus naik level: +25 G • Kas Operasional` (atau `Kas Hadiah habis` jika Kas Operasional 0 G).',
+        '=== 1. PANEL ADMIN SIMPEL DI admin.html (TAB: "Komik ALTA") ===',
+        'Buat 1 tab baru `Komik ALTA` di admin.html yang dilindungi sesi login admin 3 lapis yang sudah aktif. Desain ringkas, mobile-friendly, hanya 4 blok simpel (tanpa edit JSON manual):',
+        '1) Koneksi Google Drive: input Folder ID/Link induk + tombol `Tes & Sinkron Drive` + indikator status (`Terhubung` / `Error`). Mendukung pola folder: `KOMIK_ALTA / [Judul Komik] / cover.jpg` & `Chapter X / 01.jpg, 02.jpg...` (natural sort).',
+        '2) Kelola Komik: form ringkas (Judul, Sinopsis, Bahasa ID/JP/EN, Status, Tipe, Genre pisah koma, Badge COLOR/ORIGINAL, Cover dari Drive) + tombol `Simpan & Tayangkan`, toggle cepat `Tayang/Draft`, toggle `Pin Populer`, dan tombol `Hapus` (hapus metadata di KV saja, JANGAN hapus file asli di Drive).',
+        '3) Tambah/Kelola Chapter: pilih komik -> `+ Chapter` (Nomor, Judul opsional, Link/ID Folder Drive atau `Ambil dari Drive`) -> `Publikasikan`. Otomatis update `Updated On` & menaikkan badge notifikasi pemain.',
+        '4) Komentar & Reaksi: daftar komentar terbaru (nama akun, ID ALTA-..., isi) dengan tombol `Hapus` 1 klik + ringkasan total 7 reaksi Upvote.',
         '',
-        '=== 2. HAPUS KUIS DI ADMIN (Brankas & Kas) ===',
-        '- Hapus / sembunyikan baris `Kas Kuis` dari daftar kantong di UI Admin (`Brankas & Kas`).',
-        '- Ganti/hapus panel `Alokasi Kas Kuis` menjadi **Alokasi Kas Operasional** (untuk memindahkan dana dari `Brankas Admin` ke `Kas Operasional` yang dipakai hadiah GAME BLOK ALTA).',
-        '- Hapus sisa file/tab/tombol/endpoint UI kuis yang sudah tidak dipakai (kecuali key ledger lama bila masih dibutuhkan untuk menjaga kompatibilitas verifikasi hash rantai lama).',
+        '=== 2. BACKEND LIVE 100% DI worker.js (PREFIX ALTA_KV: comic:*) ===',
+        'Pisahkan semua key di ALTA_KV memakai prefix `comic:*` (`comic:config`, `comic:index`, `comic:item:<slug>`, `comic:chapters:<slug>`, `comic:reactions:<slug>`, `comic:comments:<slug>`, `comic:bookmarks:<playerId>`). JANGAN sentuh key saldo/ledger ekonomi.',
+        'Endpoint Publik:',
+        '- GET `/comics/catalog` (filter Populer Hari ini/Minggu ini/Bulan ini/Sepanjang Waktu, UPDATE terbaru, search, notif terbaru)',
+        '- GET `/comics/:slug` (metadata lengkap, chapter, agregat 7 reaksi Upvote, komentar)',
+        '- GET `/comics/:slug/chapter/:ch` (daftar URL halaman chapter urut natural)',
+        '- GET `/comics/media/:fileId` (proxy streaming gambar Google Drive dengan cache header; kredensial/API key/service account WAJIB di Cloudflare Worker Secrets, JANGAN pernah ditaruh di HTML/JS client)',
+        'Endpoint Pemain (pakai sesi akun SISTEM ALTA aktif):',
+        '- POST `/comics/:slug/bookmark` (toggle bookmark tersinkron)',
+        '- POST `/comics/:slug/react` (1 reaksi aktif per akun dari: Cih, Gak puas, Marah, Sedih, Senang, Ah Boring, Karbit)',
+        '- POST `/comics/:slug/comments` (kirim komentar otomatis terikat nama & ID akun aktif)',
+        'Endpoint Admin (WAJIB auth admin 3 lapis yang sudah berlaku):',
+        '- GET `/admin/comics` (semua komik termasuk draft, status Drive, komentar terbaru)',
+        '- POST `/admin/comics/drive/config` (simpan folder induk & tes koneksi)',
+        '- POST `/admin/comics/drive/sync` (pindai folder Drive & sinkron komik/chapter otomatis)',
+        '- POST `/admin/comics/save` (tambah/edit metadata, status tayang, pin populer)',
+        '- POST `/admin/comics/delete` (hapus metadata di KV saja)',
+        '- POST `/admin/comics/chapter/save` (tambah/edit/hapus chapter + validasi file Drive)',
+        '- POST `/admin/comics/comment/delete` (moderasi hapus komentar 1 klik)',
         '',
-        '=== 3. VERSI & VERIFIKASI ===',
-        '- Naikkan versi ke `v12.2.0` secara konsisten di UI game, admin, & `sw.js` (bump cache).',
-        '- Laporkan ringkas: file yang diubah, bukti teks `Kas Kuis` sudah bersih di game & admin, serta konfirmasi total saldo tetap `10.000.000 G` (drift `0 G`).'
+        '=== 3. UI KOMIKALTA 1 LAYAR FULL (TERHUBUNG LIVE, TANPA DUMMY) ===',
+        '- Di lobi utama: kartu `KOMIK ALTA` (`BARU • 1 LAYAR FULL`) menampilkan hitungan live (`X judul • Y bookmark • Aset Google Drive Admin`).',
+        '- Pertahankan UI gelap aksen merah yang sudah disetujui: header (logo KomikALTA, cari, notif lonceng, menu), nav cepat (`← Lobby ALTA`, `Bookmark (n)`, dan `Drive` khusus Admin yang langsung membuka tab `Komik ALTA` di `admin.html` — sembunyikan untuk non-admin), tab `Populer` (Hari ini/Minggu ini/Bulan ini/Sepanjang Waktu), grid 3 kolom (bendera bahasa + badge COLOR + chapter + waktu update), seksi `UPDATE KOMIK ALTA` (`View all`), detail komik (`ORIGINAL`, `Bookmark Komik`, follower, sinopsis, metadata lengkap, genre, daftar chapter `Terbaru ↓`, reader vertikal full-screen lazy-load + prev/next, 7 reaksi Upvote, komentar akun aktif, scroll-to-top).',
+        '- Hapus semua data dummy hardcoded; jika katalog masih kosong, tampilkan empty state rapi (dan pintasan ke Admin khusus untuk Admin).',
+        '- Perubahan di Admin langsung tampil saat KomikALTA dibuka/di-refresh tanpa perlu rebuild APK.',
+        '',
+        '=== 4. VERSI & VERIFIKASI ===',
+        '- Naikkan versi ke `v12.10.1` secara konsisten di UI utama, admin.html, dan bump cache `sw.js`.',
+        '- Laporkan ringkas: file yang diubah, bukti alur end-to-end Admin -> Worker -> Drive -> KomikALTA hidup (termasuk auth admin 3 lapis & proxy secret aman), konfirmasi GAME BLOK ALTA asli tetap utuh, serta total saldo tetap `10.000.000 G` (drift `0 G`).'
       ].join('\n');
 
       var CHECKS = [
-        'Hapus teks `Kas Kuis habis` dari banner bonus di `GAME BLOK ALTA`.',
-        'Alihkan sumber bonus naik level dari `Kas Kuis` ke `Kas Operasional` di backend.',
-        'Hapus/sembunyikan baris `Kas Kuis` di UI Admin (`Brankas & Kas`).',
-        'Ganti panel `Alokasi Kas Kuis` menjadi `Alokasi Kas Operasional`.',
-        'Bersihkan sisa referensi/tab/file kuis yang tidak terpakai tanpa merusak verifikasi hash lama.',
-        'Pastikan total saldo tetap `10.000.000 G` (drift `0 G`) & saldo pemain aman.',
-        'Naikkan versi ke `v12.2.0` dan bump cache `sw.js`.'
+        'Tambahkan tab `Komik ALTA` yang simpel (4 blok mobile-friendly) di `admin.html` memakai login admin 3 lapis yang sudah ada.',
+        'Hubungkan koneksi Google Drive di `worker.js` memakai Cloudflare Worker Secrets + endpoint proxy `/comics/media/:fileId` (tanpa bocor ke HTML).',
+        'Aktifkan tombol `Tes & Sinkron Drive` 1 klik dengan natural sort halaman (`01, 02, 10...`).',
+        'Aktifkan seluruh endpoint `/comics/*` dan `/admin/comics/*` dengan prefix `ALTA_KV` terpisah (`comic:*`).',
+        'Sambungkan katalog, detail, reader vertikal, lonceng notif, `Bookmark`, 7 reaksi `Upvote`, dan komentar 100% live (buang data dummy).',
+        'Tombol `Drive` di header KomikALTA langsung membuka tab `Komik ALTA` di `admin.html` (dan tersembunyi untuk non-admin).',
+        'Pastikan `Hapus Komik` hanya menghapus metadata di KV tanpa menghapus file asli di Google Drive.',
+        'Pastikan kartu lobi terhubung ke KomikALTA penuh, tanpa modal Preview 8x8 tiruan, `GAME BLOK ALTA` utuh, dan saldo tetap `10.000.000 G` (drift `0 G`).',
+        'Naikkan versi ke `v12.10.1` dan bump cache `sw.js`.'
       ];
 
       document.getElementById('promptPre').textContent = PROMPT_TEXT;
@@ -416,16 +510,22 @@
         toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
       }
 
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('Prompt V12.10.1 tersalin!');
+      }
+
       document.getElementById('btnCopyPrompt').addEventListener('click', function () {
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(PROMPT_TEXT).then(function () { showToast('Prompt V12.2.0 tersalin!'); });
+          navigator.clipboard.writeText(PROMPT_TEXT)
+            .then(function () { showToast('Prompt V12.10.1 tersalin!'); })
+            .catch(function () { fallbackCopy(PROMPT_TEXT); });
         } else {
-          var ta = document.createElement('textarea');
-          ta.value = PROMPT_TEXT; ta.style.position = 'fixed'; ta.style.top = '-9999px';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          showToast('Prompt V12.2.0 tersalin!');
+          fallbackCopy(PROMPT_TEXT);
         }
       });
 
@@ -443,7 +543,7 @@
         });
       });
 
-      var STORE_KEY = 'alta_v12_2_0_checks';
+      var STORE_KEY = 'alta_v12_10_1_admin_checks';
       var checks = {};
       try { checks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { checks = {}; }
       function saveChecks() { try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {} }
@@ -479,4 +579,3 @@
   </script>
 </body>
 </html>
-```
